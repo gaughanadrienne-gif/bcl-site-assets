@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-21",
+  "asOf": "2026-12-03",
   "schedule": [
     {
       "week": "2026-09-03",
@@ -66,6 +66,12 @@
       "slug": "spotlight-sirius-k9-training",
       "business": "DogStar K9",
       "blurb": "Hannah found Siri on Petfinder. The rescue and the work that followed led her into DogStar K9 Training."
+    },
+    {
+      "week": "2026-12-03",
+      "slug": "wildstone-bakery-boulder-creek",
+      "business": "Wildstone Bakery",
+      "blurb": "Wildstone Bakery began with a longing for New York bagels and sourdough from Paris. The bread is baked overnight in Boulder Creek."
     }
   ]
 }
