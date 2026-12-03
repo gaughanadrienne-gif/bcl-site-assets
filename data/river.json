@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02",
- "generated_at": "2026-12-02T05:51:20-08:00",
+ "updated": "2026-12-03",
+ "generated_at": "2026-12-03T05:51:15-08:00",
  "gauge": {
   "id": "11160500",
   "name": "San Lorenzo River at Big Trees",
@@ -1999,17 +1999,17 @@
  },
  "current": {
   "wy": 2027,
-  "through": "2026-12-01",
-  "day_index": 62,
-  "latest_daily_mean_cfs": 73.4,
+  "through": "2026-12-02",
+  "day_index": 63,
+  "latest_daily_mean_cfs": 59.5,
   "missing_days": 0,
-  "median_for_this_day": 28.4,
-  "years_lower_on_this_day": 69,
+  "median_for_this_day": 27.4,
+  "years_lower_on_this_day": 65,
   "years_compared": 90,
   "live": {
-   "discharge_cfs": 61.8,
-   "gage_height_ft": 3.94,
-   "observed": "2026-12-02T05:30:00.000-08:00"
+   "discharge_cfs": 53.7,
+   "gage_height_ft": 3.83,
+   "observed": "2026-12-03T05:30:00.000-08:00"
   }
  }
 }
