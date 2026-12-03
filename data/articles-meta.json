@@ -1,11 +1,4 @@
 {
- "asOf": "2026-09-25",
- "withheldSlugs": [
-  "boulder-creek-facts",
-  "boulder-creek-murals",
-  "historic-downtown-boulder-creek-walk",
-  "lost-boulder-creek"
- ],
  "articles": {
   "after-major-storm-boulder-creek": {
    "title": "What to Do After a Major Storm",
@@ -1079,5 +1072,18 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/winter-landslide-warning-signs-boulder-creek.webp",
    "imageAlt": "A forested hillside above a wooden home showing slumping soil and a leaning tree after heavy rain."
   }
- }
+ },
+ "asOf": "2026-09-25",
+ "wildstone-bakery-boulder-creek": {
+  "title": "Wildstone Bakery: bread for the market, baked through the night",
+  "reviewedAt": "2026-11-18",
+  "headerImage": "brand/article-reading-headers/wildstone-bakery-boulder-creek.webp",
+  "imageAlt": "Rustic naturally fermented loaves cooling on a wooden bakery counter beside a window, with redwood-covered Santa Cruz Mountains beyond."
+ },
+ "withheldSlugs": [
+  "boulder-creek-facts",
+  "boulder-creek-murals",
+  "historic-downtown-boulder-creek-walk",
+  "lost-boulder-creek"
+ ]
 }
