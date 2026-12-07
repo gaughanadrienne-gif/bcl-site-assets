@@ -6531,8 +6531,16 @@ function initBclSectionJumps(doc) {
   }
 
   var A2_CAL_CAPS = /\b(JANUARY|FEBRUARY|MARCH|APRIL|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|JUN|JUL|AUG|SEPT?|OCT|NOV|DEC|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY|MON|TUES?|WED|THU(?:RS?)?|FRI|SAT|SUN)\b/g;
+  /* Label words typed in capitals inside mixed lines ("SOURCE: x · VERIFIED"). */
+  var A2_LABEL_CAPS = /\b(SOURCE|SOURCES|VERIFIED|UPDATED|POSTED|CHECKED|LISTED|NEW|FREE|CLOSED|OPEN|TODAY|TONIGHT|NOTE|SHARE|SHOWING|DEADLINE|PAY|STATUS)\b/g;
   function a2CalWords(v) {
-    return String(v).replace(A2_CAL_CAPS, function (w) { return w.charAt(0) + w.slice(1).toLowerCase(); });
+    var cap = function (w) { return w.charAt(0) + w.slice(1).toLowerCase(); };
+    var out = String(v).replace(A2_CAL_CAPS, cap);
+    if (/[a-z]/.test(out)) out = out.replace(A2_LABEL_CAPS, function (w, _a, i) {
+      var before = out.slice(0, i);
+      return (!before.trim() || /[:.!?\u00b7|\u2022]\s*$/.test(before)) ? cap(w) : w.toLowerCase();
+    });
+    return out;
   }
 
   function a2IsShouty(t) {
@@ -6582,7 +6590,7 @@ function initBclSectionJumps(doc) {
     var mw = cs.maxWidth;
     if (own && /px$/.test(mw)) {
       var px = parseFloat(mw);
-      if (px >= 200 && px < 700 && size <= 18 && own.length > 60 && !/^H[1-6]$/.test(el.tagName) && !el.closest("article, .bcl-article-layout, .blog-item-content-wrapper, .hb-card, .bcl-event-card, .bcl-recent-card, .bcl-card, form")) el.style.setProperty("max-width", "46rem", "important");
+      if (px >= 200 && px < 700 && size <= 18 && own.length > 60 && !/^H[1-6]$/.test(el.tagName) && !el.closest("article:not(.page-regions), .bcl-article-layout, .blog-item-content-wrapper, .hb-card, .bcl-event-card, .bcl-recent-card, .bcl-card, form")) el.style.setProperty("max-width", "46rem", "important");
     }
   }
 
