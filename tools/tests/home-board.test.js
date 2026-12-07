@@ -26,7 +26,7 @@ test("nextEvents returns empty when nothing is upcoming", () => {
 });
 test("homeEventRow shows the date chip, title, place, and category", () => {
   const html = t.homeEventRow(EVENTS[2]);
-  assert.ok(html.includes("WED JUL 22 · 9 AM"));
+  assert.ok(html.includes("WED JUL 22 · 9 a.m."));
   assert.ok(html.includes("Farmers Market"));
   assert.ok(html.includes("Hwy 9 · Markets"));
   assert.ok(!html.includes("undefined"));

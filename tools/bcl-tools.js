@@ -849,6 +849,53 @@
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
+  /* Batch D: one house style for clock times, phones and hours.
+     "9 a.m.", "5:30 p.m.", "noon", "midnight"; "(831) 338-7008". */
+  function clockWords(h, mi) {
+    if (h === 12 && !mi) return "noon";
+    if (h === 0 && !mi) return "midnight";
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + (mi ? ":" + pad2(mi) : "") + (h < 12 ? " a.m." : " p.m.");
+  }
+
+  /* "3:00 PM" from toLocaleString as "3 p.m." */
+  function apClock(str) {
+    return String(str)
+      .replace(/\b12(?::00)? PM\b/g, "noon").replace(/\b12(?::00)? AM\b/g, "midnight")
+      .replace(/\b(\d{1,2}):00 ([AP])M\b/g, "$1 $2M")
+      .replace(/ AM\b/g, " a.m.").replace(/ PM\b/g, " p.m.");
+  }
+
+  function fmtPhone(s) {
+    var d = String(s == null ? "" : s).replace(/\D/g, "");
+    if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+    if (d.length !== 10) return String(s == null ? "" : s);
+    return "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+  }
+
+  function fmtHours(s) {
+    var t = String(s == null ? "" : s);
+    var MER = "(a\\.?\\s?m\\.?|p\\.?\\s?m\\.?)";
+    function one(h, mi, mer) {
+      var hh = +h % 12, m = mi ? +mi : 0;
+      if (/^p/i.test(mer)) hh += 12;
+      return clockWords(hh, m);
+    }
+    /* "12:30-5:00 p.m." : the first time borrows the second one's meridiem */
+    t = t.replace(new RegExp("\\b(\\d{1,2})(?::(\\d{2}))?\\s*(?:[-\\u2013\\u2014]|to)\\s*(\\d{1,2})(?::(\\d{2}))?\\s*" + MER + "(?![a-z])", "gi"), function (m, h1, m1, h2, m2, mer) {
+      return "{{" + h1 + ":" + (m1 || "00") + mer + "}} to " + one(h2, m2, mer);
+    });
+    t = t.replace(new RegExp("\\b(\\d{1,2})(?::(\\d{2}))?\\s*" + MER + "(?![a-z])", "gi"), function (m, h, mi, mer) { return one(h, mi, mer); });
+    t = t.replace(/\{\{(\d{1,2}):(\d{2})(.*?)\}\}/g, function (m, h, mi, mer) {
+      var hh = +h % 12, hhP = hh + 12;
+      /* keep "11 to 2 p.m." honest: an earlier hour than the end is morning */
+      return clockWords(/^p/i.test(mer) ? hhP : hh, +mi).replace(/ [ap]\.m\.$/, "");
+    });
+    t = t.replace(/(a\.m\.|p\.m\.|noon|midnight)\s*[-\u2013\u2014]\s*(?=\d|noon|midnight)/g, "$1 to ");
+    t = t.replace(/\b(Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(day)?s?\s*[-\u2013]\s*(?=(Mon|Tue|Wed|Thu|Fri|Sat|Sun))/gi, function (m, a, b) { return m.replace(/\s*[-\u2013]\s*$/, " to "); });
+    return t;
+  }
+
   /* Local calendar day as YYYY-MM-DD. ISO day keys compare correctly as
      strings, which is what the range filters rely on. */
   function todayKey(now) {
@@ -1148,14 +1195,14 @@
     if (l.no_storefront) h += '<div class="bcl-dir-meta">Service based, no public storefront. Contact them directly.</div>';
     /* The badge says where they are; this says they will come to you. */
     if (showsServesBoulderCreek(l)) h += '<div class="bcl-dir-serves">Serves Boulder Creek</div>';
-    if (l.hours_text) h += '<div class="bcl-dir-meta">' + esc(String(l.hours_text).replace(/\s*\(?confirm with the business\)?\.?/gi, "")) + "</div>";
+    if (l.hours_text) h += '<div class="bcl-dir-meta">' + esc(fmtHours(String(l.hours_text).replace(/\s*\(?confirm with the business\)?\.?/gi, ""))) + "</div>";
     var links = [];
     /* Our own write-up leads the row: it is the reason the directory is more
        useful than a search result, and the external Website link is nofollow in
        the server-rendered fallback, so this is the only followed link there.
        Keep in step with the same link in build_static_listings.py. */
     if (l.article) links.push('<a href="' + esc(l.article) + '" aria-label="Read our write-up about ' + esc(l.name) + '">Read our write-up</a>');
-    if (l.phone) links.push('<a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, "")) + '" aria-label="Call ' + esc(l.name) + ' at ' + esc(l.phone) + '">' + esc(l.phone) + "</a>");
+    if (l.phone) links.push('<a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, "")) + '" aria-label="Call ' + esc(l.name) + ' at ' + esc(l.phone) + '">' + esc(fmtPhone(l.phone)) + "</a>");
     var dir = directionsUrl(l);
     if (dir) links.push('<a href="' + esc(dir) + '" target="_blank" rel="noopener" aria-label="Directions to ' + esc(l.name) + '">Directions</a>');
     if (l.website) links.push('<a href="' + esc(l.website) + '" target="_blank" rel="noopener" aria-label="Website for ' + esc(l.name) + '">Website</a>');
@@ -2055,8 +2102,7 @@
     var mons = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
     var out = days[dt.getDay()] + " " + mons[p.mo - 1] + " " + p.d;
     if (p.h != null) {
-      var h12 = p.h % 12 === 0 ? 12 : p.h % 12;
-      out += " · " + h12 + (p.mi ? ":" + (p.mi < 10 ? "0" : "") + p.mi : "") + (p.h < 12 ? " AM" : " PM");
+      out += " · " + clockWords(p.h, p.mi);
     }
     return out;
   }
@@ -2066,8 +2112,7 @@
     if (!start || !end || start.h == null || end.h == null) return "";
     if (start.y !== end.y || start.mo !== end.mo || start.d !== end.d) return "";
     if (start.h === end.h && (start.mi || 0) === (end.mi || 0)) return "";
-    var h12 = end.h % 12 === 0 ? 12 : end.h % 12;
-    return " to " + h12 + (end.mi ? ":" + pad2(end.mi) : "") + (end.h < 12 ? " AM" : " PM");
+    return " to " + clockWords(end.h, end.mi);
   }
 
   /* A run of dates that has already opened. Museum exhibits are the usual case:
@@ -4450,7 +4495,7 @@ function initBclSectionJumps(doc) {
   }
 
   function statusRetrievedHTML(now) {
-    return '<div class="bcl-meta bcl-retrieved">Retrieved ' + esc((now || new Date()).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })) + '. Source observations may be older.</div>';
+    return '<div class="bcl-meta bcl-retrieved">Retrieved ' + esc(apClock((now || new Date()).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }))) + '. Source observations may be older.</div>';
   }
 
   function caltransSchedule(l, now) {
@@ -4469,7 +4514,7 @@ function initBclSectionJumps(doc) {
       var match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(value || '');
       if (!match || +match[1] > 23 || +match[2] > 59) return '';
       var hour = +match[1];
-      return ' at ' + (hour % 12 || 12) + ':' + match[2] + (hour < 12 ? ' AM' : ' PM');
+      return ' at ' + clockWords(hour, +match[2]);
     }
     if (startText) startText += scheduledTime(t.closureStartTime);
     if (endText) endText += scheduledTime(t.closureEndTime);
@@ -4608,7 +4653,7 @@ function initBclSectionJumps(doc) {
 
   function riverTimeText(iso) {
     var d = new Date(iso);
-    return isNaN(d.getTime()) ? "" : d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    return isNaN(d.getTime()) ? "" : apClock(d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
   }
 
   /* A gauge that stops reporting does not error, it just keeps serving its last
@@ -4903,7 +4948,7 @@ function initBclSectionJumps(doc) {
             ' <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Details at weather.gov</a></div>';
         }).join("");
       } else {
-        h += '<div class="bcl-count">No active NWS alerts for this point · checked ' + esc(new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + "</div>";
+        h += '<div class="bcl-count">No active NWS alerts for this point · checked ' + esc(apClock(new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))) + "</div>";
       }
       if (periods.length) {
         h += '<h3>Forecast (NWS)</h3><div class="bcl-forecast-grid">' + periods.map(function (p) {
@@ -5726,7 +5771,7 @@ function initBclSectionJumps(doc) {
       .then(function (d) {
         var feats = d.features || [];
         if (!feats.length) {
-          al.innerHTML = '<div class="bcl-today-noalert">No active NWS alerts for Boulder Creek · checked ' + esc(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })) + "</div>";
+          al.innerHTML = '<div class="bcl-today-noalert">No active NWS alerts for Boulder Creek · checked ' + esc(apClock(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }))) + "</div>";
           return;
         }
         al.innerHTML = feats.slice(0, 3).map(function (a) {
@@ -6981,6 +7026,12 @@ function initBclSectionJumps(doc) {
       /* 3. directory: one category system */
       "#bcl-directory .bcl-controls select{display:none !important;}",
       "#bcl-directory .bcl-cat-same{display:none !important;}",
+      /* Batch D: menu dropdowns as quiet panels */
+      ".header-nav-folder-content{background:#fffdf8 !important;border:1px solid #d8d1c1 !important;border-radius:0 !important;box-shadow:0 10px 24px rgba(23,63,54,.10) !important;padding:8px 0 !important;min-width:210px !important;}",
+      ".header-nav-folder-item{margin:0 !important;}",
+      ".header-nav-folder-item a{display:block !important;padding:9px 18px !important;font-family:Inter,Arial,sans-serif !important;font-size:.9rem !important;letter-spacing:normal !important;text-transform:none !important;color:#173f36 !important;line-height:1.3 !important;}",
+      ".header-nav-folder-item a:hover,.header-nav-folder-item a:focus-visible{background:#f5f1e7 !important;}",
+      ".header-nav-folder-item--active a{font-weight:600 !important;}",
       ".bcl-article-layout .bcl-article-reviewed{max-width:none !important;margin-left:0 !important;margin-right:0 !important;}",
       ".bcl-cat-head span{font-family:Inter,Arial,sans-serif !important;font-size:.85rem !important;letter-spacing:normal !important;}",
       "@media (min-width:641px){#bcl-directory .bcl-chips{max-height:none !important;overflow:visible !important;}}",
@@ -7152,8 +7203,8 @@ function initBclSectionJumps(doc) {
       var rows = [];
       if (biz.address) rows.push(["Where", esc(biz.address)]);
       else if (biz.locality) rows.push(["Where", esc(biz.locality) + (biz.no_storefront ? ", no storefront" : "")]);
-      if (biz.hours_text) rows.push([biz.address ? "Hours" : "Find them", esc(biz.hours_text)]);
-      if (biz.phone) rows.push(["Phone", '<a href="tel:' + esc(String(biz.phone).replace(/[^\d+]/g, "")) + '">' + esc(biz.phone) + "</a>"]);
+      if (biz.hours_text) rows.push([biz.address ? "Hours" : "Find them", esc(fmtHours(biz.hours_text))]);
+      if (biz.phone) rows.push(["Phone", '<a href="tel:' + esc(String(biz.phone).replace(/[^\d+]/g, "")) + '">' + esc(fmtPhone(biz.phone)) + "</a>"]);
       var links = [];
       if (biz.website) links.push('<a href="' + esc(biz.website) + '" target="_blank" rel="noopener">Website</a>');
       links.push('<a href="/directory?q=' + encodeURIComponent(biz.name) + '">In the directory</a>');
@@ -7254,7 +7305,7 @@ function initBclSectionJumps(doc) {
     else boot();
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { sortCaltrans: sortCaltrans, caltransSchedule: caltransSchedule, statusRetrievedHTML: statusRetrievedHTML, fillAQI: fillAQI, fillCaltrans: fillCaltrans, fillRiver: fillRiver, monthYear: monthYear, updatedSuffix: updatedSuffix, todayKey: todayKey, dayAge: dayAge, parseHours: parseHours, isOpenAt: isOpenAt, listingOpenState: listingOpenState, pacificClock: pacificClock, listingCard: listingCard, jobHourlyEquivalent: jobHourlyEquivalent, jobDateKey: jobDateKey, jobPostedWithin: jobPostedWithin, jobEmployers: jobEmployers, PAY_BANDS: PAY_BANDS, icsForEvent: icsForEvent, icsFileName: icsFileName, eventInRange: eventInRange, eventMatchesQuery: eventMatchesQuery, eventCard: eventCard, evIsOngoing: evIsOngoing, evThroughChip: evThroughChip, riverReading: riverReading, riverFloodCategories: riverFloodCategories, riverCardHTML: riverCardHTML, riverAge: riverAge, riverAgeHTML: riverAgeHTML, RIVER_STALE_HOURS: RIVER_STALE_HOURS, caltransCardKey: caltransCardKey, dedupeCaltrans: dedupeCaltrans, statusVerdictHTML: statusVerdictHTML, articleDateFromLD: articleDateFromLD, articleDateText: articleDateText, articleCheckedText: articleCheckedText, downloadNameFromHref: downloadNameFromHref, track: track, trackText: trackText, isDateLike: isDateLike, setHeaderMenuA11y: setHeaderMenuA11y, headerMenuFocusables: headerMenuFocusables, containHeaderMenuTab: containHeaderMenuTab, articleMenuJumpLabel: articleMenuJumpLabel, RIVER: RIVER, RAIN: RAIN, RAIN_WY_DAYS: RAIN_WY_DAYS, rainMonthStarts: rainMonthStarts, rainWaterYear: rainWaterYear, rainWaterYearDay: rainWaterYearDay, rainPacificDay: rainPacificDay, rainFreshness: rainFreshness, rainFreshnessHTML: rainFreshnessHTML, rainGapNote: rainGapNote, rainSeasonSummary: rainSeasonSummary, rainRankText: rainRankText, rainSkewNote: rainSkewNote, rainStatsHTML: rainStatsHTML, rainNiceMax: rainNiceMax, rainSeasonChart: rainSeasonChart, rainSeasonLegendHTML: rainSeasonLegendHTML, rainMonthTable: rainMonthTable, rainTotalsChart: rainTotalsChart, rainYearLookup: rainYearLookup, rainOrdinal: rainOrdinal, rainLookupMessage: rainLookupMessage, rainExtremesHTML: rainExtremesHTML, rainStormsHTML: rainStormsHTML, rainControlsHTML: rainControlsHTML, rainMethodHTML: rainMethodHTML, rainHeroHTML: rainHeroHTML, rentalResourcesHTML: rentalResourcesHTML, RENTAL_RESOURCES: RENTAL_RESOURCES, rainLongDate: rainLongDate, rainAgeWords: rainAgeWords, rainInches: rainInches, isLocal: isLocal, localityRank: localityRank, arrangeListings: arrangeListings, listingBadge: listingBadge, badgeIsBoulderCreek: badgeIsBoulderCreek, servesBoulderCreek: servesBoulderCreek, showsServesBoulderCreek: showsServesBoulderCreek, directionsUrl: directionsUrl, SLV_LOCALITIES: SLV_LOCALITIES, orderedCategoryNames: orderedCategoryNames, groupLabelOf: groupLabelOf, buildDirectoryHTML: buildDirectoryHTML, buildCategoryOptions: buildCategoryOptions, buildGroupChips: buildGroupChips, groupBucketOf: groupBucketOf, orderedGroupNames: orderedGroupNames, buildCategoryStrip: buildCategoryStrip, categoryDescriptionFor: categoryDescriptionFor, categoryPathOf: categoryPathOf, CAP_EXEMPT: CAP_EXEMPT, jobTab: jobTab, filterJobs: filterJobs, jobSalaryText: jobSalaryText, jobCard: jobCard, jobAreaLabel: jobAreaLabel, JOB_VALLEY_TOWNS: JOB_VALLEY_TOWNS, jobPostedLine: jobPostedLine, JOB_DATE_MAX_AGE_DAYS: JOB_DATE_MAX_AGE_DAYS, filterRentals: filterRentals, rentalCard: rentalCard, articleSlugFromPath: articleSlugFromPath, ARTICLE_META_FILE: ARTICLE_META_FILE, pageHeadingForPath: pageHeadingForPath, nextEvents: nextEvents, homeBoardEvents: homeBoardEvents, evHasEnded: evHasEnded, homeJobs: homeJobs, homeRentals: homeRentals, homeEventRow: homeEventRow, homeJobRow: homeJobRow, homeRentalRow: homeRentalRow, spotlightWeekStart: spotlightWeekStart, spotlightWeeksApart: spotlightWeeksApart, SPOTLIGHT_MAX_AGE_DAYS: SPOTLIGHT_MAX_AGE_DAYS, spotlightRowIsUsable: spotlightRowIsUsable, spotlightPick: spotlightPick, spotlightItemIsUsable: spotlightItemIsUsable, spotlightCardHTML: spotlightCardHTML, initHomeSpotlight: initHomeSpotlight, residentsGroupsHTML: residentsGroupsHTML, residentsHelpHTML: residentsHelpHTML, RES_GROUPS: RES_GROUPS, homeDailyOrder: homeDailyOrder, SPOTLIGHT_FILE: SPOTLIGHT_FILE, SPOTLIGHT_WEEK_DOW: SPOTLIGHT_WEEK_DOW, pickRelatedArticles: pickRelatedArticles, articleCardHTML: articleCardHTML, searchTerms: searchTerms, scoreRecord: scoreRecord, searchRecords: searchRecords, groupHits: groupHits, toolSearchHref: toolSearchHref, toolSearchState: toolSearchState, toolSearchEmptyMessage: toolSearchEmptyMessage, claimToolRoot: claimToolRoot, SEARCH_ORDER: SEARCH_ORDER, shareCleanTitle: shareCleanTitle, shareCanonicalUrl: shareCanonicalUrl, shareLinks: shareLinks, shareBarHTML: shareBarHTML, initShare: initShare };
+    module.exports = { fmtPhone: fmtPhone, fmtHours: fmtHours, clockWords: clockWords, sortCaltrans: sortCaltrans, caltransSchedule: caltransSchedule, statusRetrievedHTML: statusRetrievedHTML, fillAQI: fillAQI, fillCaltrans: fillCaltrans, fillRiver: fillRiver, monthYear: monthYear, updatedSuffix: updatedSuffix, todayKey: todayKey, dayAge: dayAge, parseHours: parseHours, isOpenAt: isOpenAt, listingOpenState: listingOpenState, pacificClock: pacificClock, listingCard: listingCard, jobHourlyEquivalent: jobHourlyEquivalent, jobDateKey: jobDateKey, jobPostedWithin: jobPostedWithin, jobEmployers: jobEmployers, PAY_BANDS: PAY_BANDS, icsForEvent: icsForEvent, icsFileName: icsFileName, eventInRange: eventInRange, eventMatchesQuery: eventMatchesQuery, eventCard: eventCard, evIsOngoing: evIsOngoing, evThroughChip: evThroughChip, riverReading: riverReading, riverFloodCategories: riverFloodCategories, riverCardHTML: riverCardHTML, riverAge: riverAge, riverAgeHTML: riverAgeHTML, RIVER_STALE_HOURS: RIVER_STALE_HOURS, caltransCardKey: caltransCardKey, dedupeCaltrans: dedupeCaltrans, statusVerdictHTML: statusVerdictHTML, articleDateFromLD: articleDateFromLD, articleDateText: articleDateText, articleCheckedText: articleCheckedText, downloadNameFromHref: downloadNameFromHref, track: track, trackText: trackText, isDateLike: isDateLike, setHeaderMenuA11y: setHeaderMenuA11y, headerMenuFocusables: headerMenuFocusables, containHeaderMenuTab: containHeaderMenuTab, articleMenuJumpLabel: articleMenuJumpLabel, RIVER: RIVER, RAIN: RAIN, RAIN_WY_DAYS: RAIN_WY_DAYS, rainMonthStarts: rainMonthStarts, rainWaterYear: rainWaterYear, rainWaterYearDay: rainWaterYearDay, rainPacificDay: rainPacificDay, rainFreshness: rainFreshness, rainFreshnessHTML: rainFreshnessHTML, rainGapNote: rainGapNote, rainSeasonSummary: rainSeasonSummary, rainRankText: rainRankText, rainSkewNote: rainSkewNote, rainStatsHTML: rainStatsHTML, rainNiceMax: rainNiceMax, rainSeasonChart: rainSeasonChart, rainSeasonLegendHTML: rainSeasonLegendHTML, rainMonthTable: rainMonthTable, rainTotalsChart: rainTotalsChart, rainYearLookup: rainYearLookup, rainOrdinal: rainOrdinal, rainLookupMessage: rainLookupMessage, rainExtremesHTML: rainExtremesHTML, rainStormsHTML: rainStormsHTML, rainControlsHTML: rainControlsHTML, rainMethodHTML: rainMethodHTML, rainHeroHTML: rainHeroHTML, rentalResourcesHTML: rentalResourcesHTML, RENTAL_RESOURCES: RENTAL_RESOURCES, rainLongDate: rainLongDate, rainAgeWords: rainAgeWords, rainInches: rainInches, isLocal: isLocal, localityRank: localityRank, arrangeListings: arrangeListings, listingBadge: listingBadge, badgeIsBoulderCreek: badgeIsBoulderCreek, servesBoulderCreek: servesBoulderCreek, showsServesBoulderCreek: showsServesBoulderCreek, directionsUrl: directionsUrl, SLV_LOCALITIES: SLV_LOCALITIES, orderedCategoryNames: orderedCategoryNames, groupLabelOf: groupLabelOf, buildDirectoryHTML: buildDirectoryHTML, buildCategoryOptions: buildCategoryOptions, buildGroupChips: buildGroupChips, groupBucketOf: groupBucketOf, orderedGroupNames: orderedGroupNames, buildCategoryStrip: buildCategoryStrip, categoryDescriptionFor: categoryDescriptionFor, categoryPathOf: categoryPathOf, CAP_EXEMPT: CAP_EXEMPT, jobTab: jobTab, filterJobs: filterJobs, jobSalaryText: jobSalaryText, jobCard: jobCard, jobAreaLabel: jobAreaLabel, JOB_VALLEY_TOWNS: JOB_VALLEY_TOWNS, jobPostedLine: jobPostedLine, JOB_DATE_MAX_AGE_DAYS: JOB_DATE_MAX_AGE_DAYS, filterRentals: filterRentals, rentalCard: rentalCard, articleSlugFromPath: articleSlugFromPath, ARTICLE_META_FILE: ARTICLE_META_FILE, pageHeadingForPath: pageHeadingForPath, nextEvents: nextEvents, homeBoardEvents: homeBoardEvents, evHasEnded: evHasEnded, homeJobs: homeJobs, homeRentals: homeRentals, homeEventRow: homeEventRow, homeJobRow: homeJobRow, homeRentalRow: homeRentalRow, spotlightWeekStart: spotlightWeekStart, spotlightWeeksApart: spotlightWeeksApart, SPOTLIGHT_MAX_AGE_DAYS: SPOTLIGHT_MAX_AGE_DAYS, spotlightRowIsUsable: spotlightRowIsUsable, spotlightPick: spotlightPick, spotlightItemIsUsable: spotlightItemIsUsable, spotlightCardHTML: spotlightCardHTML, initHomeSpotlight: initHomeSpotlight, residentsGroupsHTML: residentsGroupsHTML, residentsHelpHTML: residentsHelpHTML, RES_GROUPS: RES_GROUPS, homeDailyOrder: homeDailyOrder, SPOTLIGHT_FILE: SPOTLIGHT_FILE, SPOTLIGHT_WEEK_DOW: SPOTLIGHT_WEEK_DOW, pickRelatedArticles: pickRelatedArticles, articleCardHTML: articleCardHTML, searchTerms: searchTerms, scoreRecord: scoreRecord, searchRecords: searchRecords, groupHits: groupHits, toolSearchHref: toolSearchHref, toolSearchState: toolSearchState, toolSearchEmptyMessage: toolSearchEmptyMessage, claimToolRoot: claimToolRoot, SEARCH_ORDER: SEARCH_ORDER, shareCleanTitle: shareCleanTitle, shareCanonicalUrl: shareCanonicalUrl, shareLinks: shareLinks, shareBarHTML: shareBarHTML, initShare: initShare };
     module.exports.openResidentsTarget = openResidentsTarget;
     module.exports.RES_RETARGET = RES_RETARGET;
     module.exports.flexibleLocalDate = flexibleLocalDate;

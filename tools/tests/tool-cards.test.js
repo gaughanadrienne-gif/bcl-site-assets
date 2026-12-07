@@ -134,9 +134,9 @@ test("same-day event cards show end time and specific accessible actions", () =>
     category: "Community",
     url: "https://example.com/event"
   };
-  assert.equal(tool.evEndSuffix(event), " to 5:30 PM");
+  assert.equal(tool.evEndSuffix(event), " to 5:30 p.m.");
   const html = tool.eventCard(event);
-  assert.match(html, /1:30 PM to 5:30 PM/);
+  assert.match(html, /1:30 p\.m\. to 5:30 p\.m\./);
   assert.match(html, /aria-label="Details for Community workshop"/);
   assert.match(html, /aria-label="Add Community workshop to your calendar"/);
   assert.match(html, /Report a correction/);
