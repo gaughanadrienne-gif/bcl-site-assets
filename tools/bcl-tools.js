@@ -883,10 +883,10 @@
     }
     /* "12:30-5:00 p.m." : the first time borrows the second one's meridiem */
     t = t.replace(new RegExp("\\b(\\d{1,2})(?::(\\d{2}))?\\s*(?:[-\\u2013\\u2014]|to)\\s*(\\d{1,2})(?::(\\d{2}))?\\s*" + MER + "(?![a-z])", "gi"), function (m, h1, m1, h2, m2, mer) {
-      return "{{" + h1 + ":" + (m1 || "00") + mer + "}} to " + one(h2, m2, mer);
+      return "{{" + h1 + "|" + (m1 || "00") + "|" + (/^p/i.test(mer) ? "P" : "A") + "}} to " + one(h2, m2, mer);
     });
     t = t.replace(new RegExp("\\b(\\d{1,2})(?::(\\d{2}))?\\s*" + MER + "(?![a-z])", "gi"), function (m, h, mi, mer) { return one(h, mi, mer); });
-    t = t.replace(/\{\{(\d{1,2}):(\d{2})(.*?)\}\}/g, function (m, h, mi, mer) {
+    t = t.replace(/\{\{(\d{1,2})\|(\d{2})\|([AP])\}\}/g, function (m, h, mi, mer) {
       var hh = +h % 12, hhP = hh + 12;
       /* keep "11 to 2 p.m." honest: an earlier hour than the end is morning */
       return clockWords(/^p/i.test(mer) ? hhP : hh, +mi).replace(/ [ap]\.m\.$/, "");
@@ -1427,8 +1427,8 @@
           chips.innerHTML = buildGroupChips(groupNames, counts, cat ? groupBucketOf(cat) : activeGroup, base.length);
         }
         var shown = batchSize ? Math.min(visibleLimit, rows.length) : rows.length;
-        count.textContent = batchSize ? "SHOWING " + shown + " OF " + rows.length + " MATCHING · " + all.length + " LISTINGS" + updatedSuffix(data.updated) :
-          rows.length + " OF " + all.length + " LISTINGS" + updatedSuffix(data.updated);
+        count.textContent = batchSize ? "Showing " + shown + " of " + rows.length + " matching · " + all.length + " listings" + updatedSuffix(data.updated) :
+          rows.length + " of " + all.length + " listings" + updatedSuffix(data.updated);
         reportSearch(q, rows.length);
         var activeBox = root.querySelector(".bcl-active-filters");
         if (activeBox) activeBox.innerHTML = activeFilterTagsHTML({ q: (input.value || "").trim(), category: cat, group: cat ? "" : activeGroup, open: openNow, local: bcOnly });
@@ -1859,7 +1859,7 @@
           employmentType: typeSel.value,
           includeExtended: areaSel.value === "extended"
         });
-        count.textContent = "SHOWING " + Math.min(visibleLimit, rows.length) + " OF " + rows.length + " MATCHING JOBS" + updatedSuffix(data.updated);
+        count.textContent = "Showing " + Math.min(visibleLimit, rows.length) + " of " + rows.length + " matching jobs" + updatedSuffix(data.updated);
         more.parentNode.hidden = rows.length <= visibleLimit;
         more.textContent = "Show " + Math.min(20, Math.max(0, rows.length - visibleLimit)) + " more jobs";
         var notes = [];
@@ -2056,7 +2056,7 @@
           verifiedOnly: !!verifiedBox.checked,
           town: townSel.value || "all"
         });
-        count.textContent = rows.length + " OF " + all.length + " SAN LORENZO VALLEY RENTALS" + updatedSuffix(data.updated);
+        count.textContent = rows.length + " of " + all.length + " San Lorenzo Valley rentals" + updatedSuffix(data.updated);
         if (!rows.length) {
           list.innerHTML = input.value ? toolSearchEmptyMessage("rentals", input.value) :
             '<div class="bcl-unavailable">No rentals match these filters. Try Reset filters to see the verified listings, or <a href="/contact">suggest a rental</a>.</div>';

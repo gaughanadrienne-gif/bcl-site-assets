@@ -22,3 +22,11 @@ test("hours use 'to' and a.m./p.m.", () => {
   assert.equal(t.fmtHours("Wednesdays 12:30-5:00 p.m."), "Wednesdays 12:30 to 5 p.m.");
   assert.equal(t.fmtHours("By appointment"), "By appointment");
 });
+
+test("fmtHours never leaves a placeholder behind", () => {
+  const t = require("../bcl-tools.js");
+  for (const s of ["Monday to Thursday 3-9 p.m.", "Saturday 12-6 p.m.", "Sunday 1:00-6:00 p.m.", "12:30-5:00 p.m."]) {
+    assert.ok(!/[{}|]/.test(t.fmtHours(s)), t.fmtHours(s));
+  }
+  assert.equal(t.fmtHours("Saturday 12-6 p.m."), "Saturday noon to 6 p.m.");
+});
