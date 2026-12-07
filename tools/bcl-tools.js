@@ -516,7 +516,8 @@
       ".bcl-otd-empty{color:#a9aea6 !important;background:transparent;border-color:#ebe7dc;}",
       ".bcl-otd-today{outline:2px solid #A8442A;outline-offset:-2px;}",
       ".bcl-otd-current{background:#173f36 !important;color:#fffdf8 !important;}",
-      ".bcl-otd-note{font-size:.86rem;color:#4b5650 !important;max-width:720px;}",
+      ".bcl-otd-note{font-size:.86rem;color:#4b5650 !important;max-width:none;}",
+      "#bcl-otd .bcl-hero .bcl-wrap>.bcl-hero-lede,#bcl-otd .bcl-otd-note{max-width:none !important;}",
       "@media (max-width:640px){.bcl-controls{flex-direction:column;}.bcl-controls input,.bcl-controls select{flex:0 0 auto;width:100%;}.bcl-today-head span{margin-left:0;}}",
       /* Homepage: Latest from Around Town + consolidated Explore grid */
       ".bcl-sec-viewall{color:#d56e47 !important;font-weight:600;font-size:.92rem;text-decoration:none !important;white-space:nowrap;}",
