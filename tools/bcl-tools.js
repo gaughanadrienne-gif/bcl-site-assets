@@ -6341,8 +6341,9 @@ function initBclSectionJumps(doc) {
       ".bcl-mapbtn{background:transparent !important;border:1px solid #173f36 !important;color:#173f36 !important;}",
       ".bcl-mapbtn:hover{background:#173f36 !important;color:#fff !important;}",
       ".header-menu .theme-btn--primary,.header-menu .btn,.header-actions .btn,.header-skip-link{border-radius:0 !important;font-family:Inter,Arial,sans-serif !important;}",
+      ".bcl-share-btn{border-radius:0 !important;}",
       /* 4. search */
-      ".bcl-head-search{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:6px 2px;margin:0 22px 0 0;cursor:pointer;color:#173f36;font:600 13px/1 Inter,Arial,sans-serif;letter-spacing:.26px;}",
+      ".bcl-head-search{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:6px 2px;margin:0 24px 0 26px;cursor:pointer;color:#173f36;font:600 13px/1 Inter,Arial,sans-serif;letter-spacing:.26px;}",
       ".bcl-head-search svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}",
       ".bcl-head-search:hover{color:#d56e47;}",
       ".bcl-head-search:focus-visible{outline:3px solid #d56e47;outline-offset:3px;}",
