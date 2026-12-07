@@ -494,6 +494,29 @@
       ".bcl-today-ev span{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:#f0a883 !important;margin-right:8px;}",
       ".bcl-today a{color:#f0a883 !important;text-decoration:underline;}",
       ".bcl-today-links{margin-top:12px;font-size:.82rem;}",
+      /* On This Day: one line of local history inside the Today panel */
+      ".bcl-today-otd{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(245,241,231,.2);}",
+      ".bcl-today-otd b{color:#a8bd7f !important;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px;font-weight:500;}",
+      ".bcl-today-otd-text{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.18rem;line-height:1.3;color:#fffdf8 !important;}",
+      ".bcl-today-otd-links{margin-top:6px;font-size:.82rem;}",
+      /* On This Day page: hub and date views */
+      ".bcl-otd-card{background:#fffdf8;border:1px solid #d9d3c3;border-left:4px solid #A8442A;padding:22px 24px;margin:0 0 18px;}",
+      ".bcl-otd-kick{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#A8442A !important;margin:0 0 8px !important;}",
+      ".bcl-otd-text{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;line-height:1.25;color:#173f36 !important;margin:0 0 12px !important;}",
+      ".bcl-otd-src,.bcl-otd-story{font-size:.86rem;color:#4b5650 !important;margin:4px 0 !important;}",
+      ".bcl-otd-crumb{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px !important;}",
+      ".bcl-otd-none,.bcl-otd-count,.bcl-otd-fix{font-size:.92rem;}",
+      ".bcl-otd-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 26px;font-size:.92rem;}",
+      ".bcl-otd-browse{margin-top:30px;}",
+      ".bcl-otd-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 28px;margin:14px 0 24px;}",
+      ".bcl-otd-month h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;color:#173f36 !important;margin:0 0 8px !important;}",
+      ".bcl-otd-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}",
+      ".bcl-otd-day{display:flex;align-items:center;justify-content:center;min-height:32px;font-family:'IBM Plex Mono',monospace;font-size:.76rem;border:1px solid #cfd6cc;background:#fffdf8;color:#173f36 !important;text-decoration:none !important;}",
+      "a.bcl-otd-day:hover{background:#173f36;color:#fffdf8 !important;}",
+      ".bcl-otd-empty{color:#a9aea6 !important;background:transparent;border-color:#ebe7dc;}",
+      ".bcl-otd-today{outline:2px solid #A8442A;outline-offset:-2px;}",
+      ".bcl-otd-current{background:#173f36 !important;color:#fffdf8 !important;}",
+      ".bcl-otd-note{font-size:.86rem;color:#4b5650 !important;max-width:720px;}",
       "@media (max-width:640px){.bcl-controls{flex-direction:column;}.bcl-controls input,.bcl-controls select{flex:0 0 auto;width:100%;}.bcl-today-head span{margin-left:0;}}",
       /* Homepage: Latest from Around Town + consolidated Explore grid */
       ".bcl-sec-viewall{color:#d56e47 !important;font-weight:600;font-size:.92rem;text-decoration:none !important;white-space:nowrap;}",
@@ -5539,6 +5562,7 @@ function initBclSectionJumps(doc) {
       '<div class="bcl-td-air"><b>Air</b>Checking…</div>' +
       "</div>" +
       '<div class="bcl-today-ev"><div>Checking the calendar…</div></div>' +
+      '<div class="bcl-today-otd" hidden></div>' +
       '<div class="bcl-today-links"><a href="/events">Full calendar</a> &nbsp;·&nbsp; <a href="/mountain-status">Roads, power, and conditions</a></div>' +
       "</div>";
 
@@ -5546,6 +5570,13 @@ function initBclSectionJumps(doc) {
     var air = root.querySelector(".bcl-td-air");
     var ev = root.querySelector(".bcl-today-ev");
     var al = root.querySelector(".bcl-today-alerts");
+    var otdBox = root.querySelector(".bcl-today-otd");
+
+    /* One checked line of local history. A failed fetch just leaves it hidden. */
+    fetchJSON(REPO + OTD_FILE).then(function (data) {
+      var html = otdTodayHTML(data, today);
+      if (html) { otdBox.innerHTML = html; otdBox.hidden = false; }
+    }).catch(function () {});
 
     /* Current conditions come from the hourly grid; the daily period supplies the
        high/low so the line reads as "right now, and where today is heading". */
@@ -5618,6 +5649,223 @@ function initBclSectionJumps(doc) {
         ev.innerHTML = "<div>No verified upcoming events on the calendar.</div>";
       }
     }).catch(function () { ev.innerHTML = '<div><a href="/events">See the calendar</a></div>'; });
+  }
+
+  /* ---------- On This Day (home Today panel, /on-this-day hub and date views) ----------
+     One checked entry per calendar day lives in data/on-this-day.json, keyed MM-DD.
+     Date views are /on-this-day?day=december-7 on a single Squarespace page, so
+     366 days need no 366 pages. A day with no entry says so; nothing is filled in. */
+
+  var OTD_FILE = "/data/on-this-day.json";
+  var OTD_PATH = "/on-this-day";
+  var OTD_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var OTD_MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  /* "2026-12-07" (or a Date) to "12-07", in Boulder Creek's calendar. */
+  function otdKeyFromDay(value) {
+    var m = /^\d{4}-(\d{2})-(\d{2})$/.exec(eventTodayKey(value));
+    return m ? m[1] + "-" + m[2] : null;
+  }
+
+  function otdValidKey(key) {
+    var m = /^(\d{2})-(\d{2})$/.exec(String(key == null ? "" : key));
+    if (!m) return false;
+    var mo = +m[1], d = +m[2];
+    return mo >= 1 && mo <= 12 && d >= 1 && d <= OTD_MONTH_DAYS[mo - 1];
+  }
+
+  function otdLabel(key) {
+    if (!otdValidKey(key)) return "";
+    return OTD_MONTHS[+key.slice(0, 2) - 1] + " " + (+key.slice(3));
+  }
+
+  function otdSlug(key) {
+    if (!otdValidKey(key)) return "";
+    return OTD_MONTHS[+key.slice(0, 2) - 1].toLowerCase() + "-" + (+key.slice(3));
+  }
+
+  /* "december-7", "December 7" or "12-07" to "12-07"; anything else to null. */
+  function otdParseSlug(slug) {
+    var s = String(slug == null ? "" : slug).trim().toLowerCase().replace(/[\s_]+/g, "-");
+    if (otdValidKey(s)) return s;
+    var m = /^([a-z]+)-0*(\d{1,2})$/.exec(s);
+    if (!m) return null;
+    var mo = OTD_MONTHS.map(function (x) { return x.toLowerCase(); }).indexOf(m[1]);
+    if (mo < 0) return null;
+    var key = pad2(mo + 1) + "-" + pad2(+m[2]);
+    return otdValidKey(key) ? key : null;
+  }
+
+  function otdHref(key) {
+    return OTD_PATH + "?day=" + otdSlug(key);
+  }
+
+  /* Whole calendar years between the entry's year and today's year. */
+  function otdYearsAgo(year, today) {
+    var m = /^(\d{4})/.exec(eventTodayKey(today));
+    var y = parseInt(year, 10);
+    if (!m || isNaN(y)) return null;
+    return +m[1] - y;
+  }
+
+  function otdYearsAgoText(year, today) {
+    var n = otdYearsAgo(year, today);
+    if (n == null || n < 1) return "";
+    return n === 1 ? "1 year ago" : n + " years ago";
+  }
+
+  function otdAllKeys() {
+    var out = [];
+    for (var mo = 1; mo <= 12; mo++) {
+      for (var d = 1; d <= OTD_MONTH_DAYS[mo - 1]; d++) out.push(pad2(mo) + "-" + pad2(d));
+    }
+    return out;
+  }
+
+  /* Step through the calendar from key, wrapping at the year's ends. With days
+     given, skip to the nearest day that has an entry. */
+  function otdShift(key, delta, days) {
+    var all = otdAllKeys();
+    var i = all.indexOf(key);
+    if (i < 0 || !delta) return i < 0 ? null : key;
+    for (var n = 1; n <= all.length; n++) {
+      var k = all[(i + delta * n + all.length * n) % all.length];
+      if (!days || days[k]) return k;
+    }
+    return null;
+  }
+
+  function otdEntry(data, key) {
+    var e = data && data.days && data.days[key];
+    return e && e.t && e.y ? e : null;
+  }
+
+  function otdSourceHTML(e) {
+    if (!e.s) return "";
+    var src = esc(e.s);
+    if (e.u && /^https:\/\//.test(e.u)) {
+      src += ' · <a href="' + esc(e.u) + '" target="_blank" rel="noopener">Read the source</a>';
+    }
+    return '<p class="bcl-otd-src">Source: ' + src + "</p>";
+  }
+
+  function otdStoryHTML(e) {
+    if (!e.a || !e.a[0] || !/^\/around-town\/[a-z0-9-]+$/.test(String(e.a[1] || ""))) return "";
+    return '<p class="bcl-otd-story">More in Around Town: <a href="' + esc(e.a[1]) + '">' + esc(e.a[0]) + "</a></p>";
+  }
+
+  function otdKindText(e) {
+    return e.k === "pub" ? "Reported on this day" : "";
+  }
+
+  /* The block inside the homepage Today panel. */
+  function otdTodayHTML(data, today) {
+    var key = otdKeyFromDay(today);
+    var e = otdEntry(data, key);
+    var shown = key, lead = "";
+    if (!e) {
+      shown = otdShift(key, 1, data && data.days);
+      e = shown && otdEntry(data, shown);
+      if (!e) return "";
+      lead = "Nothing checked for " + otdLabel(key) + " yet. Coming up, " + otdLabel(shown) + ": ";
+    }
+    var ago = otdYearsAgoText(e.y, today);
+    var kick = (lead ? esc(otdLabel(shown)) : "On this day") + " · " + esc(String(e.y)) + (ago ? " · " + ago : "");
+    return '<b>' + kick + "</b>" +
+      '<div class="bcl-today-otd-text">' + esc(lead) + esc(e.t) + "</div>" +
+      '<div class="bcl-today-otd-links"><a href="' + otdHref(shown) + '">' + esc(otdLabel(shown)) + ' in history</a> &nbsp;·&nbsp; <a href="' + OTD_PATH + '">All 366 days</a></div>';
+  }
+
+  function otdCardHTML(key, e, today, headTag) {
+    var ago = otdYearsAgoText(e.y, today);
+    var kind = otdKindText(e);
+    return '<article class="bcl-otd-card">' +
+      '<p class="bcl-otd-kick">' + esc(otdLabel(key)) + ", " + esc(String(e.y)) + (ago ? " · " + esc(ago) : "") + (kind ? " · " + esc(kind) : "") + "</p>" +
+      "<" + headTag + ' class="bcl-otd-text">' + esc(e.t) + "</" + headTag + ">" +
+      otdSourceHTML(e) + otdStoryHTML(e) +
+      "</article>";
+  }
+
+  function otdCalendarHTML(data, todayK, currentK) {
+    var html = '<div class="bcl-otd-months">';
+    for (var mo = 1; mo <= 12; mo++) {
+      html += '<div class="bcl-otd-month"><h3>' + OTD_MONTHS[mo - 1] + '</h3><div class="bcl-otd-days">';
+      for (var d = 1; d <= OTD_MONTH_DAYS[mo - 1]; d++) {
+        var k = pad2(mo) + "-" + pad2(d);
+        var cls = (k === todayK ? " bcl-otd-today" : "") + (k === currentK ? " bcl-otd-current" : "");
+        if (otdEntry(data, k)) {
+          html += '<a class="bcl-otd-day' + cls + '" href="' + otdHref(k) + '" aria-label="' + otdLabel(k) + '">' + d + "</a>";
+        } else {
+          html += '<span class="bcl-otd-day bcl-otd-empty' + cls + '" title="Nothing checked for ' + otdLabel(k) + ' yet">' + d + "</span>";
+        }
+      }
+      html += "</div></div>";
+    }
+    return html + "</div>";
+  }
+
+  function otdCount(data) {
+    return otdAllKeys().filter(function (k) { return otdEntry(data, k); }).length;
+  }
+
+  var OTD_NOTE = '<p class="bcl-otd-note">Each entry was checked against the source text in the Boulder Creek Local history archive before it went up. Most come from old newspapers, so a date can be the day something happened or, where marked, the day a paper reported it. Days with nothing that checked out are left empty rather than filled in. ' +
+    'Know something that happened on one of them, or spot a mistake? <a href="' + correctionHref("On This Day in Boulder Creek", "https://www.bouldercreeklocal.com/on-this-day") + '">Tell us</a>.</p>';
+
+  function otdHubHTML(data, today) {
+    var key = otdKeyFromDay(today);
+    var e = otdEntry(data, key);
+    var top = e
+      ? '<div class="bcl-section-head"><h2>Today, ' + esc(otdLabel(key)) + "</h2></div>" + otdCardHTML(key, e, today, "p")
+      : '<div class="bcl-section-head"><h2>Today, ' + esc(otdLabel(key)) + '</h2></div><p class="bcl-otd-none">Nothing checked for today yet. ' +
+        (otdShift(key, 1, data.days) ? 'The next day with an entry is <a href="' + otdHref(otdShift(key, 1, data.days)) + '">' + esc(otdLabel(otdShift(key, 1, data.days))) + "</a>." : "") + "</p>";
+    return top +
+      '<div class="bcl-section-head bcl-otd-browse"><h2>Browse the year</h2></div>' +
+      '<p class="bcl-otd-count">' + otdCount(data) + " of 366 days have an entry so far.</p>" +
+      otdCalendarHTML(data, key, null) + OTD_NOTE;
+  }
+
+  function otdDayHTML(data, key, today) {
+    var e = otdEntry(data, key);
+    var prev = otdShift(key, -1, data.days), next = otdShift(key, 1, data.days);
+    var nav = '<nav class="bcl-otd-nav" aria-label="Other days">' +
+      (prev ? '<a href="' + otdHref(prev) + '">Previous: ' + esc(otdLabel(prev)) + "</a>" : "<span></span>") +
+      (next ? '<a href="' + otdHref(next) + '">Next: ' + esc(otdLabel(next)) + "</a>" : "") + "</nav>";
+    var body = e
+      ? otdCardHTML(key, e, today, "p") +
+        '<p class="bcl-otd-fix"><a href="' + correctionHref("On This Day: " + otdLabel(key) + ", " + e.y, "https://www.bouldercreeklocal.com" + otdHref(key)) + '">Suggest a correction</a></p>'
+      : '<p class="bcl-otd-none">Nothing checked for ' + esc(otdLabel(key)) + " yet. Know something that happened on this day in Boulder Creek? " +
+        '<a href="' + correctionHref("On This Day: " + otdLabel(key), "https://www.bouldercreeklocal.com" + otdHref(key)) + '">Tell us</a>.</p>';
+    return '<p class="bcl-otd-crumb"><a href="' + OTD_PATH + '">On This Day</a> · ' + esc(otdLabel(key)) + "</p>" +
+      '<div class="bcl-section-head"><h2>' + esc(otdLabel(key)) + " in Boulder Creek history</h2></div>" +
+      body + nav +
+      '<div class="bcl-section-head bcl-otd-browse"><h2>Pick another day</h2></div>' +
+      otdCalendarHTML(data, otdKeyFromDay(today), key) + OTD_NOTE;
+  }
+
+  function otdDayFromLocation() {
+    try {
+      var p = new URLSearchParams(window.location.search).get("day");
+      return p == null ? null : (otdParseSlug(p) || "bad");
+    } catch (e) { return null; }
+  }
+
+  function initOnThisDay(root) {
+    var today = eventTodayKey();
+    var slot = root.querySelector(".bcl-otd-app") || root;
+    slot.innerHTML = '<p class="bcl-otd-loading">Loading the calendar of days…</p>';
+    fetchJSON(REPO + OTD_FILE).then(function (data) {
+      if (!data || !data.days) throw new Error("no days");
+      var key = otdDayFromLocation();
+      if (key && key !== "bad") {
+        slot.innerHTML = otdDayHTML(data, key, today);
+        try { document.title = otdLabel(key) + " in Boulder Creek history · Boulder Creek Local"; } catch (e) {}
+        track("otd_day_view", { day: otdSlug(key) });
+      } else {
+        slot.innerHTML = (key === "bad" ? '<p class="bcl-otd-none">That date was not recognised, so here is the whole year.</p>' : "") + otdHubHTML(data, today);
+      }
+    }).catch(function () {
+      unavailable(slot, "On This Day");
+    });
   }
 
   /* ---------- thumbnail alt text ----------
@@ -6103,6 +6351,8 @@ function initBclSectionJumps(doc) {
     if (rn) initRentals(rn);
     var rain = document.getElementById("bcl-rain");
     if (rain) initRain(rain);
+    var otd = document.getElementById("bcl-otd");
+    if (otd) initOnThisDay(otd);
     initShare();
   }
 
@@ -6136,5 +6386,18 @@ function initBclSectionJumps(doc) {
     module.exports.eventIsCurrentForSearch = eventIsCurrentForSearch;
     module.exports.filterCurrentSearchRecords = filterCurrentSearchRecords;
     module.exports.caltransPlaceLabel = caltransPlaceLabel;
+    module.exports.otdKeyFromDay = otdKeyFromDay;
+    module.exports.otdValidKey = otdValidKey;
+    module.exports.otdLabel = otdLabel;
+    module.exports.otdSlug = otdSlug;
+    module.exports.otdParseSlug = otdParseSlug;
+    module.exports.otdHref = otdHref;
+    module.exports.otdYearsAgo = otdYearsAgo;
+    module.exports.otdYearsAgoText = otdYearsAgoText;
+    module.exports.otdAllKeys = otdAllKeys;
+    module.exports.otdShift = otdShift;
+    module.exports.otdTodayHTML = otdTodayHTML;
+    module.exports.otdHubHTML = otdHubHTML;
+    module.exports.otdDayHTML = otdDayHTML;
   }
 })();

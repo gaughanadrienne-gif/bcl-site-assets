@@ -1,0 +1,2300 @@
+{
+"about": "On This Day in Boulder Creek. One checked entry per calendar day (MM-DD). y year, t text, s source, k ev (event on this day) or pub (reported on this day), u public source page, a related Around Town story [title, path].",
+"updated": "2026-12-07",
+"days": {
+"01-01": {
+"y": 1922,
+"t": "Prof. Elisha Brooks of Ben Lomond, first president of the Ben Lomond Improvement Club for about fourteen years, turned 81.",
+"s": "Community (Boulder Creek), 1922-01-07",
+"k": "ev"
+},
+"01-02": {
+"y": 1955,
+"t": "Felton Presbyterian Church dedicated its present building on Highway 9 in south Felton; the congregation's 1893 church later became the town library and then a museum gallery.",
+"s": "Wikipedia: Felton Presbyterian Church",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Felton_Presbyterian_Church"
+},
+"01-03": {
+"y": 1880,
+"t": "A Boulder Creek correspondent reported the coldest week ever known in the area around Christmas, with ice up to six inches thick in a Lorenzo trough and five-foot icicles hanging from the leaky flume.",
+"s": "California Digital Newspaper Collection",
+"k": "pub",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"01-04": {
+"y": 1982,
+"t": "About twenty inches of rain fell on the San Lorenzo Valley in 24 hours, setting off deadly landslides and floods.",
+"s": "San Lorenzo Valley planning report (1989)",
+"k": "ev"
+},
+"01-05": {
+"y": 1982,
+"t": "During a massive storm, a rain-soaked hillside above Love Creek near Ben Lomond gave way at night, destroying 30 homes and killing ten people.",
+"s": "Wikipedia: Love Creek",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Love_Creek"
+},
+"01-06": {
+"y": 1886,
+"t": "Manuel Sarmento and John Davis dissolved their partnership in Boulder Creek's Railroad Saloon.",
+"s": "Santa Cruz Sentinel, 1886-01-07",
+"k": "ev"
+},
+"01-07": {
+"y": 1887,
+"t": "A Boulder Creek woman returning from Santa Cruz on a Friday evening left her satchel, holding $113 in cash, on the train car when she got off at Boulder Creek; it had not been recovered when the Sentinel reported it.",
+"s": "Santa Cruz Sentinel, 1887-01-09",
+"k": "ev"
+},
+"01-08": {
+"y": 1885,
+"t": "County supervisors reported that the Rocky Ridge School District, three miles above Boulder Creek, had lapsed because it could not muster five pupils.",
+"s": "Santa Cruz Sentinel, 1885-01-08",
+"k": "pub"
+},
+"01-09": {
+"y": 2023,
+"t": "The San Lorenzo River at Big Trees in Felton crested at 24.52 feet around 7:45 a.m., its second-highest mark since records began in 1937, as Felton Grove and Ben Lomond were under evacuation orders.",
+"s": "ABC7 News",
+"k": "ev",
+"u": "https://abc7news.com/post/felton-flooding-landslide-mudslides/12681003/"
+},
+"01-10": {
+"y": 1886,
+"t": "Boulder Creek shivered through several nights below freezing, two of its saloons changed hands, and the temperance crowd hoped more saloon keepers would sell out.",
+"s": "Santa Cruz Sentinel, 1886-01-10",
+"k": "pub"
+},
+"01-11": {
+"y": 1940,
+"t": "A coming poll to choose a new name for the San Lorenzo Valley was announced, with valley Chamber of Commerce president J. L. Parish backing it.",
+"s": "Boulder Creek Local history archive",
+"k": "ev"
+},
+"01-12": {
+"y": 1884,
+"t": "The Weekly Sentinel reported W. S. Rodgers at work on Boulder Creek preparing his grounds for vines and trees.",
+"s": "Santa Cruz Sentinel, 1884-01-12",
+"k": "pub"
+},
+"01-13": {
+"y": 1878,
+"t": "A local society held its annual election at its hall in Boulder Creek, choosing George Gibbs as president.",
+"s": "Santa Cruz Sentinel, 1878-01-19",
+"k": "ev"
+},
+"01-14": {
+"y": 1878,
+"t": "A heavy storm raised the San Lorenzo higher than since 1872, washing out parts of the flume's Boulder Creek feeder and breaking mill log booms.",
+"s": "California Digital Newspaper Collection",
+"k": "ev",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"01-15": {
+"y": 1917,
+"t": "The Los Angeles Herald reported that Luther McQueston, publisher of Boulder Creek's Mountain Echo, had printed an edition of his weekly on fig leaves, citing high paper costs and unpaid subscriptions.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"01-16": {
+"y": 1940,
+"t": "Fourteen names had been proposed in the valley renaming poll, with San Lorenzo Valley tied for the lead and Big Trees Valley trailing.",
+"s": "Boulder Creek Local history archive",
+"k": "ev"
+},
+"01-17": {
+"y": 1922,
+"t": "The Ben Lomond Improvement Club urged that the planned Skyline Boulevard take the west route through Boulder Creek and Big Basin and down the coast.",
+"s": "Community (Boulder Creek), 1922-01-21",
+"k": "ev"
+},
+"01-18": {
+"y": 1915,
+"t": "The Santa Cruz Evening News announced that The Lily of Poverty Flat would be filmed near Boulder Creek, with Miss Michelena as its star.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"01-19": {
+"y": 1878,
+"t": "A correspondent reported a Ladies' Parlor Club in Boulder Creek whose stated purpose was to knock tobacco out of the gentlemen; its meeting ended with dancing.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"01-20": {
+"y": 1886,
+"t": "Falling trees broke the flume above Boulder Creek in several places.",
+"s": "Santa Cruz Sentinel, 1886-01-22",
+"k": "ev",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"01-21": {
+"y": 1922,
+"t": "A team of horses ran away past the road crew's steam shovel and ran into Boulder Creek before they could be stopped, breaking the wagon and harness.",
+"s": "Community (Boulder Creek), 1922-01-28",
+"k": "ev"
+},
+"01-22": {
+"y": 1886,
+"t": "A slide at French John's cut held up the Boulder Creek train for three hours.",
+"s": "Santa Cruz Sentinel, 1886-01-23",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"01-23": {
+"y": 1886,
+"t": "A small slide hit the Boulder Creek Railroad line on Saturday morning, but the train was not delayed.",
+"s": "Santa Cruz Sentinel, 1886-01-24",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"01-24": {
+"y": 1922,
+"t": "The fire bell rang at 9 p.m. when the back of the Boulder Creek post office building caught fire; the postmistress heard the crackling and raised the alarm.",
+"s": "Community (Boulder Creek), 1922-01-28",
+"k": "ev"
+},
+"01-25": {
+"y": 1890,
+"t": "After a downpour sent Boulder Creek higher than anyone had seen and swept away the Bear Creek bridge, the Santa Cruz Surf called it the biggest flood in county history.",
+"s": "Press Banner: 1890 rains washed out the San Lorenzo Valley",
+"k": "ev",
+"u": "https://pressbanner.com/1890-rains-washed-out-the-san-lorenzo-valley/"
+},
+"01-26": {
+"y": 1934,
+"t": "The last train out of Boulder Creek hauled away the remaining rolling stock and some lingering lumber.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev",
+"a": [
+"The Day the Last Train Left Boulder Creek",
+"/around-town/last-train-boulder-creek"
+]
+},
+"01-27": {
+"y": 1886,
+"t": "The 5:20 p.m. train became the first regular train over the Boulder Creek branch since the January storm.",
+"s": "Santa Cruz Sentinel, 1886-01-28",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"01-28": {
+"y": 1922,
+"t": "The biggest snowstorm in years hit the Santa Cruz Mountains overnight, dropping nearly two feet at Big Basin and 18 inches on Ben Lomond Mountain.",
+"s": "Community (Boulder Creek), 1922-02-04",
+"k": "ev"
+},
+"01-29": {
+"y": 1890,
+"t": "A resident later recalled that more than ten inches of rain fell on Boulder Creek in under twelve hours that night, in a winter of almost constant storms.",
+"s": "San Lorenzo Valley Water District history",
+"k": "ev"
+},
+"01-31": {
+"y": 1997,
+"t": "Author Christopher Hills, who founded the University of the Trees in Boulder Creek in 1973, died at his Boulder Creek home.",
+"s": "Wikipedia: Christopher Hills",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Christopher_Hills"
+},
+"02-01": {
+"y": 1922,
+"t": "The California Highway Commission took over the road from Boulder Creek to California Redwood Park (Big Basin), relieving the county of its upkeep.",
+"s": "Community (Boulder Creek), 1922-02-11",
+"k": "ev"
+},
+"02-02": {
+"y": 1884,
+"t": "A saloon in Lorenzo, complete with a new billiard table, was advertised for sale for $1,300.",
+"s": "Santa Cruz Sentinel, 1884-02-02",
+"k": "pub"
+},
+"02-03": {
+"y": 1886,
+"t": "A county report showed the Boulder Creek Road District had collected $1,101 in road tax.",
+"s": "Santa Cruz Sentinel, 1886-02-03",
+"k": "pub"
+},
+"02-04": {
+"y": 1922,
+"t": "Boulder Creek held a town clean-up day, with a team collecting cans and bottles off the street.",
+"s": "Community (Boulder Creek)",
+"k": "ev"
+},
+"02-05": {
+"y": 1885,
+"t": "The Sentinel gloated that its rival Transcript had only two paying subscribers at Boulder Creek, against 30 for the Weekly Sentinel.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"02-06": {
+"y": 1911,
+"t": "Governor Hiram Johnson signed a bill reinstating the California Redwood Park Commission, returning Big Basin to citizen oversight after a scandal over redwoods being cut inside the park.",
+"s": "Sempervirens Fund: The Sempervirens Story",
+"k": "ev",
+"u": "https://sempervirens.org/wp-content/uploads/2025/01/Sempervirens-Story-2000.pdf"
+},
+"02-08": {
+"y": 1885,
+"t": "Boulder Creek residents wanted an electric light, figuring water power could run the machinery for about $500.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"02-09": {
+"y": 1940,
+"t": "Before its completion, the Sentinel described Boulder Creek's new firehouse as a $15,000 building.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"02-10": {
+"y": 1900,
+"t": "An Odd Fellows lodge with forty members was instituted at Boulder Creek, with visiting delegations from San Francisco, San Jose and Santa Cruz.",
+"s": "California Digital Newspaper Collection",
+"k": "ev",
+"a": [
+"The I.O.O.F. Hall on Forest Street: Boulder Creek's Odd Fellows",
+"/around-town/boulder-creek-ioof-hall"
+]
+},
+"02-11": {
+"y": 1922,
+"t": "After initiating a record class of fourteen Boulder Creek Odd Fellows, the visiting Soquel degree team found the road blocked by slides and walked the railroad tracks to Ben Lomond at 1 a.m.",
+"s": "Community (Boulder Creek), 1922-02-18",
+"k": "ev",
+"a": [
+"The I.O.O.F. Hall on Forest Street: Boulder Creek's Odd Fellows",
+"/around-town/boulder-creek-ioof-hall"
+]
+},
+"02-12": {
+"y": 1885,
+"t": "The Santa Cruz to Boulder Creek stage was forced onto the longer Graham Hill route through fearful road conditions.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"02-13": {
+"y": 1885,
+"t": "Grading and bridges on the Felton to Boulder Creek railroad were finished, and track could go down within ten days once the weather settled.",
+"s": "Santa Cruz Sentinel",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"02-14": {
+"y": 1902,
+"t": "The Surf announced that Boulder Creek would vote the next day on incorporating as a city.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"02-15": {
+"y": 1902,
+"t": "Boulder Creek voters approved incorporating as a town, 107 to 45, and elected their first trustees, clerk, treasurer and marshal.",
+"s": "Santa Cruz Sentinel, 1902-02-16",
+"k": "ev"
+},
+"02-17": {
+"y": 1902,
+"t": "County supervisors canvassed Boulder Creek's election returns and certified the town's incorporation to the Secretary of State.",
+"s": "Santa Cruz Sentinel",
+"k": "ev"
+},
+"02-18": {
+"y": 1901,
+"t": "Famed attorney Delphin Delmas addressed the State Assembly in support of a bill to buy redwood forest near Santa Cruz, a speech that helped create Big Basin.",
+"s": "Bay Nature: A Redwood Century at Big Basin",
+"k": "ev",
+"u": "https://baynature.org/magazine/summer2002/a-redwood-century-at-big-basin/"
+},
+"02-19": {
+"y": 2026,
+"t": "California State Parks announced it had bought the 153-acre NoraBella property in Boulder Creek from Sempervirens Fund, adding the forested gateway along the headwaters of Boulder Creek to Big Basin.",
+"s": "California State Parks news release",
+"k": "ev",
+"u": "https://www.parks.ca.gov/NewsRelease/1480"
+},
+"02-20": {
+"y": 1922,
+"t": "Guests at Boulder Creek's New Alpine Hotel picked up an opera broadcast by wireless.",
+"s": "Community (Boulder Creek), 1922-02-25",
+"k": "ev"
+},
+"02-21": {
+"y": 1903,
+"t": "The Mountain Echo reported Boulder Creek's business district had been suddenly lit up by electric lights from the new Elmer electric works.",
+"s": "San Lorenzo Valley Water District history",
+"k": "pub"
+},
+"02-22": {
+"y": 1882,
+"t": "The Washingtonian Society of Boulder Creek held a Washington's Birthday gathering that the Sentinel called one of its most brilliant.",
+"s": "Santa Cruz Sentinel, 1882-03-04",
+"k": "ev"
+},
+"02-23": {
+"y": 2023,
+"t": "Snow blanketed the Santa Cruz Mountains, with up to eight inches falling in and just north of Boulder Creek.",
+"s": "Lookout Santa Cruz",
+"k": "ev",
+"u": "https://lookout.co/santa-cruz-mountains-snow/story"
+},
+"02-24": {
+"y": 1997,
+"t": "The Mount Hermon June beetle and the Zayante band-winged grasshopper, insects found only in the sandhills around Ben Lomond, Mount Hermon and Scotts Valley, became federally protected endangered species.",
+"s": "Federal Register, January 24, 1997",
+"k": "ev",
+"u": "https://www.govinfo.gov/content/pkg/FR-1997-01-24/html/97-1674.htm"
+},
+"02-25": {
+"y": 1922,
+"t": "Widespread sickness closed Boulder Creek schools for a week and postponed nearly everything else, from a dance to a Rebekah initiation and a school mass meeting.",
+"s": "Community (Boulder Creek), 1922-02-25",
+"k": "pub"
+},
+"02-26": {
+"y": 2026,
+"t": "The Press Banner reported on the San Lorenzo Valley Museum's new \"Resorts!\" exhibition in Felton, which revisited the valley's resort era and featured an early 1900s Ben Lomond Hotel sign donated in 2025.",
+"s": "Press Banner",
+"k": "pub",
+"u": "https://pressbanner.com/san-lorenzo-valley-museum-revisits-areas-resort-era-in-new-exhibition/"
+},
+"02-27": {
+"y": 1922,
+"t": "About 1,000 day-old Leghorn chicks arrived by express at Egglanta Ranch near Ben Lomond, filling its two-stove brooder house with peeping.",
+"s": "Community (Boulder Creek), 1922-03-04",
+"k": "ev"
+},
+"02-28": {
+"y": 1880,
+"t": "The flume company gave Boulder Creek School District a free acre on a bench overlooking town, the district's first land for a proper schoolhouse.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-01": {
+"y": 1885,
+"t": "Two men from Sacramento stocked 10,000 trout in Boulder Creek the previous Friday.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"03-02": {
+"y": 1922,
+"t": "Ben Lomond volunteers made a fire run from Mill Street to a burning house at Brackney in six minutes, keeping damage small.",
+"s": "Community (Boulder Creek), 1922-03-11",
+"k": "ev"
+},
+"03-03": {
+"y": 1985,
+"t": "A Santa Cruz Sentinel headline hailed Boulder Creek's new branch library as a dream come true.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-04": {
+"y": 1882,
+"t": "An anniversary poem recalled that just as the Washingtonian Society's founders signed their constitution, a storm-felled tree smashed into the Boulder Creek Hotel's porches.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-05": {
+"y": 1922,
+"t": "A radio receiver was installed at the Hotel Alpine, and the next evening listeners heard the daily news from San Francisco and concerts from Los Altos and San Jose.",
+"s": "Community (Boulder Creek)",
+"k": "ev"
+},
+"03-06": {
+"y": 1922,
+"t": "An advance agent for the Thomas H. Ince film company scouted Boulder Creek for a new picture and a possible permanent studio, eyeing Poverty Flat as a setting.",
+"s": "Community (Boulder Creek), 1922-03-11",
+"k": "ev"
+},
+"03-07": {
+"y": 1900,
+"t": "Writer Josephine Clifford McCrackin's letter headlined SAVE THE TREES ran in the Santa Cruz Sentinel, launching the public campaign that led to Big Basin.",
+"s": "Sempervirens Fund: The Sempervirens Story",
+"k": "ev",
+"u": "https://sempervirens.org/wp-content/uploads/2025/01/Sempervirens-Story-2000.pdf"
+},
+"03-08": {
+"y": 1878,
+"t": "The California Legislature incorporated Felton as a town.",
+"s": "Wikipedia: Felton, California",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Felton,_California"
+},
+"03-09": {
+"y": 1922,
+"t": "The Boulder Creek fire company saved the Lillie home after an attic fire; an old Civil War veteran helped raise the alarm, and a broken hose was mended mid-fight.",
+"s": "Community (Boulder Creek), 1922-03-25",
+"k": "ev"
+},
+"03-10": {
+"y": 1886,
+"t": "W. W. Rollins of Boulder Creek was named in a list of out-of-town people printed in the Santa Cruz Sentinel.",
+"s": "Santa Cruz Sentinel, 1886-03-10",
+"k": "pub"
+},
+"03-11": {
+"y": 1910,
+"t": "Steel magnate Andrew Carnegie visited the Big Trees grove near Felton.",
+"s": "Big Trees Grove blog: Big Trees Grove Timeline",
+"k": "ev",
+"u": "https://bigtreesgrove.blogspot.com/p/draft-big-trees-grove-timeline.html"
+},
+"03-12": {
+"y": 1917,
+"t": "The Santa Cruz Evening News reported that Mary Pickford and twenty-five film players would soon arrive in Santa Cruz, joining the film stars already there.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-13": {
+"y": 1886,
+"t": "Railroad officials moved into the new Boulder Creek depot as carpenters built a 25-foot water tank to supply the hotel, depot and locomotives.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"03-14": {
+"y": 1886,
+"t": "Boulder Creek's new railroad depot was finished and agent J. H. Sargent moved in, as a water tank went up for the station and hotel.",
+"s": "Santa Cruz Sentinel, 1886-03-14",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"03-15": {
+"y": 1887,
+"t": "The Sentinel reported that the South Pacific Coast Railroad, including its Boulder Creek and Felton branch, had been sold in New York for something over six million dollars.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-16": {
+"y": 1901,
+"t": "Governor Henry T. Gage signed the California Redwood Park bill, the law behind what became Big Basin Redwoods State Park near Boulder Creek.",
+"s": "Stanley D. Stevens (1994)",
+"k": "ev"
+},
+"03-17": {
+"y": 1888,
+"t": "George Fetherston arrived in the San Lorenzo Valley; the early Felton settler later planted the redwood now marked as the Felton Heritage Tree.",
+"s": "Historical Marker Database: Felton Heritage Tree",
+"k": "ev",
+"u": "https://www.hmdb.org/m.asp?m=297099"
+},
+"03-18": {
+"y": 1915,
+"t": "The Santa Cruz Evening News reported that Boulder Creek had voted to disincorporate, ending its days as an incorporated city.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-19": {
+"y": 1922,
+"t": "Ben Lomond's Hotel Dickinson announced it would open to the public for the 1922 season the week beginning March 19.",
+"s": "Community (Boulder Creek), 1922-03-18",
+"k": "ev"
+},
+"03-20": {
+"y": 1875,
+"t": "The first quarter mile of the lumber flume was in operation, with about forty eight-foot sections installed each day.",
+"s": "Boulder Creek Local history archive",
+"k": "ev",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"03-21": {
+"y": 1922,
+"t": "Seventy-eight people packed Foresters Hall for the Boulder Creek Improvement Club get-together, its biggest meeting yet, with violin music and dancing.",
+"s": "Community (Boulder Creek), 1922-03-25",
+"k": "ev"
+},
+"03-22": {
+"y": 1922,
+"t": "County schools superintendent Cecil Davis paid a visit to the Boulder Creek Grammar School.",
+"s": "Community (Boulder Creek), 1922-03-25",
+"k": "ev"
+},
+"03-23": {
+"y": 1922,
+"t": "Nurse Laura Blackmore crawled alone into the attic of H. L. Middleton's Villa in Boulder Creek and put out a fire that would otherwise have burned the home.",
+"s": "Community (Boulder Creek), 1922-04-01",
+"k": "ev"
+},
+"03-24": {
+"y": 1897,
+"t": "The Boulder Creek fire boys were about to get a new 700-pound fire bell.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-25": {
+"y": 1922,
+"t": "Asked what she saved first when her Boulder Creek house caught fire, Mrs. Lillie admitted grabbing a rustic fern basket; the fire hose broke but was mended in time.",
+"s": "Community (Boulder Creek), 1922-03-25",
+"k": "pub"
+},
+"03-27": {
+"y": 1886,
+"t": "Grand Master Duncan McPherson was set to institute a new Ancient Order of United Workmen lodge in Boulder Creek that evening, starting with fifteen charter members.",
+"s": "Santa Cruz Sentinel, 1886-03-27",
+"k": "ev"
+},
+"03-28": {
+"y": 1922,
+"t": "Ben Lomond voted 38 to 1 for a public street-lighting district, and townspeople joked about finding the lone no ballot to have it framed.",
+"s": "Community (Boulder Creek), 1922-04-01",
+"k": "ev"
+},
+"03-29": {
+"y": 1922,
+"t": "Former state W.C.T.U. president Mrs. S. J. Dorr spoke at the Boulder Creek Library urging better enforcement of Prohibition under the 18th Amendment.",
+"s": "Community (Boulder Creek), 1922-04-01",
+"k": "ev"
+},
+"03-30": {
+"y": 1887,
+"t": "A fishing writer described a mile-long gorge on Boulder Creek with 300-foot rock walls that only two or three people had ever passed through.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"03-31": {
+"y": 1922,
+"t": "Unopposed candidates were elected to the Boulder Creek Union Elementary and Union High School boards in a quiet Friday afternoon vote.",
+"s": "Community (Boulder Creek), 1922-04-08",
+"k": "ev"
+},
+"04-01": {
+"y": 1885,
+"t": "Thirteen charter members applied to form a Grand Army of the Republic post for Civil War veterans at Boulder Creek.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"04-02": {
+"y": 1887,
+"t": "A profile counted about 550 people in Boulder and Lorenzo, with four hotels, three stores, two livery stables, a laundry and one church.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"04-03": {
+"y": 1903,
+"t": "After his bid for a Clear Creek post office was rejected, John Harvey Logan petitioned again under the name Brookdale, which the government accepted.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"04-04": {
+"y": 1922,
+"t": "A movie company filming at Poverty Flat staged a street carnival in Boulder Creek with many townspeople as extras; half the town had been drifting out to watch the shooting.",
+"s": "Community (Boulder Creek), 1922-04-08",
+"k": "ev"
+},
+"04-05": {
+"y": 1913,
+"t": "The Santa Cruz Evening News reported that Boulder Creek's Odd Fellows held a celebration over a liquidation.",
+"s": "California Digital Newspaper Collection",
+"k": "pub",
+"a": [
+"The I.O.O.F. Hall on Forest Street: Boulder Creek's Odd Fellows",
+"/around-town/boulder-creek-ioof-hall"
+]
+},
+"04-06": {
+"y": 1963,
+"t": "F. Norman Clark's Roaring Camp and Big Trees Narrow Gauge Railroad ran its first steam train out of Felton, bringing passenger rail back to the San Lorenzo Valley.",
+"s": "Santa Cruz Trains: Roaring Camp and Big Trees Narrow-Gauge Railroad",
+"k": "ev",
+"u": "https://www.santacruztrains.com/2018/09/railroads-roaring-camp-big-trees-narrow.html",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"04-07": {
+"y": 1885,
+"t": "Thomas Amner Post No. 79 of the Grand Army of the Republic was organized at Peery's Hall, with 30 local Civil War veterans planning to join.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"04-08": {
+"y": 1922,
+"t": "A letter from Franklin Colburn praised Mrs. Gordon for giving two afternoons a week, unpaid, through rain and shine, to helping Boulder Creek High School students with singing.",
+"s": "Community (Boulder Creek), 1922-04-08",
+"k": "pub"
+},
+"04-09": {
+"y": 1932,
+"t": "The Hotel Rowardennan, by then renamed the Ben Lomond Lodge, burned down.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"04-11": {
+"y": 1868,
+"t": "The county declared a public highway along the San Lorenzo from James Priest's house to the mouth of Boulder Creek, putting $500 toward its first mile.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"04-12": {
+"y": 1902,
+"t": "The California Timber Company was incorporated, as the San Francisco Call reported the next day.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"04-14": {
+"y": 1897,
+"t": "Fire swept the village of Lorenzo beside Boulder Creek, nearly wiping it out with about $15,000 in losses; it made news across California.",
+"s": "California newspapers (CDNC), 1897-04-15",
+"k": "ev"
+},
+"04-15": {
+"y": 1956,
+"t": "The former Felton Presbyterian Church was dedicated as the Faye G. Belardi Memorial Library, Felton's library for the next six decades.",
+"s": "Wikipedia: San Lorenzo Valley Museum",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/San_Lorenzo_Valley_Museum"
+},
+"04-16": {
+"y": 1921,
+"t": "Community, a weekly newspaper published by the Boulder Creek Union High School at $2.00 a year, made its first appearance.",
+"s": "Community (Boulder Creek), 1921-04-16",
+"k": "pub"
+},
+"04-17": {
+"y": 1884,
+"t": "Olive and Foster's new sawmill near Ben Lomond was completed and set to start up that day, cutting 10,000 feet a day with about 18 men.",
+"s": "Santa Cruz Sentinel, 1884-04-17",
+"k": "ev"
+},
+"04-18": {
+"y": 1921,
+"t": "The large Mount Hermon hotel, its restaurant and eight nearby cottages burned to the ground.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"04-19": {
+"y": 1890,
+"t": "The San Francisco Examiner reported that Boulder Creek held first place for the season's rainfall, with 122.11 inches so far that winter.",
+"s": "Wikipedia: Boulder Creek, California",
+"k": "pub",
+"u": "https://en.wikipedia.org/wiki/Boulder_Creek,_California"
+},
+"04-20": {
+"y": 1886,
+"t": "Boulder Creek advertised a social and dance for April 30, admission 25 cents, with proceeds going to pull the stumps out of the road.",
+"s": "Santa Cruz Sentinel, 1886-04-20",
+"k": "pub"
+},
+"04-21": {
+"y": 1921,
+"t": "Boulder Creek's Odd Fellows initiated two new members and reported the lodge prosperous.",
+"s": "Community (Boulder Creek), 1921-04-23",
+"k": "ev",
+"a": [
+"The I.O.O.F. Hall on Forest Street: Boulder Creek's Odd Fellows",
+"/around-town/boulder-creek-ioof-hall"
+]
+},
+"04-22": {
+"y": 1841,
+"t": "Joseph Majors acquired Rancho Zayante on behalf of Isaac Graham, who ran one of the area's earliest lumber mills on the property.",
+"s": "Wikipedia: Felton, California",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Felton,_California"
+},
+"04-23": {
+"y": 1921,
+"t": "A white leghorn hen at Egglanta Ranch in Ben Lomond laid a four-ounce egg over eight inches around, the biggest the ranch had ever seen.",
+"s": "Community (Boulder Creek), 1921-04-30",
+"k": "ev"
+},
+"04-24": {
+"y": 1921,
+"t": "The Boulder Creek Wildcats beat the Ben Lomond Giants 11 to 9 when Sam Ralston came off the bench and hit a home run on the first pitch.",
+"s": "Community (Boulder Creek), 1921-04-30",
+"k": "ev"
+},
+"04-25": {
+"y": 1886,
+"t": "A telephone connection was established between Boulder Creek and the Big Trees grove.",
+"s": "Santa Cruz Sentinel, 1886-04-25",
+"k": "pub"
+},
+"04-26": {
+"y": 1885,
+"t": "The railroad arrived: from this day, through trains connected at Felton with the new branch line to Pacific Mills, Lorenzo and Boulder Creek.",
+"s": "Santa Cruz Sentinel",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"04-27": {
+"y": 1915,
+"t": "The San Francisco Call reported that a Bret Harte film made at Boulder Creek, The Lily of Poverty Flat, was a big hit at the Tivoli.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"04-28": {
+"y": 1885,
+"t": "An Odd Fellows anniversary picnic at Boulder Creek drew about 500 people and featured a Pythian Band parade.",
+"s": "Santa Cruz Sentinel",
+"k": "pub",
+"a": [
+"The I.O.O.F. Hall on Forest Street: Boulder Creek's Odd Fellows",
+"/around-town/boulder-creek-ioof-hall"
+]
+},
+"04-29": {
+"y": 1885,
+"t": "A son was born to the wife of W. S. Rodgers at Summerland Fruit Farm near Boulder Creek.",
+"s": "Santa Cruz Sentinel",
+"k": "ev"
+},
+"04-30": {
+"y": 1921,
+"t": "J. M. Cato bought 40 acres of timber in Whale Bone Canyon near Bear Creek and began building an airplane landing field.",
+"s": "Community (Boulder Creek), 1921-04-30",
+"k": "pub"
+},
+"05-01": {
+"y": 1900,
+"t": "Photographer Andrew P. Hill and other supporters met in the Stanford University library and appointed a committee to explore Big Basin, launching the campaign to save its redwoods.",
+"s": "Sempervirens Fund, The Sempervirens Story",
+"k": "ev",
+"u": "https://sempervirens.org/wp-content/uploads/2025/01/Sempervirens-Story-2000.pdf"
+},
+"05-02": {
+"y": 1954,
+"t": "The Eccles tunnel records vault opened, later holding files for insurance companies, oil firms, local governments including marriage certificates, and the Walt Disney Company.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"05-03": {
+"y": 1885,
+"t": "The Boulder Creek schoolhouse was to be enlarged because the number of children in the district had grown.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"05-04": {
+"y": 1888,
+"t": "Explorer John Charles Fremont and his family visited the Big Trees grove near Felton, home of the hollow redwood long linked to his name.",
+"s": "Big Trees Grove blog: Big Trees Grove Timeline",
+"k": "ev",
+"u": "https://bigtreesgrove.blogspot.com/p/draft-big-trees-grove-timeline.html"
+},
+"05-05": {
+"y": 1908,
+"t": "Sailors of the Great White Fleet visited the Big Trees grove near Felton, and a redwood was named the Fighting Bob Evans Tree for their admiral.",
+"s": "Big Trees Grove blog: Big Trees Grove Timeline",
+"k": "ev",
+"u": "https://bigtreesgrove.blogspot.com/p/draft-big-trees-grove-timeline.html"
+},
+"05-06": {
+"y": 1884,
+"t": "Anglers were reporting good trout catches at Boulder Creek, where Boulder and Bear creeks meet the San Lorenzo, giving fishermen three streams to choose from.",
+"s": "Santa Cruz Sentinel, 1884-05-06",
+"k": "pub"
+},
+"05-07": {
+"y": 1921,
+"t": "Mrs. Anthony was in Boulder Creek looking into how to save the natural redwood gateway that had long marked the town's entrance, and a petition was soon to circulate.",
+"s": "Community (Boulder Creek), 1921-05-07",
+"k": "pub"
+},
+"05-08": {
+"y": 1887,
+"t": "Boulder Creek's baseball club beat Santa Cruz 26 to 17 in a five-inning game played before a large Sunday crowd in Boulder Creek.",
+"s": "Santa Cruz Sentinel, 1887-05-10",
+"k": "ev"
+},
+"05-09": {
+"y": 1885,
+"t": "Santa Cruz was scheduled to be connected with Boulder Creek by telephone, according to a Sentinel notice published the day before.",
+"s": "Santa Cruz Sentinel, 1885-05-08",
+"k": "ev"
+},
+"05-10": {
+"y": 1921,
+"t": "Actor Andrew Robson died in Los Angeles; he was well known in Boulder Creek from the Michelena movie company that filmed Poverty Flat here.",
+"s": "Community (Boulder Creek), 1921-05-14",
+"k": "ev"
+},
+"05-11": {
+"y": 1903,
+"t": "President Theodore Roosevelt visited the Big Trees Grove near Felton, calling the name cards tacked to the redwoods as out of place as tin cans and urging that the trees be protected.",
+"s": "American Presidency Project: Remarks at the Big Tree Grove",
+"k": "ev",
+"u": "https://www.presidency.ucsb.edu/documents/remarks-the-big-tree-grove-santa-cruz-california"
+},
+"05-13": {
+"y": 1885,
+"t": "The railroad began loading freight at Boulder Creek beside J. F. Cunningham's new store, where a depot was expected to go up.",
+"s": "Santa Cruz Sentinel",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"05-14": {
+"y": 1885,
+"t": "The last load of lumber went down the flume from Boulder Creek; after about ten years of service the flume was cut in two to let the railroad cross.",
+"s": "Santa Cruz Sentinel, 1885-05-16",
+"k": "ev",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"05-15": {
+"y": 1900,
+"t": "The Big Basin exploring party was joined at Boulder Creek by San Francisco supervisor Charles Reed and lumber agent Henry Middleton before heading into the redwoods.",
+"s": "Big Basin Redwoods State Park general plan (2013)",
+"k": "ev"
+},
+"05-16": {
+"y": 1884,
+"t": "Brad Morrell lost 100 dollars on the way down from his mill to Boulder Creek, all of it slipping out through a hole in his pocket.",
+"s": "Santa Cruz Sentinel, 1884-05-16",
+"k": "pub"
+},
+"05-17": {
+"y": 1940,
+"t": "Boulder Creek's McKinley Bell was first rung by President McKinley, electrically from Washington, to open an 1897 San Francisco fair before the hose company bought it.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"05-18": {
+"y": 1940,
+"t": "About 4,000 people, many in logger and frontier costume, dedicated Boulder Creek's new $13,000 firehouse and future community center with a parade, potluck dinner, boxing and dancing.",
+"s": "Santa Cruz Sentinel, 1940-05-19",
+"k": "ev"
+},
+"05-19": {
+"y": 1940,
+"t": "Old-timer W. S. Rodgers recalled settlers building a redwood schoolhouse with donated lumber, and a settler's wife teaching six months unpaid so the school could qualify for state aid.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"05-20": {
+"y": 1965,
+"t": "The water district board agreed to offer $1.7 million for the Citizens Utilities Company system, and the company added its Boulder Creek headquarters to the deal.",
+"s": "San Lorenzo Valley Water District history",
+"k": "ev"
+},
+"05-21": {
+"y": 1921,
+"t": "Two Boulder Creek boys braved a night camping in the deep woods of Jamison Creek, which the paper reported as a heroic expedition into the trackless wilderness.",
+"s": "Community (Boulder Creek), 1921-05-21",
+"k": "pub"
+},
+"05-22": {
+"y": 1886,
+"t": "A traveling photographer pitched his tent in front of Cunningham's store in Boulder Creek, ready to take townsfolk's portraits.",
+"s": "Santa Cruz Sentinel, 1886-05-22",
+"k": "pub"
+},
+"05-23": {
+"y": 1880,
+"t": "Passenger trains began running from the Santa Clara Valley over the summit through Felton to Santa Cruz, following freight service that had started on the line in mid-May.",
+"s": "Lisa Robinson, The San Lorenzo Valley (2012)",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"05-24": {
+"y": 1877,
+"t": "John Hooper hosted the first Moonlight Ball at the Big Trees grove near Felton.",
+"s": "Big Trees Grove blog: Big Trees Grove Timeline",
+"k": "ev",
+"u": "https://bigtreesgrove.blogspot.com/p/draft-big-trees-grove-timeline.html"
+},
+"05-25": {
+"y": 1884,
+"t": "A San Francisco angler caught 150 trout in a few hours on King Creek, as the Boulder Creek Hotel filled with Sunday visitors.",
+"s": "Santa Cruz Sentinel, 1884-05-27",
+"k": "ev"
+},
+"05-26": {
+"y": 2022,
+"t": "The Sentinel reported that $186 million had been set aside in the state budget to help Big Basin recover from the 2020 wildfire.",
+"s": "Santa Cruz Sentinel (2022)",
+"k": "pub"
+},
+"05-27": {
+"y": 1884,
+"t": "The Boulder Creek Hotel was filling up with summer visitors, with Sunday arrivals from Oakland and San Francisco listed in the paper.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"05-28": {
+"y": 1929,
+"t": "Workers from J. C. Ralston and Son were dismantling the old Southern Pacific roundhouse at Boulder Creek, built in 1886 when the railroad from Felton replaced the lumber flume.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"05-29": {
+"y": 1886,
+"t": "Summer camping parties, including thirty campers from San Francisco, were arriving in Boulder Creek, with tents pitched at a camp ground next to the Boulder Creek Hotel.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"05-30": {
+"y": 1885,
+"t": "Boulder Creek was to have a street sprinkler that summer.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"05-31": {
+"y": 1884,
+"t": "The Boulder Creek correspondent reported that bears were getting numerous in the Big Basin.",
+"s": "Santa Cruz Sentinel, 1884-05-31",
+"k": "pub"
+},
+"06-01": {
+"y": 1904,
+"t": "California Redwood Park, today's Big Basin, officially opened to campers.",
+"s": "Sempervirens Fund: The Sempervirens Story",
+"k": "ev",
+"u": "https://sempervirens.org/wp-content/uploads/2025/01/Sempervirens-Story-2000.pdf"
+},
+"06-02": {
+"y": 1885,
+"t": "Boulder Creek's Thomas Amner Post joined Santa Cruz veterans for Decoration Day ceremonies at Evergreen Cemetery.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"06-03": {
+"y": 2022,
+"t": "State Parks presented its draft vision for rebuilding fire-damaged Big Basin Redwoods State Park at a community meeting at the Boulder Creek Recreation Hall.",
+"s": "California State Parks",
+"k": "ev",
+"u": "https://www.parks.ca.gov/NewsRelease/1090"
+},
+"06-04": {
+"y": 1965,
+"t": "Boulder Creek Days kicked off its 25th year of pioneer celebration.",
+"s": "California newspapers (CDNC), 1965-06-04",
+"k": "ev"
+},
+"06-05": {
+"y": 1886,
+"t": "Boulder Creek schoolchildren held closing exercises in a packed Lorenzo Hall, and everyone went home sure they had gotten their ten cents' worth.",
+"s": "Santa Cruz Sentinel, 1886-06-08",
+"k": "ev"
+},
+"06-06": {
+"y": 1886,
+"t": "A smoldering sawdust pile nearly burned down J. W. Peery's shingle mill in Lorenzo before a workman spotted the flames just in time.",
+"s": "Santa Cruz Sentinel, 1886-06-08",
+"k": "ev"
+},
+"06-07": {
+"y": 1913,
+"t": "The California Legislature passed a bill funding the first road into Big Basin, running from Saratoga Gap.",
+"s": "Stanley D. Stevens, Map of California Redwood Park (eScholarship)",
+"k": "ev",
+"u": "https://escholarship.org/content/qt2bg6g4b9/qt2bg6g4b9.pdf?t=n6nger"
+},
+"06-09": {
+"y": 1886,
+"t": "Merchant James Cunningham was building a water works for Boulder Creek, with pipe on the ground and a tank planned 100 feet up the hill.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"06-10": {
+"y": 1876,
+"t": "The Sentinel reported that J. D. Patterson would open the Boulder Creek Hotel at Boulder Creek around the 10th of the month.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"06-11": {
+"y": 2008,
+"t": "The Martin Fire started near Martin Road and Highway 9 in Bonny Doon, burning 520 acres and destroying 12 structures.",
+"s": "CAL FIRE incident page",
+"k": "ev",
+"u": "https://www.fire.ca.gov/incidents/2008/6/11/martin-fire/"
+},
+"06-12": {
+"y": 1886,
+"t": "The South Pacific Coast Railroad's timetable offered $1 round-trip tickets to Boulder Creek, with weekday and Sunday trains via Big Trees, Felton and Pacific Mills.",
+"s": "California Digital Newspaper Collection",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"06-13": {
+"y": 1886,
+"t": "The Sunday train brought about fifty day-trippers from San Francisco and San Jose to Camp Boulder, which had just built its own croquet ground.",
+"s": "Santa Cruz Sentinel, 1886-06-16",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"06-14": {
+"y": 1921,
+"t": "Citizens meeting at the New Alpine Hotel organized the Boulder Creek Improvement Club to look after the town's welfare and to beautify and boost Boulder Creek.",
+"s": "Community (Boulder Creek), 1921-06-18",
+"k": "ev"
+},
+"06-15": {
+"y": 1957,
+"t": "The rebuilt Brookdale Lodge was scheduled to reopen its doors, eight months after an October 1956 fire, keeping the creek and trees inside its famous dining room and adding a row of village-style shops.",
+"s": "San Jose Mercury, June 2, 1957, as catalogued by Santa Cruz Public Libraries",
+"k": "ev",
+"u": "https://history.santacruzpl.org/omeka/items/show/136438"
+},
+"06-16": {
+"y": 1887,
+"t": "The 6:50 morning train from Boulder Creek began running straight through to Santa Cruz, arriving at 8:15.",
+"s": "California Digital Newspaper Collection",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"06-17": {
+"y": 1881,
+"t": "The Felton flume set a record, carrying 116,400 feet of lumber in nine hours, the most ever sent down it in a day.",
+"s": "Santa Cruz Sentinel, 1881-06-25",
+"k": "ev",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"06-18": {
+"y": 1921,
+"t": "William S. Hart's film The Testing Block, filmed at Felton, was billed to show at Boulder Creek's Firemen's Hall.",
+"s": "Community (Boulder Creek), 1921-06-11",
+"k": "ev"
+},
+"06-19": {
+"y": 1886,
+"t": "The new school house near Chase's mill up Boulder Creek was dedicated with a social dance and strawberries and cream, raising about $25.",
+"s": "Santa Cruz Sentinel, 1886-06-22",
+"k": "ev"
+},
+"06-20": {
+"y": 1886,
+"t": "Cunningham and Co. expected water to start flowing into Boulder Creek from their new water works within days.",
+"s": "Santa Cruz Sentinel, 1886-06-20",
+"k": "pub"
+},
+"06-21": {
+"y": 1887,
+"t": "Conductor Hollenbeck pitched a tent on the Boulder Creek camp grounds for his family, and that night what the Sentinel's correspondent called a cyclone carried it off and landed it in the main street beside the grounds.",
+"s": "Santa Cruz Sentinel, 1887-06-24",
+"k": "ev"
+},
+"06-22": {
+"y": 1886,
+"t": "A large wildfire broke out on Bear Creek, sweeping through cut-over land and burning posts, shingle bolts and wood on several ranches in a stiff breeze.",
+"s": "Santa Cruz Sentinel, 1886-06-24",
+"k": "ev"
+},
+"06-23": {
+"y": 1982,
+"t": "The Valley Press recalled Boulder Creek's Prohibition days, when the lumber town's saloons closed and, by one story, so much dumped homemade wine flowed into the creek that it ran red.",
+"s": "Valley Press, as catalogued by Santa Cruz Public Libraries",
+"k": "pub",
+"u": "https://history.santacruzpl.org/omeka/items/show/143919"
+},
+"06-24": {
+"y": 1887,
+"t": "More than six hundred summer campers were in and around Boulder Creek, including some who had formerly summered at the Hotel Del Monte.",
+"s": "Santa Cruz Sentinel, 1887-06-24",
+"k": "pub"
+},
+"06-25": {
+"y": 1921,
+"t": "Boulder Creek's sewer system, left to itself for years after the town disincorporated, was finally getting repair estimates from the elected sanitary commission.",
+"s": "Community (Boulder Creek)",
+"k": "pub"
+},
+"06-26": {
+"y": 1921,
+"t": "Thousands of Southern Pacific Social Club members picnicked at Big Trees; one of the special trains derailed between Felton and Big Trees, but no one was badly hurt.",
+"s": "Community (Boulder Creek), 1921-07-02",
+"k": "ev"
+},
+"06-27": {
+"y": 1886,
+"t": "A Boulder Creek store posted a notice that it would close at 2 p.m. on Sundays, partly so its young clerks could enjoy summer with the young ladies in camp.",
+"s": "Santa Cruz Sentinel, 1886-06-30",
+"k": "ev"
+},
+"06-28": {
+"y": 1886,
+"t": "Fire from the sawdust dump at Cunningham and Co.'s mill spread toward the railroad round-house before mill men brought it under control.",
+"s": "Santa Cruz Sentinel, 1886-06-30",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"06-29": {
+"y": 1897,
+"t": "After the Grover lumber company failed, its 400-acre Clear Creek tract was put in the name of Sarah Ann Grover, making her owner of the future site of Brookdale.",
+"s": "Press Banner: Clear cutting Clear Creek",
+"k": "ev",
+"u": "https://pressbanner.com/clear-cutting-clear-creek/"
+},
+"06-30": {
+"y": 1886,
+"t": "About fifty people sat around a huge bonfire at the Boulder Creek camp-ground for an evening concert by the Idlewilde campers.",
+"s": "Santa Cruz Sentinel, 1886-07-02",
+"k": "ev"
+},
+"07-01": {
+"y": 1886,
+"t": "Under the headline \"The Woods Are Full of 'Em,\" the Sentinel reported about 300 campers at Boulder, one of the county's liveliest resorts, buying provisions at local stores and helping the liverymen.",
+"s": "Santa Cruz Sentinel, 1886-07-01",
+"k": "pub"
+},
+"07-02": {
+"y": 1885,
+"t": "A heavy thunderstorm struck Boulder Creek at night, shaking buildings.",
+"s": "Santa Cruz Sentinel, 1885-07-04",
+"k": "ev"
+},
+"07-03": {
+"y": 1921,
+"t": "A Fourth of July fire burned for three days near Sequoia, destroying an old vacant house and an unused shingle mill and scorching several acres of timber.",
+"s": "Community (Boulder Creek), 1921-07-16",
+"k": "ev"
+},
+"07-04": {
+"y": 1921,
+"t": "An estimated 12,000 to 15,000 people visited Big Basin over the Fourth of July, said to be the biggest crowd since it became a state park.",
+"s": "Community (Boulder Creek), 1921-07-09",
+"k": "ev"
+},
+"07-05": {
+"y": 1899,
+"t": "Under the headline Boulder Creek Awakens, the San Francisco Call described the town's Fourth of July procession, with Hose Company No. 1 marching right behind the dignitaries' carriage.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"07-06": {
+"y": 1886,
+"t": "County supervisors told their clerk to draft a franchise ordinance letting J. F. Cunningham lay water pipe along part of the San Lorenzo River road.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"07-07": {
+"y": 1885,
+"t": "The Sioux Scrip Land League of Boulder Creek and Lorenzo held a benefit dance at Trask's Felton Opera House.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"07-08": {
+"y": 1887,
+"t": "Senator Stanford and A. A. Cohen were said to have been at Boulder Creek.",
+"s": "Santa Cruz Sentinel, 1887-07-09",
+"k": "ev"
+},
+"07-09": {
+"y": 1921,
+"t": "A truck hauling railroad ties broke through a Boulder Creek bridge, forcing traffic onto West Park Avenue or the Sand Road for a day.",
+"s": "Community (Boulder Creek)",
+"k": "ev"
+},
+"07-10": {
+"y": 1885,
+"t": "A San Jose correspondent counted about 450 summer campers around Boulder Creek and described an Eastern-style thunder shower.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"07-11": {
+"y": 1921,
+"t": "The Boulder Creek Improvement Club gained five members and moved its Monday meetings to the library.",
+"s": "Community (Boulder Creek), 1921-07-16",
+"k": "ev"
+},
+"07-12": {
+"y": 1884,
+"t": "Chase's sawmill at Boulder Creek burned to the ground, and men had been fighting the spreading fire for four days and nights as it threatened nearby homes.",
+"s": "Santa Cruz Sentinel, 1884-07-12",
+"k": "pub"
+},
+"07-13": {
+"y": 1887,
+"t": "Frost was reported at Boulder Creek on a July Wednesday morning, while campers were still numerous, the hotels were filled to capacity and William Myers had opened the Bodie Billiard Saloon.",
+"s": "Santa Cruz Sentinel, 1887-07-14",
+"k": "ev"
+},
+"07-14": {
+"y": 1887,
+"t": "Cunningham and Co. planned to build a hotel costing about $15,000 next to their Boulder Creek store that fall.",
+"s": "Santa Cruz Sentinel, 1887-07-14",
+"k": "pub"
+},
+"07-15": {
+"y": 1885,
+"t": "It reached 98 degrees in the shade at Boulder Creek on Monday.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"07-16": {
+"y": 1891,
+"t": "Fire broke out in Boulder Creek in the early morning hours; a 1:30 a.m. telephone message told Santa Cruz the town was all on fire.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"07-17": {
+"y": 1921,
+"t": "The San Lorenzo riverbed at the Highlands was ablaze with light on a Sunday night, with the smell of hot dogs, splashing in the river and everybody singing a different song.",
+"s": "Community (Boulder Creek), 1921-07-23",
+"k": "ev"
+},
+"07-18": {
+"y": 1891,
+"t": "The Surf ran an editorial calling the fire's $40,000 loss the town's tuition fee for learning it needed a water supply for fighting fires.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"07-19": {
+"y": 1884,
+"t": "Everyone in Boulder Creek was eager to get a shot at a bear and two cubs spotted about two miles up the San Lorenzo River.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"07-21": {
+"y": 1941,
+"t": "The new San Lorenzo Valley County Water District held its first meeting at the Ben Lomond fire hall.",
+"s": "San Lorenzo Valley Water District history",
+"k": "ev"
+},
+"07-22": {
+"y": 2022,
+"t": "Big Basin Redwoods State Park reopened to visitors by reservation for the first time since the 2020 CZU fire.",
+"s": "California State Parks news release",
+"k": "ev",
+"u": "https://www.parks.ca.gov/NewsRelease/1104",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"07-23": {
+"y": 1921,
+"t": "The new Good Cheer Club held an all-night dance at Middleton's Hall, with tickets 50 cents for men and 25 cents for ladies.",
+"s": "Community (Boulder Creek), 1921-07-16",
+"k": "ev"
+},
+"07-24": {
+"y": 1885,
+"t": "A lost-property notice asked the finder to return an item to G. H. Chappell's store in Boulder Creek.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"07-25": {
+"y": 1921,
+"t": "The Improvement Club got a cost estimate for lighting Main Street, and Mr. McAbee offered two acres outside town as a dump.",
+"s": "Community (Boulder Creek), 1921-07-30",
+"k": "ev"
+},
+"07-27": {
+"y": 1884,
+"t": "The county Republican convention call gave Boulder Creek two of its fifty delegates.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"07-28": {
+"y": 1896,
+"t": "The Evening Sentinel reported that J. H. Armistead had purchased the Boulder Creek Pharmacy.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"07-29": {
+"y": 1885,
+"t": "Julius Lee returned to Watsonville after camping at Boulder Creek.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"07-30": {
+"y": 1886,
+"t": "Boulder Creek's first big fire spread from a saloon to the South Pacific Coast Hotel; the hose was fifty feet too short, and a bucket brigade formed.",
+"s": "San Lorenzo Valley Water District history",
+"k": "ev"
+},
+"07-31": {
+"y": 1885,
+"t": "The Sentinel reported a new Gothic-style Methodist Episcopal church completed at Boulder Creek under builder John Morrow, with a 70-foot steeple and pews for 200.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"08-01": {
+"y": 1921,
+"t": "The Boulder Creek library was scheduled to move across the street into the Y.W.C.A. building.",
+"s": "Community (Boulder Creek)",
+"k": "ev"
+},
+"08-02": {
+"y": 1885,
+"t": "Boulder Creek sweltered at 104 degrees in the shade on a Sunday afternoon.",
+"s": "Santa Cruz Sentinel, 1885-08-04",
+"k": "ev"
+},
+"08-03": {
+"y": 1884,
+"t": "A San Francisco police officer, W. Nichols, and his wife were camping at Boulder Creek.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"08-04": {
+"y": 1886,
+"t": "Ferns three to eight feet long, gathered on Bear Creek about three miles from town, were shipped to San Francisco to decorate the Alcazar Building.",
+"s": "Santa Cruz Sentinel, 1886-08-04",
+"k": "pub"
+},
+"08-05": {
+"y": 1901,
+"t": "A San Francisco Call article noted that a party was heading into Big Basin that week as guests of the Sempervirens Club.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"08-06": {
+"y": 1921,
+"t": "Deer season opened at Bear Creek when the famous deer dog Archibald chased a six-point buck from Shirttail Canyon to Whalebone Gulch.",
+"s": "Community (Boulder Creek), 1921-08-06",
+"k": "pub"
+},
+"08-07": {
+"y": 1974,
+"t": "Tree pruner Hoyt Foster, 148 feet up a Douglas-fir in Big Basin, nearly stepped on a chick sitting in its nest, a find that made ornithological history.",
+"s": "Boulder Creek Local history archive",
+"k": "ev"
+},
+"08-08": {
+"y": 1884,
+"t": "Railroad contractor J. G. Cummings arrived in Santa Cruz ready to put men and teams to work building the new branch line to Boulder Creek.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"08-09": {
+"y": 1921,
+"t": "Boulder Creek voted 178 to 1 for the county good roads bonds; the paper joked the lone no voter must feel mighty lonesome.",
+"s": "Community (Boulder Creek), 1921-08-13",
+"k": "ev"
+},
+"08-10": {
+"y": 1878,
+"t": "Workers were extending a branch of the San Lorenzo flume up Boulder Creek to add its water to the flume.",
+"s": "Santa Cruz Sentinel, 1878-08-10",
+"k": "pub",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"08-11": {
+"y": 1903,
+"t": "John D. Rockefeller and his son visited the Big Trees grove near Felton.",
+"s": "Big Trees Grove blog: Big Trees Grove Timeline",
+"k": "ev",
+"u": "https://bigtreesgrove.blogspot.com/p/draft-big-trees-grove-timeline.html"
+},
+"08-12": {
+"y": 1921,
+"t": "Two mothers and their children hiked from their Big Basin camp to Boulder Creek in about five hours, then rode the Booth stage back the next day.",
+"s": "Community (Boulder Creek), 1921-08-20",
+"k": "ev"
+},
+"08-13": {
+"y": 1921,
+"t": "The Ben Lomond Bakery, which had given a ticket with every cash purchase for weeks, scheduled a drawing that night for a lot at Gibbs Resort in Zayante.",
+"s": "Community (Boulder Creek), 1921-08-13",
+"k": "ev"
+},
+"08-14": {
+"y": 1886,
+"t": "A Felton letter complained that Felton and Boulder Creek went unrepresented at the Republican County Committee because notice arrived an hour after the meeting.",
+"s": "Santa Cruz Sentinel, 1886-08-14",
+"k": "pub"
+},
+"08-15": {
+"y": 1954,
+"t": "Henry Cowell Redwoods State Park was dedicated, combining the Cowell family's gift of about 1,600 acres with the county's Big Trees Park.",
+"s": "Santa Cruz Public Libraries: Cowell Park to be dedicated today",
+"k": "ev",
+"u": "https://history.santacruzpl.org/omeka/items/show/141307"
+},
+"08-16": {
+"y": 2020,
+"t": "A dry lightning storm sparked the fires that became the CZU August Lightning Complex, which went on to burn about 86,500 acres in Santa Cruz and San Mateo counties.",
+"s": "CAL FIRE",
+"k": "ev",
+"u": "https://www.fire.ca.gov/incidents/2020/8/16/czu-lightning-complex-including-warnella-fire",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"08-17": {
+"y": 1921,
+"t": "Shovels, picks, axes and other firefighting gear arrived in Brookdale, stored at Sault's store until a fire house could be built.",
+"s": "Community (Boulder Creek), 1921-08-20",
+"k": "ev"
+},
+"08-18": {
+"y": 2020,
+"t": "As the CZU Lightning Complex fires spread, authorities ordered the evacuation of all of the Boulder Creek Fire Protection District late that night, and residents streamed out of town.",
+"s": "CBS News Bay Area",
+"k": "ev",
+"u": "https://www.cbsnews.com/amp/sanfrancisco/news/czu-august-lightning-complex-wildfires-evacuations-san-mateo-santa-cruz-county",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"08-19": {
+"y": 2020,
+"t": "As the CZU Lightning Complex fires advanced, evacuation orders spread to Ben Lomond and Lompico, with automated calls telling residents to leave that night.",
+"s": "Santa Cruz Local",
+"k": "ev",
+"u": "https://santacruzlocal.org/2020/08/20/fire-evacuations-expand-to-ben-lomond-davenport/",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"08-20": {
+"y": 2020,
+"t": "At 8 a.m., CAL FIRE ordered Felton to evacuate as the CZU Lightning Complex fires spread.",
+"s": "Wikipedia: Felton, California",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Felton,_California",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"08-21": {
+"y": 1938,
+"t": "The Sentinel ran a feature recalling when Boulder Creek was one of the largest lumber camps in California.",
+"s": "Santa Cruz newspapers (CDNC), 1938-08-21",
+"k": "pub"
+},
+"08-22": {
+"y": 1886,
+"t": "The Prohibition Party's candidate for governor was scheduled to speak to the citizens of Boulder Creek.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"08-24": {
+"y": 1884,
+"t": "M. C. Hyland and a crew of 40 Chinese laborers were grading the roadbed for the Boulder Creek and Felton Railroad.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"08-25": {
+"y": 1887,
+"t": "A fire at Boulder destroyed Pickell's blacksmith shop.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"08-26": {
+"y": 1921,
+"t": "The new highway from Santa Cruz to Los Gatos opened to public travel, and many Boulder Creek drivers were among the first to make the trip.",
+"s": "Community (Boulder Creek), 1921-08-27",
+"k": "ev"
+},
+"08-27": {
+"y": 1921,
+"t": "Prince and Princess Valdemar of Denmark motored down from San Francisco with a party of twelve and spent the weekend at Hotel Dickinson in Ben Lomond.",
+"s": "Community (Boulder Creek), 1921-09-03",
+"k": "ev"
+},
+"08-28": {
+"y": 2020,
+"t": "State Parks confirmed the CZU fire had destroyed Big Basin's historic headquarters, main lodge, nature museum, store and ranger station, though the park's wastewater plant survived.",
+"s": "California State Parks news release",
+"k": "ev",
+"u": "https://www.parks.ca.gov/NewsRelease/970",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"08-29": {
+"y": 1921,
+"t": "About 200 people attended the Boulder Creek Improvement Club's Community Night meeting in Foresters' Hall.",
+"s": "Community (Boulder Creek)",
+"k": "ev"
+},
+"08-30": {
+"y": 1884,
+"t": "About 160 graders were a month into building the eight-mile railroad extension from Felton up the San Lorenzo to Boulder Creek, aimed at vast virgin redwood forests.",
+"s": "Santa Cruz Sentinel, 1884-08-30",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"08-31": {
+"y": 1942,
+"t": "The railroad formally abandoned the Eccles stop near Olympia in the Zayante area, which had once had its own post office.",
+"s": "Santa Cruz Trains: Stations: Eccles",
+"k": "ev",
+"u": "https://www.santacruztrains.com/2018/06/stations-eccles.html",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"09-01": {
+"y": 1912,
+"t": "Surveyor John E. Pope dated his Map of California Redwood Park, dedicating it to Rev. Robert E. Kenna, the park commissioner called the father of the park.",
+"s": "Stanley D. Stevens, Map of California Redwood Park (eScholarship)",
+"k": "ev",
+"u": "https://escholarship.org/content/qt2bg6g4b9/qt2bg6g4b9.pdf?t=n6nger"
+},
+"09-02": {
+"y": 1884,
+"t": "The thermometer hit 101 degrees in the shade at Skinner's ranch near Boulder Creek.",
+"s": "Santa Cruz Sentinel, 1884-09-05",
+"k": "ev"
+},
+"09-03": {
+"y": 1921,
+"t": "About 200 members of Bay Area hiking clubs spent Labor Day weekend visiting Big Basin and Boulder Creek.",
+"s": "Community (Boulder Creek), 1921-09-10",
+"k": "ev"
+},
+"09-04": {
+"y": 2020,
+"t": "More than 6,300 CZU fire evacuees were allowed home as orders eased to warnings in parts of Boulder Creek and Bonny Doon.",
+"s": "ABC7 News",
+"k": "ev",
+"u": "https://abc7news.com/post/czu-lightning-complex-more-residents-allowed-to-return-home/6409637/",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"09-05": {
+"y": 1921,
+"t": "Ben Lomond's Hotel Dickinson had a record Labor Day crowd and had to turn many people away.",
+"s": "Community (Boulder Creek), 1921-09-10",
+"k": "ev"
+},
+"09-06": {
+"y": 1919,
+"t": "The Sempervirens Club staged its original forest play, The Soul of Sequoia, at California Redwood Park, now Big Basin, drawing an estimated 3,000 automobiles to the park.",
+"s": "National Register nomination, Historic Resources of Big Basin",
+"k": "ev",
+"u": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/64501222_text"
+},
+"09-07": {
+"y": 1904,
+"t": "Fire destroyed the Union Mill in Big Basin, built by the Boulder Creek Land and Lumber Company; Union Creek is named for it.",
+"s": "Stanley D. Stevens (1994)",
+"k": "ev"
+},
+"09-08": {
+"y": 1904,
+"t": "As fire threatened Big Basin, the warden's wife and six women left the park at 3:15 in the afternoon.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"09-09": {
+"y": 1904,
+"t": "Botanist William Dudley led a party of Stanford students out to help fight the forest fire threatening Big Basin park.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"09-10": {
+"y": 1921,
+"t": "Judge Isaiah Hartman of Boulder Creek was appointed to the county highway commission.",
+"s": "Community (Boulder Creek)",
+"k": "pub"
+},
+"09-11": {
+"y": 1921,
+"t": "More than 400 San Jose Elks were expected at an opening barbecue on their newly purchased tract at Boulder Creek known as the peninsula.",
+"s": "Community (Boulder Creek), 1921-09-10",
+"k": "ev"
+},
+"09-12": {
+"y": 1904,
+"t": "An Associated Press report credited the heroic work of Warden Pilkington, with the able assistance of the McAbee brothers and others, for saving Big Basin from fire.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"09-13": {
+"y": 1873,
+"t": "A branch of the lumber flume was planned to reach up Boulder Creek and Bear Creek.",
+"s": "California Digital Newspaper Collection",
+"k": "pub",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"09-14": {
+"y": 1904,
+"t": "Commissioner Kron told the state redwood park commission that recent forest fires had burned about one third of the Big Basin park.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"09-15": {
+"y": 1885,
+"t": "The Sentinel reported that George Prentice of San Francisco was trying to catch every fish in Boulder Creek.",
+"s": "Santa Cruz Sentinel, 1885-09-15",
+"k": "pub"
+},
+"09-16": {
+"y": 1921,
+"t": "Boulder Creek High School held its annual freshman reception at Big Basin, with dancing in the pavilion, hikes among the redwoods and a moonlight ride home.",
+"s": "Community (Boulder Creek), 1921-09-24",
+"k": "ev"
+},
+"09-17": {
+"y": 1921,
+"t": "Ben Lomond discovered its east-side sand hills could grow tobacco, with stalks over seven feet tall that season.",
+"s": "Community (Boulder Creek), 1921-09-17",
+"k": "pub"
+},
+"09-18": {
+"y": 1884,
+"t": "The Sentinel estimated ten to twelve hundred million feet of saw timber above Lorenzo and predicted about 30 freight cars a day once the railroad to Felton was finished.",
+"s": "Santa Cruz Sentinel",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"09-20": {
+"y": 1904,
+"t": "The San Jose Mercury credited Southern Pacific's resident engineer Farwell and roadmaster Corrigan with saving Boulder Creek from the forest fires that swept part of the Big Basin.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"09-21": {
+"y": 1887,
+"t": "A lit coal-oil lamp fell at the Boulder Hotel; the proprietor's wife threw it outside, setting the porch ablaze, and neighbors beat out the fire with wet blankets.",
+"s": "Santa Cruz Sentinel, 1887-09-22",
+"k": "ev"
+},
+"09-22": {
+"y": 2020,
+"t": "CAL FIRE announced the CZU Lightning Complex fires fully contained after 86,509 acres burned and 1,490 structures were destroyed.",
+"s": "The Almanac",
+"k": "ev",
+"u": "https://www.almanacnews.com/news/2020/09/23/czu-fires-now-100-contained/",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"09-24": {
+"y": 1902,
+"t": "Meeting in San Francisco, the Big Basin Commission voted to buy about 3,800 acres in the Big Basin for the state for $250,000, payable over five years.",
+"s": "California Digital Newspaper Collection",
+"k": "ev"
+},
+"09-25": {
+"y": 1885,
+"t": "The Santa Cruz District Lodge, meeting in Masonic Hall, chose Boulder Creek as the place for its next session.",
+"s": "Santa Cruz Sentinel, 1885-09-25",
+"k": "pub"
+},
+"09-26": {
+"y": 1884,
+"t": "Tongue in cheek, the Sentinel reported a vessel loading 150 tons of chalk rock at landlocked Boulder Creek and joked it would soon need a custom house.",
+"s": "Santa Cruz Sentinel, 1884-09-26",
+"k": "pub"
+},
+"09-27": {
+"y": 1885,
+"t": "John Hartman returned to Boulder Creek after a stay on the Russian River.",
+"s": "Santa Cruz Sentinel, 1885-09-27",
+"k": "pub"
+},
+"09-28": {
+"y": 1921,
+"t": "Bear Creek residents celebrated a just-completed local project by holding a wake at Nordville that evening, where host George Nord served polenta and kickless grape juice.",
+"s": "Community (Boulder Creek), 1921-10-01",
+"k": "ev"
+},
+"09-29": {
+"y": 1885,
+"t": "Forest fires were still burning across the Santa Cruz Mountains, with the woods ablaze three or four miles up Boulder Creek above town.",
+"s": "Santa Cruz Sentinel, 1885-09-29",
+"k": "pub"
+},
+"09-30": {
+"y": 1884,
+"t": "Cunningham's shingle mill was set to move from Felton to Boulder Creek within two weeks, where a shaker machine would be put in.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"10-01": {
+"y": 1921,
+"t": "Middleton's Hall held a movie and dance night, pictures shown during intermission, with men paying 55 cents and ladies 30.",
+"s": "Community (Boulder Creek), 1921-10-01",
+"k": "ev"
+},
+"10-02": {
+"y": 1830,
+"t": "Joseph W. Peery, who later ran Boulder Creek's first post office, was born in Cabell County, in what is now West Virginia.",
+"s": "Martin, History of Santa Cruz County (1911)",
+"k": "ev"
+},
+"10-03": {
+"y": 1885,
+"t": "Boulder Creek sweltered at ninety-eight degrees in the shade.",
+"s": "Santa Cruz Sentinel, 1885-10-04",
+"k": "ev"
+},
+"10-04": {
+"y": 1885,
+"t": "A telephone line was reported working between Felton and Boulder Creek.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"10-05": {
+"y": 1893,
+"t": "The old Santa Cruz and Felton warehouse in Felton, used by the IXL Lime Company, burned and was never replaced.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"10-06": {
+"y": 1917,
+"t": "Billboard reported Beatriz Michelena, working from her producing headquarters at Boulder Creek, had finished filming The Dead Line, her company's first Western feature.",
+"s": "Boulder Creek Local history archive",
+"k": "pub"
+},
+"10-07": {
+"y": 1875,
+"t": "An impromptu excursion ran over the new Felton railroad, days before the line's formal opening.",
+"s": "Boulder Creek Local history archive",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"10-08": {
+"y": 1887,
+"t": "The Harmon brothers ran a sawmill near Boulder.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"10-09": {
+"y": 1791,
+"t": "An eight-year-old girl from the Achistaca village up the San Lorenzo River became the first native person brought into Mission Santa Cruz.",
+"s": "Lisa Robinson, The San Lorenzo Valley (2012)",
+"k": "ev"
+},
+"10-10": {
+"y": 1976,
+"t": "Baseball slugger Pat Burrell, a two-time World Series champion remembered as a Boulder Creek native and one-time San Lorenzo Valley High student, was born.",
+"s": "Wikipedia: Pat Burrell",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Pat_Burrell"
+},
+"10-11": {
+"y": 1922,
+"t": "The Sentinel noted that pieces of the old San Lorenzo Flume were still visible in spots, nearly half a century after it was built.",
+"s": "Boulder Creek Local history archive",
+"k": "pub"
+},
+"10-12": {
+"y": 1912,
+"t": "Lima Locomotive Works finished building the Dixiana, the little Shay steam engine that later became Engine No. 1 at Roaring Camp in Felton.",
+"s": "Roaring Camp Railroads: Historical Facts",
+"k": "ev",
+"u": "https://roaringcamp.com/historical-facts"
+},
+"10-13": {
+"y": 1875,
+"t": "The Santa Cruz and Felton Railroad formally opened, its first train carrying hundreds from the Santa Cruz wharf to Felton.",
+"s": "Boulder Creek Local history archive",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"10-14": {
+"y": 1875,
+"t": "A post office opened at Rocky Ridge, near where the toll road crossed the San Lorenzo River by Buckskin Lawrence's house.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"10-15": {
+"y": 1884,
+"t": "A marriage license was issued to Louis Frenette of Boulder Creek and Sarah Alcorn of Lorenzo, both 57 years old.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"10-16": {
+"y": 1884,
+"t": "A real-estate ad offered a few more choice lots at Boulder, billed as the terminus of the Pescadero and Felton Railroad.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"10-17": {
+"y": 1989,
+"t": "The Loma Prieta earthquake struck, destroying more than 100 homes in the San Lorenzo Valley.",
+"s": "San Lorenzo Valley Water District history",
+"k": "ev"
+},
+"10-18": {
+"y": 1884,
+"t": "A crew managed by J. F. Cunningham was clearing trees from the site of the new town of Boulder.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"10-20": {
+"y": 1885,
+"t": "A Sentinel writer described the great flume that carried the area's wood and lumber down to the railroad at Boulder Creek and Felton.",
+"s": "Santa Cruz Sentinel, 1885-10-20",
+"k": "pub",
+"a": [
+"Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
+"/around-town/riding-the-flume-boulder-creek"
+]
+},
+"10-22": {
+"y": 1921,
+"t": "Mack Kato of Bear Creek expected tourist friends to arrive by Curtiss airplane and planned air service to ship produce during a threatened railroad strike.",
+"s": "Community (Boulder Creek), 1921-10-22",
+"k": "pub"
+},
+"10-23": {
+"y": 1884,
+"t": "W. B. Drew announced that he had sold the Santa Cruz and Boulder Creek stage line to J. C. Nelson and recommended him to travelers.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"10-24": {
+"y": 1896,
+"t": "Charles Campbell Rodgers, a 54-year-old Nova Scotia native, published the first issue of the Mountain Echo, Boulder Creek's newspaper.",
+"s": "Boulder Creek Local history archive",
+"k": "ev"
+},
+"10-25": {
+"y": 2021,
+"t": "Santa Cruz County lifted all debris flow evacuation orders in the CZU fire burn scar after a powerful October storm dropped about seven inches of rain on Ben Lomond in a day and the hillsides held.",
+"s": "County of Santa Cruz",
+"k": "ev",
+"u": "https://www.santacruzcountyca.gov/Portals/0/County/CAO/press%20releases/2021/EvacsLifted.10252021.pdf",
+"a": [
+"The Big Basin Evacuation: Three Days in August 2020",
+"/around-town/big-basin-evacuation-czu-fire"
+]
+},
+"10-26": {
+"y": 1969,
+"t": "Roaring Camp dedicated its little Pratt-truss covered bridge, billed as the shortest covered bridge in the United States, on the 200th anniversary of the Portola expedition's visit to the Santa Cruz area.",
+"s": "Historical Marker Database: Roaring Camp Covered Bridge",
+"k": "ev",
+"u": "https://www.hmdb.org/m.asp?m=190688"
+},
+"10-27": {
+"y": 1891,
+"t": "A second fire destroyed the Dougherty mill on the San Lorenzo River.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"10-28": {
+"y": 1885,
+"t": "The railroad finished its new round house at Boulder Creek and put up a large water tank at the depot.",
+"s": "Santa Cruz Sentinel, 1885-10-28",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"10-29": {
+"y": 1885,
+"t": "Residents talked of a new road from Ben Lomond to Boulder Creek so teams would no longer have to detour through Felton.",
+"s": "Santa Cruz Sentinel, 1885-10-29",
+"k": "pub"
+},
+"10-30": {
+"y": 1921,
+"t": "The San Jose Elks brought 40 Boy Scouts to spend the day at their new, still unnamed park on the Peninsula near Boulder Creek.",
+"s": "Community (Boulder Creek), 1921-11-05",
+"k": "ev"
+},
+"10-31": {
+"y": 1885,
+"t": "Herman Hesse and Stella E. Follett, both of Boulder Creek, took out a marriage license.",
+"s": "Santa Cruz Sentinel, 1885-10-31",
+"k": "pub"
+},
+"11-01": {
+"y": 1921,
+"t": "A San Lorenzo Valley meeting at Ben Lomond unanimously adopted a resolution on world disarmament, introduced by Elisha Brooks, to be sent to Secretary of State Hughes.",
+"s": "Community (Boulder Creek), 1921-11-05",
+"k": "ev"
+},
+"11-02": {
+"y": 1935,
+"t": "The Boulder Creek firemen announced their annual Thanksgiving dance, with Cronin's Dollar Line orchestra.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"11-03": {
+"y": 1886,
+"t": "Senators Stanford and Fair, with officials of the narrow-gauge and Central Pacific railroads, inspected the Boulder Creek branch before reaching Santa Cruz, a visit tied to the proposed purchase of the narrow-gauge.",
+"s": "Santa Cruz Sentinel, 1886-11-04",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"11-04": {
+"y": 1887,
+"t": "Cunningham and Co. of Boulder Creek began advertising for one hundred wood choppers, wanted at once.",
+"s": "Santa Cruz Sentinel, 1887-11-06",
+"k": "ev"
+},
+"11-05": {
+"y": 1921,
+"t": "Dr. and Mrs. Parker held an open house at their new stone house, built in the Italian peasant style amid the Boulder Creek woods.",
+"s": "Community (Boulder Creek), 1921-11-12",
+"k": "ev"
+},
+"11-06": {
+"y": 1937,
+"t": "The Sentinel reported the Boulder Creek Pharmacy nearing completion of a remodel, with new display windows and an indirect lighting system.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"11-07": {
+"y": 1885,
+"t": "James F. Cunningham was appointed postmaster at Boulder Creek.",
+"s": "Santa Cruz Sentinel, 1885-11-07",
+"k": "pub"
+},
+"11-08": {
+"y": 1921,
+"t": "The P.T.A. staged a Tom Thumb wedding at Sweeney's Hall with about 25 children ages three to ten playing the midgets, raising $73.",
+"s": "Community (Boulder Creek), 1921-11-12",
+"k": "ev"
+},
+"11-09": {
+"y": 1874,
+"t": "The Santa Cruz and Felton Railroad was incorporated to build a narrow-gauge line from Santa Cruz up the San Lorenzo River to Felton.",
+"s": "Santa Cruz Trains: Santa Cruz and Felton Railroad",
+"k": "ev",
+"u": "https://santacruztrains.com/2019/10/railroads-santa-cruz-felton-railroad.html"
+},
+"11-11": {
+"y": 1916,
+"t": "Citing high paper costs and unpaid subscriptions, Mountain Echo publisher Luther McQuesten printed an issue on leaves gathered in the forest, the first of three such November issues.",
+"s": "Boulder Creek Local history archive",
+"k": "ev"
+},
+"11-12": {
+"y": 1902,
+"t": "The Santa Cruz Surf wrote that in the late 1880s, with hundreds of rowdy woodsmen in town, Boulder Creek became known as the Dodge City of California.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"11-13": {
+"y": 1886,
+"t": "Boulder Creek planned a Thanksgiving shooting match, a grand ball at Lorenzo Hall and suppers at the Hartman House and Lorenzo Hotel.",
+"s": "Santa Cruz Sentinel, 1886-11-13",
+"k": "pub"
+},
+"11-14": {
+"y": 1933,
+"t": "Permission was granted to fully abandon the Boulder Creek railroad branch, following a petition filed that August.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"11-15": {
+"y": 1884,
+"t": "A tongue-in-cheek Sentinel item said Cleveland, pleased with how a precinct had voted, would name Major L. S. Harmon inspector at the Boulder Creek Custom House.",
+"s": "Santa Cruz Sentinel, 1884-11-15",
+"k": "pub"
+},
+"11-16": {
+"y": 1884,
+"t": "A driver steered his buggy into a low shed at Boulder Creek and had its top neatly taken off.",
+"s": "Santa Cruz Sentinel, 1884-11-19",
+"k": "ev"
+},
+"11-17": {
+"y": 1885,
+"t": "Boulder Creek's Hardscrabble Hotel closed for repairs, promising to reopen on November 30, newly renovated throughout.",
+"s": "Santa Cruz Sentinel, 1885-11-17",
+"k": "pub"
+},
+"11-18": {
+"y": 1885,
+"t": "Work was set to begin the next week on a new post office building at Boulder Creek, after Postmaster Cunningham filed his bond.",
+"s": "Santa Cruz Sentinel, 1885-11-18",
+"k": "pub"
+},
+"11-19": {
+"y": 1921,
+"t": "A steam shovel crew grading the new highway between Ben Lomond and Boulder Creek had pushed past the sharp curve above Phillipshurst, closing the road to traffic for several hours each day.",
+"s": "Community (Boulder Creek), 1921-11-19",
+"k": "pub"
+},
+"11-20": {
+"y": 1961,
+"t": "Valley voters approved a $550,000 water bond, 800 to 300.",
+"s": "San Lorenzo Valley Water District history",
+"k": "ev"
+},
+"11-21": {
+"y": 1902,
+"t": "Crown Prince Vajiravudh of Siam, later King Rama VI, visited the Big Trees grove near Felton.",
+"s": "Big Trees Grove blog: Big Trees Grove Timeline",
+"k": "ev",
+"u": "https://bigtreesgrove.blogspot.com/p/draft-big-trees-grove-timeline.html"
+},
+"11-22": {
+"y": 1887,
+"t": "A big fire crossed the San Lorenzo to the head of Boulder Creek, coming within a quarter mile of W. S. Rodgers' house, and he gathered a force of men to go up and fight it.",
+"s": "Santa Cruz Sentinel, 1887-11-22",
+"k": "pub"
+},
+"11-23": {
+"y": 1884,
+"t": "Railroad workers reached Boulder Creek, trees were falling to clear ground for the new town, and lumber was piled for houses, stores and a hotel to go up at once.",
+"s": "Santa Cruz Sentinel",
+"k": "pub"
+},
+"11-24": {
+"y": 1885,
+"t": "The local train between Boulder Creek and Felton plunged through Bridge No. 4, four miles above Felton, into the San Lorenzo River; the train crew saved themselves by catching hold of the bridge.",
+"s": "Santa Cruz Sentinel, 1885-11-25",
+"k": "ev",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"11-26": {
+"y": 1921,
+"t": "Quo Vadis was presented at Fireman's Hall on Saturday evening as a benefit for St. Michael's Church.",
+"s": "Community (Boulder Creek)",
+"k": "ev"
+},
+"11-27": {
+"y": 1921,
+"t": "A howling north wind, after several freezing nights, stripped the big trees and left the highway near Dickinson's store in Ben Lomond carpeted with leaves.",
+"s": "Community (Boulder Creek), 1921-12-03",
+"k": "ev"
+},
+"11-30": {
+"y": 1930,
+"t": "Santa Cruz County took control of Big Trees as a county park, the result of a four-year campaign led by former lieutenant governor and Santa Cruz mayor William T. Jeter.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"12-01": {
+"y": 1965,
+"t": "The San Lorenzo Valley Water District moved into its new headquarters in Boulder Creek.",
+"s": "San Lorenzo Valley Water District history",
+"k": "ev"
+},
+"12-02": {
+"y": 1960,
+"t": "The first edition of the Valley Press, the San Lorenzo Valley weekly that later became the Press Banner, was published by Ray Smith and Vic McDonald.",
+"s": "Wikipedia: Press Banner",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/Press_Banner"
+},
+"12-03": {
+"y": 1921,
+"t": "Nestor J. McAbee bought and tore down the Washington Hotel on Main Street to build a modern garage in its place.",
+"s": "Community (Boulder Creek), 1921-12-03",
+"k": "pub"
+},
+"12-04": {
+"y": 1981,
+"t": "The Federal Register published the rule creating the Santa Cruz Mountains American Viticultural Area, the official wine region for the mountains around the valley.",
+"s": "Federal Register",
+"k": "pub",
+"u": "https://www.ttb.gov/media/69061/download"
+},
+"12-05": {
+"y": 1884,
+"t": "The Sentinel noted that San Francisco papers were trying to create a new county town called Boultonzo, supposedly near Boulder Creek.",
+"s": "Santa Cruz Sentinel, 1884-12-05",
+"k": "pub"
+},
+"12-06": {
+"y": 1887,
+"t": "The New York Giants baseball team, on a winter tour of California, visited the Big Trees grove near Felton.",
+"s": "Big Trees Grove blog: Big Trees Grove Timeline",
+"k": "ev",
+"u": "https://bigtreesgrove.blogspot.com/p/draft-big-trees-grove-timeline.html"
+},
+"12-07": {
+"y": 1884,
+"t": "C. C. Rodgers advertised redwood timber lands for sale, asking buyers to write to him at Boulder Creek and offering land suited to vines and fruit trees.",
+"s": "Santa Cruz Sentinel, 1884-12-07",
+"k": "pub"
+},
+"12-08": {
+"y": 1841,
+"t": "James Harvey Logan, the judge who created the loganberry and later bought and developed the Brookdale town site, was born in Rockville, Indiana.",
+"s": "Wikipedia: James Harvey Logan",
+"k": "ev",
+"u": "https://en.wikipedia.org/wiki/James_Harvey_Logan"
+},
+"12-09": {
+"y": 1884,
+"t": "The Sentinel recalled that W. S. Crediford's Boulder Creek shingles went to the 1876 Centennial Exhibition, then to Maine, then home again to roof George Dennison's hotel.",
+"s": "Santa Cruz Sentinel, 1884-12-09",
+"k": "pub"
+},
+"12-10": {
+"y": 1921,
+"t": "The county's bridges on the road from Boulder Creek to Big Basin were nearly finished, and the local paper urged the state to build a highway to the park.",
+"s": "Community (Boulder Creek), 1921-12-10",
+"k": "pub"
+},
+"12-11": {
+"y": 1894,
+"t": "The Sacramento Daily Union reported articles of incorporation for the Boulder Creek Hose Company Building Association, with seven directors from Boulder Creek.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"12-12": {
+"y": 1872,
+"t": "A post office run by Joseph Peery opened at the Boulder settlement, an early step toward the town of Boulder Creek.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"12-14": {
+"y": 1870,
+"t": "The Felton post office opened in the town named for John Brooks Felton.",
+"s": "Derek Whaley, Santa Cruz Trains (2015)",
+"k": "ev"
+},
+"12-15": {
+"y": 1887,
+"t": "D. Johnson moved his shoe shop from Santa Cruz to Boulder.",
+"s": "California Digital Newspaper Collection",
+"k": "pub"
+},
+"12-16": {
+"y": 1887,
+"t": "A Southern Pacific land agent secured right of way for five miles of railroad above Boulder Creek, with work to start right after the holidays.",
+"s": "Santa Cruz Sentinel, 1887-12-16",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"12-17": {
+"y": 1921,
+"t": "The Ben Lomond Steam Laundry advertised: Cleanliness is next to godliness, but on which side?",
+"s": "Community (Boulder Creek), 1921-12-17",
+"k": "pub"
+},
+"12-18": {
+"y": 1902,
+"t": "Irvin T. Bloom's sawmill, next to the new redwood park in the Big Basin, started up.",
+"s": "Stanley D. Stevens, Map of California Redwood Park (eScholarship)",
+"k": "ev",
+"u": "https://escholarship.org/content/qt2bg6g4b9/qt2bg6g4b9.pdf?t=n6nger"
+},
+"12-19": {
+"y": 1939,
+"t": "The Santa Cruz Sentinel proposed renaming the San Lorenzo Valley as Big Trees Valley.",
+"s": "Boulder Creek Local history archive",
+"k": "ev"
+},
+"12-20": {
+"y": 1921,
+"t": "The Ben Lomond Improvement Club adopted the slogan \"Visit Ben Lomond Once.\"",
+"s": "Community (Boulder Creek)",
+"k": "ev"
+},
+"12-23": {
+"y": 1916,
+"t": "The last Mountain Echo issue listed in the Santa Cruz Public Library's newspaper index is dated this day in 1916, showing the Boulder Creek paper was still publishing.",
+"s": "Boulder Creek Local history archive",
+"k": "ev"
+},
+"12-24": {
+"y": 1921,
+"t": "Slides and deep mud made the unfinished highway between Ben Lomond and Boulder Creek impassable for autos and nearly so for horses.",
+"s": "Community (Boulder Creek), 1921-12-31",
+"k": "ev"
+},
+"12-25": {
+"y": 1921,
+"t": "A Christmas Day windstorm knocked out electric power across the San Lorenzo Valley, Santa Cruz and San Jose, capping two weeks of rain that made the new highway impassable.",
+"s": "Community (Boulder Creek), 1921-12-31",
+"k": "ev"
+},
+"12-26": {
+"y": 2022,
+"t": "A 22-day run of atmospheric river storms began; by January 17 it had dropped 35.38 inches of rain on Boulder Creek.",
+"s": "National Weather Service",
+"k": "ev",
+"u": "https://www.weather.gov/mtr/AtmosphericRivers_12_2022-01_2023"
+},
+"12-28": {
+"y": 1885,
+"t": "Joseph Palmer's wife and five children arrived in Boulder Creek straight from Liverpool, and the town greeted them with a huge bonfire, firing anvils and a serenade.",
+"s": "Santa Cruz Sentinel, 1885-12-30",
+"k": "ev"
+},
+"12-30": {
+"y": 1887,
+"t": "Work on extending the railroad beyond Boulder Creek was set to begin the following week.",
+"s": "Santa Cruz Sentinel, 1887-12-30",
+"k": "pub",
+"a": [
+"Railroads of the San Lorenzo Valley: The Line That Built Boulder Creek",
+"/around-town/san-lorenzo-valley-railroad-history"
+]
+},
+"12-31": {
+"y": 1921,
+"t": "During the big December storm, Dr. R. B. Hoag had to make some of his house calls on horseback.",
+"s": "Community (Boulder Creek), 1921-12-31",
+"k": "pub"
+}
+}
+}
