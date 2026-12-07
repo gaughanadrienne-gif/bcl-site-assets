@@ -6323,6 +6323,11 @@ function initBclSectionJumps(doc) {
     return [
       /* 1. eyebrows */
       EYEBROW_SEL + ",.bcl-eyebrow-off{display:none !important;}",
+      /* Mountain Status cards drew their category label with ::before. */
+      "#bcl-status .bcl-card::before{content:none !important;display:none !important;}",
+      /* Residents "Need help now" is the panel's only title, so it stays as
+         plain bold text rather than a small caps label. */
+      ".bcl-res-help-k{font-family:Inter,Arial,sans-serif !important;font-size:.95rem !important;font-weight:700 !important;letter-spacing:0 !important;text-transform:none !important;}",
       ".bcl-otd-card{display:flex;flex-direction:column;}",
       ".bcl-otd-card>*{order:2;}.bcl-otd-card>.bcl-otd-text{order:0;}",
       ".bcl-otd-card>.bcl-otd-kick{order:1;" + meta + "color:#626c66 !important;margin:-4px 0 12px !important;}",
