@@ -96,8 +96,17 @@
     actions.append(more, back); grid.after(actions);
     count.setAttribute('role','status'); count.setAttribute('aria-live','polite');
     function apply() {
-      var eligible = Array.from(grid.querySelectorAll('.gb-card')).filter(function(card){return !card.hidden;});
       grid.querySelectorAll('.gb-card').forEach(function(card){card.classList.remove('bcl-batch-hidden');});
+      /* The count says what shows: cards hidden by CSS or repeated by name are left out of it. */
+      var seen = {};
+      var eligible = Array.from(grid.querySelectorAll('.gb-card')).filter(function(card){
+        if (card.hidden || getComputedStyle(card).display === 'none') return false;
+        var h = card.querySelector('h3'), key = h ? h.textContent.trim().toLowerCase() : '';
+        if (key && seen[key]) { card.classList.add('bcl-batch-hidden'); return false; }
+        if (key) seen[key] = true;
+        return true;
+      });
+      
       eligible.forEach(function(card,index){card.classList.toggle('bcl-batch-hidden',index >= limit);});
       count.textContent = Math.min(limit,eligible.length) + ' of ' + eligible.length + ' organizations';
       more.hidden = limit >= eligible.length;

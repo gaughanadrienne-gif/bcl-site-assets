@@ -1174,7 +1174,7 @@
     var verified = monthYear(l.verified_at);
     if (verified) h += '<div class="bcl-dir-verified">Last verified ' + esc(verified) + "</div>";
     var listingUrl = l.article || ("/directory?q=" + encodeURIComponent(l.name || ""));
-    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(l.name, listingUrl)) + '" aria-label="Report a correction for ' + esc(l.name) + '">Something wrong here?</a></div>';
+    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(l.name, listingUrl)) + '" aria-label="Report a correction for ' + esc(l.name) + '">Fix this</a></div>';
     return h + "</div>";
   }
 
@@ -1709,7 +1709,7 @@
     }
     h += '<div class="bcl-verified">SOURCE: ' + esc(job.source || "") + " · VERIFIED " + esc(job.last_verified_at || "") + "</div>";
     h += '<div class="bcl-actionrow"><a href="' + esc(job.canonical_url) + '" target="_blank" rel="noopener" aria-label="Apply for ' + esc(job.title) + ' at ' + esc(employer) + '">Apply at source</a></div>';
-    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(job.title + (employer ? " at " + employer : ""), job.canonical_url)) + '" aria-label="Report a correction for ' + esc(job.title) + '">Report a problem with this listing</a></div>';
+    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(job.title + (employer ? " at " + employer : ""), job.canonical_url)) + '" aria-label="Report a correction for ' + esc(job.title) + '">Fix this</a></div>';
     return h + "</div>";
   }
 
@@ -1905,7 +1905,7 @@
     if (rental.furnished) h += '<div class="bcl-meta">Furnished</div>';
     h += '<div class="bcl-verified">SOURCE: ' + esc(rental.property_manager || rental.source || "") + " · VERIFIED " + esc(rental.last_verified_at || "") + "</div>";
     h += '<div class="bcl-actionrow"><a href="' + esc(rental.canonical_url) + '" target="_blank" rel="noopener" aria-label="View the original listing for ' + esc(rental.headline) + '">View original listing</a></div>';
-    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(rental.headline, rental.canonical_url)) + '" aria-label="Report a correction for ' + esc(rental.headline) + '">Report a problem with this listing</a></div>';
+    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(rental.headline, rental.canonical_url)) + '" aria-label="Report a correction for ' + esc(rental.headline) + '">Fix this</a></div>';
     return h + "</div>";
   }
 
@@ -2257,7 +2257,7 @@
     if (e.url) h += '<a href="' + esc(e.url) + '" target="_blank" rel="noopener" aria-label="Details for ' + esc(e.title) + '">Details</a>';
     if (e.id) h += '<button type="button" class="bcl-ics" data-ics="' + esc(e.id) + '" aria-label="Add ' + esc(e.title) + ' to your calendar">Add to calendar</button>';
     var eventUrl = e.url || ("/events?q=" + encodeURIComponent(e.title || ""));
-    h += '<a class="bcl-event-correction" href="' + esc(correctionHref((e.title || "Event") + (e.start ? " on " + e.start : ""), eventUrl)) + '" aria-label="Report a correction for ' + esc(e.title || "this event") + '">Report a correction</a>';
+    h += '<a class="bcl-event-correction" href="' + esc(correctionHref((e.title || "Event") + (e.start ? " on " + e.start : ""), eventUrl)) + '" aria-label="Report a correction for ' + esc(e.title || "this event") + '">Fix this</a>';
     h += '<div class="bcl-event-cat">' + esc(e.category || "Community") + "</div>";
     return h + "</div>";
   }
@@ -2951,7 +2951,8 @@ function initBclSectionJumps(doc) {
     var page = document.getElementById("bcl-mountain-status");
     if (!page) return;
     var heroNote = page.querySelector(".bcl-hero .bcl-note");
-    if (heroNote) heroNote.innerHTML = "For emergencies, call 911. For official alerts and closures, use the sources below.";
+    /* One 911 line on this page: the Call 911 button in the shortcut row. */
+    if (heroNote && /call 911/i.test(heroNote.textContent)) heroNote.remove();
     // Drop the trailing "does not report whether ... safe" defensive clause.
     [].slice.call(page.querySelectorAll(".bcl-note")).forEach(function (n) {
       n.innerHTML = n.innerHTML.replace(/\s*This page points to official sources;\s*it does not report whether any road, area, or condition is safe\.?/i, "");
@@ -3503,6 +3504,8 @@ function initBclSectionJumps(doc) {
       return;
     }
     if (SHARE_SKIP_PATHS.indexOf(location.pathname.replace(/\/$/, "")) >= 0) return;
+    /* Design refresh Batch B: share buttons only on articles and On This Day. */
+    if (location.pathname.replace(/\/$/, "").indexOf("/on-this-day") !== 0) return;
     var lede = document.querySelector(".bcl-rain-hero .bcl-hero-lede, .bcl-hero .bcl-hero-lede, .bcl-hub-v2 .hero-copy > p");
     /* Jobs and Rentals ship a kicker-and-title hero with no lede paragraph. */
     var host = lede ? lede.parentNode : document.querySelector(".bcl-hero > .bcl-wrap:not(.bcl-hero-grid)");
@@ -3650,7 +3653,7 @@ function initBclSectionJumps(doc) {
     sec.id = "bcl-home-board";
     sec.className = "bcl-section";
     sec.innerHTML = '<div class="bcl-wrap">' +
-      '<div class="bcl-section-head"><div><p class="bcl-kicker">What changed since yesterday</p>' +
+      '<div class="bcl-section-head"><div><p class="bcl-kicker">Updated every morning</p>' +
       "<h2>The local board</h2></div>" +
       '<p class="bcl-dim">Events, work, and places to live in the San Lorenzo Valley, refreshed daily with the source on every listing.</p></div>' +
       '<div class="bcl-board">' +
@@ -3737,7 +3740,7 @@ function initBclSectionJumps(doc) {
         '<span class="bcl-tile-ico">' + exploreIcon(t[0]) + "</span>" +
         '<span class="bcl-tile-txt"><h3>' + esc(t[1]) + "</h3><p>" + esc(t[2]) + "</p></span></a>";
     }).join("");
-    var exploreInner = '<div class="bcl-wrap"><div class="bcl-section-head"><div><p class="bcl-kicker">Everything in one place</p><h2>Explore Boulder Creek</h2></div><p class="bcl-dim">Local information without the scavenger hunt, with sources shown.</p></div><div class="bcl-explore">' + tiles + "</div></div>";
+    var exploreInner = '<div class="bcl-wrap"><div class="bcl-section-head"><div><h2>Explore Boulder Creek</h2></div><p class="bcl-dim">Where to start.</p></div><div class="bcl-explore">' + tiles + "</div></div>";
 
     var anchor = usefulSec || creamGrid;
     if (anchor) {
@@ -4106,7 +4109,7 @@ function initBclSectionJumps(doc) {
         "</div>" +
         '<div class="bcl-count" aria-live="polite"></div><div class="bcl-event-grid" id="bcl-events-list"></div>' +
         '<div class="bcl-load-more" hidden><button type="button" aria-controls="bcl-events-list"></button></div>' +
-        '<div class="bcl-note">Details change. Confirm with the organizer before you go. <a href="/contact">Send a correction or add an event</a>.</div>';
+        '<div class="bcl-note">Confirm with the host before you go. <a href="/contact">Add an event</a>.</div>';
 
       var input = root.querySelector(".bcl-ev-q");
       var catSel = root.querySelector(".bcl-ev-cat");
@@ -4726,23 +4729,23 @@ function initBclSectionJumps(doc) {
       return '<div class="bcl-verdict is-unknown" role="status"><div class="bcl-verdict-mark" aria-hidden="true">?</div><div>' +
         '<div class="bcl-verdict-title">Weather alerts could not be checked.</div>' +
         '<p>That is not an all-clear. Check <a href="https://www.cruzaware.org/">CruzAware</a> and <a href="https://www.weather.gov/mtr/">weather.gov</a>. ' + esc(roadLine) + '</p>' +
-        '<p>If this is an emergency, call 911.</p></div></div>';
+        '</div></div>';
     }
     if (alerts.length) {
       return '<div class="bcl-verdict is-alert" role="alert"><div class="bcl-verdict-mark" aria-hidden="true">!</div><div>' +
         '<div class="bcl-verdict-title">' + (alerts.length === 1 ? "Weather alert in effect: " : alerts.length + " weather alerts in effect: ") + esc(alerts.join(", ")) + '</div>' +
         '<p>Details are below and at <a href="https://www.weather.gov/mtr/">weather.gov</a>. Evacuation orders come from <a href="https://www.cruzaware.org/">CruzAware</a>. ' + esc(roadLine) + '</p>' +
-        '<p>If this is an emergency, call 911.</p></div></div>';
+        '</div></div>';
     }
     return '<div class="bcl-verdict" role="status"><div class="bcl-verdict-mark" aria-hidden="true">&#10003;</div><div>' +
       '<div class="bcl-verdict-title">No weather alerts for Boulder Creek right now.</div>' +
       '<p>' + esc(roadLine) + ' Power and county roads are not tracked here; use the buttons below.</p>' +
-      '<p>If this is an emergency, call 911.</p></div></div>';
+      '</div></div>';
   }
 
   function initStatus(root) {
     root.innerHTML =
-      '<div class="bcl-verdict is-unknown" role="status"><div class="bcl-verdict-mark" aria-hidden="true">&#8230;</div><div><div class="bcl-verdict-title">Checking official alerts&#8230;</div><p>If this is an emergency, call 911. This page links to official sources; it never replaces them.</p></div></div>' +
+      '<div class="bcl-verdict is-unknown" role="status"><div class="bcl-verdict-mark" aria-hidden="true">&#8230;</div><div><div class="bcl-verdict-title">Checking official alerts&#8230;</div><p>This page links to official sources; it never replaces them.</p></div></div>' +
       '<h3>Right now</h3>' +
       /* Use one grid with uniform column counts and card widths. grid-auto-rows:1fr supplies equal heights. */
       '<div class="bcl-status-grid">' +
@@ -5510,9 +5513,7 @@ function initBclSectionJumps(doc) {
         '<section class="bcl-rain-sec"><h2>Storms this water year</h2>' +
         '<div id="bcl-rain-storms">' + rainStormsHTML(payload) + "</div></section>" +
         '<section class="bcl-rain-sec">' + rainMethodHTML(payload) + "</section>" +
-        '<div class="bcl-note">This page is a record, not a warning. For road conditions, air quality, the ' +
-        'river gauge and official alerts, use <a href="' + RAIN.status + '">Mountain Status</a>. In an ' +
-        "emergency, call 911.</div>";
+        '<div class="bcl-note">One rain gauge\'s history. Not a forecast or an alert. For roads, air and official alerts, use <a href="' + RAIN.status + '">Mountain Status</a>.</div>';
 
       root.querySelector("#bcl-rain-season").innerHTML = rainSeasonChart(payload);
       initShare();
@@ -5774,7 +5775,7 @@ function initBclSectionJumps(doc) {
     var kick = (lead ? esc(otdLabel(shown)) : "On this day") + " · " + esc(String(e.y)) + (ago ? " · " + ago : "");
     return '<b>' + kick + "</b>" +
       '<div class="bcl-today-otd-text">' + esc(lead) + esc(e.t) + "</div>" +
-      '<div class="bcl-today-otd-links"><a href="' + otdHref(shown) + '">' + esc(otdLabel(shown)) + ' in history</a> &nbsp;·&nbsp; <a href="' + OTD_PATH + '">All 366 days</a></div>';
+      '<div class="bcl-today-otd-links"><a href="' + otdHref(shown) + '">' + esc(otdLabel(shown)) + ' in history</a> &nbsp;·&nbsp; <a href="' + OTD_PATH + '">Every date</a></div>';
   }
 
   function otdCardHTML(key, e, today, headTag) {
@@ -6714,6 +6715,95 @@ function initBclSectionJumps(doc) {
   }
   /* ===== end Batch A2 ===== */
 
+  /* ===== Design refresh, Batch B: plain copy on Squarespace-held text =====
+     The page text below lives in Squarespace blocks and the footer injection.
+     Each entry swaps one exact line, so a block already edited by hand no-ops. */
+  var BATCH_B_CSS_ID = "bcl-batch-b-css-v1";
+  var B_SWAPS = [
+    { path: "", from: "Gathered in one place, with the source shown for everything.", to: "Every listing links to where it came from." },
+    { path: "*", sel: "footer h2, [aria-label='Boulder Creek Local footer'] h2", from: "Useful local information, gathered with care.", to: "Made in Boulder Creek by a lifelong local." },
+    { path: "/mountain-status", startsWith: "Every panel in the snapshot above is fetched", to: "Pulled live from the official sources each time you open this page." },
+    { path: "/mountain-status", cut: " What follows does not change from day to day: it is the map of the page, not a report on conditions." },
+    { path: "/visit", sel: "h1", fromLoose: "Start in town. Leave room to wander.", to: "A day in Boulder Creek." },
+    { path: "/visit", from: "A walk among the redwoods. A stop along Central Avenue. Leave a little of the day unplanned.", to: "Where to eat, park and walk, from someone who lives here." },
+    { path: "/visit", sel: "h2", from: "A little planning goes a long way.", to: "Before you drive up" },
+    { path: "/visit", sel: "h2", from: "Leave room for a local story.", to: "Stories from town" },
+    { path: "/directory", sel: "h2", from: "Useful details you can act on.", to: "Find a business" },
+    { path: "/about", sel: "h2", from: "It started with a childcare search.", to: "I started this site while trying to find childcare here." },
+    { path: "/rain", startsWith: "This is a record, not a warning.", to: "One rain gauge's history. Not a forecast or an alert." },
+    { path: "/contact", cut: "the Local Letter", to: "the local letter" }
+  ];
+  function bNorm(t) { return String(t || "").replace(/\s+/g, " ").trim(); }
+  function bPathMatches(rule) {
+    var here = location.pathname.replace(/\/$/, "");
+    return rule.path === "*" || here === rule.path;
+  }
+  function bSwapText(root) {
+    B_SWAPS.forEach(function (r) {
+      if (!bPathMatches(r)) return;
+      var els = [].slice.call(root.querySelectorAll(r.sel || "h1, h2, h3, p, .bcl-note, .bcl-hero-lede"));
+      els.forEach(function (el) {
+        var t = bNorm(el.textContent);
+        if (r.fromLoose && bNorm(t.replace(/([.!?])(?=\S)/g, "$1 ")) === r.fromLoose) { el.textContent = r.to; return; }
+        if (r.from && t === r.from && !el.querySelector("a")) { el.textContent = r.to; return; }
+        if (r.startsWith && t.indexOf(r.startsWith) === 0) {
+          var links = el.querySelector("a");
+          if (links && r.path === "/rain") {
+            el.innerHTML = r.to + ' For roads, air and official alerts, use <a href="/mountain-status">Mountain Status</a>.';
+          } else el.textContent = r.to;
+          return;
+        }
+        if (r.from && !r.startsWith && t !== r.from && t.indexOf(r.from) >= 0) {
+          /* Part of a longer paragraph with links: change only the text node. */
+          [].slice.call(el.childNodes).forEach(function (n) {
+            if (n.nodeType === 3 && n.nodeValue.indexOf(r.from) >= 0) n.nodeValue = n.nodeValue.replace(r.from, r.to);
+          });
+        }
+        if (r.cut) {
+          [].slice.call(el.childNodes).forEach(function (n) {
+            if (n.nodeType === 3 && n.nodeValue.indexOf(r.cut) >= 0) n.nodeValue = n.nodeValue.split(r.cut).join(r.to || "");
+          });
+        }
+      });
+    });
+  }
+  function bEventsTidy() {
+    if (location.pathname.replace(/\/$/, "") !== "/events") return;
+    [].slice.call(document.querySelectorAll("main h2")).forEach(function (h) {
+      if (bNorm(h.textContent) !== "Plans change.") return;
+      var sec = h.closest("section") || h.parentNode;
+      if (sec && !sec.querySelector("#bcl-events, .bcl-event-grid")) sec.remove();
+    });
+  }
+  function bRentalsLede() {
+    if (location.pathname.replace(/\/$/, "") !== "/rentals" || document.getElementById("bcl-b-rentals-lede")) return;
+    var h1 = document.querySelector("main h1");
+    if (!h1) return;
+    var p = document.createElement("p");
+    p.id = "bcl-b-rentals-lede";
+    p.className = "bcl-hero-lede";
+    p.textContent = "Rentals here are scarce and go fast. Most are never listed.";
+    h1.parentNode.insertBefore(p, h1.nextSibling);
+  }
+  function initBatchB() {
+    if (typeof document === "undefined") return;
+    if (!document.getElementById(BATCH_B_CSS_ID)) {
+      var st = document.createElement("style");
+      st.id = BATCH_B_CSS_ID;
+      st.textContent = [
+        "main select, footer select{border-radius:0 !important;}",
+        "#bcl-b-rentals-lede{max-width:34em;margin:12px 0 0;}"
+      ].join("\n");
+      document.head.appendChild(st);
+    }
+    var run = function () { bSwapText(document); bEventsTidy(); bRentalsLede(); };
+    run();
+    /* Squarespace and the page tools draw some blocks late; catch them once more. */
+    setTimeout(run, 800);
+    setTimeout(run, 2500);
+  }
+  /* ===== end Batch B ===== */
+
   function boot() {
     legacyFullWidthFallback();
     injectCSS();
@@ -6773,6 +6863,7 @@ function initBclSectionJumps(doc) {
     initShare();
     initBatchA();
     initBatchA2();
+    initBatchB();
   }
 
   if (typeof document !== "undefined") {

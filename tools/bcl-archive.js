@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var BATCH = 8;
-  var CATEGORIES = ['Local News', 'Community Life', 'Business Spotlights', 'Business Overviews', 'Food', 'Local Guides', 'Mountain Living', 'Town & History'];
+  var CATEGORIES = ['Local News', 'Community Life', 'Events', 'Business Spotlights', 'Business Overviews', 'Food', 'Outdoors', 'Local Guides', 'Mountain Living', 'Town & History'];
   function escapeHTML(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
   }
@@ -95,6 +95,9 @@
       more.hidden = limit >= cards.length;
       moreBtn.textContent = 'Load ' + Math.min(BATCH, cards.length - limit) + ' more stories';
       moreBtn.setAttribute('aria-controls', grid.id || 'BlogMasonryContainer');
+      /* One way forward at a time: Squarespace's Older Posts shows once this page is fully shown. */
+      var pager = document.querySelector('.blog-list-pagination, .BlogList-pagination, nav[class*="pagination"]');
+      if (pager) pager.hidden = !more.hidden;
     }
     function renderResults() {
       var matches = matching(archive, input.value, select.value);

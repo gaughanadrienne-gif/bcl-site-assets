@@ -9,7 +9,8 @@ test("no NWS alerts: green banner states only what was checked", () => {
   assert.match(text(h), /No weather alerts for Boulder Creek right now/);
   assert.match(text(h), /No active Caltrans closures/);
   assert.match(text(h), /Power and county roads are not tracked here/);
-  assert.match(text(h), /call 911/);
+  // Design refresh Batch B: the one 911 line on this page is the Call 911 button.
+  assert.doesNotMatch(text(h), /call 911/i);
   assert.doesNotMatch(text(h), /all clear|nothing needs action/i);
 });
 
