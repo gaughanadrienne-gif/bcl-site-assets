@@ -10,6 +10,14 @@ const rentals = require(path.join(__dirname, "../../data/rentals.json")).rentals
 const events = require(path.join(__dirname, "../../data/events.json")).events;
 const source = fs.readFileSync(path.join(__dirname, "../bcl-tools.js"), "utf8");
 
+test("the unconfirmed December 11 Hangout stays off the calendar and search", () => {
+  // Revisit only with organizer evidence specific to this occurrence.
+  const date = "2026-12-11";
+  assert.ok(!events.some(e => e.title === "The Hangout" && e.start.startsWith(date)));
+  assert.ok(!records.some(r => r.t === "event" && r.n === "The Hangout" &&
+    (String(r.d || "").startsWith(date) || String(r.s || "").startsWith(date))));
+});
+
 function first(type, predicate) {
   const record = records.find((r) => r.t === type && (!predicate || predicate(r)));
   assert.ok(record, `expected a ${type} search record`);

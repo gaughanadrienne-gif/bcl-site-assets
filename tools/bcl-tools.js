@@ -1308,6 +1308,19 @@
     return out;
   }
 
+  function addSearchJump(input, label, id) {
+    var intro = document.querySelector("main .bcl-hero-lede");
+    if (!intro || document.getElementById(id + "-link")) return;
+    input.id = id;
+    var link = document.createElement("a");
+    link.id = id + "-link";
+    link.className = "bcl-btn";
+    link.href = "#" + id;
+    link.textContent = label;
+    link.addEventListener("click", function () { input.focus(); });
+    intro.insertAdjacentElement("afterend", link);
+  }
+
   function initListings(root, dataFile, label, opts) {
     opts = opts || {};
     root.innerHTML = '<div class="bcl-count">Loading ' + esc(label) + "…</div>";
@@ -1332,6 +1345,7 @@
         '<div class="bcl-note">Something wrong or missing? <a href="/contact">Send an update</a>.</div>';
 
       var input = root.querySelector("input");
+      if (root.id === "bcl-directory") addSearchJump(input, "Search listings", "bcl-search-directory");
       var select = root.querySelector("select");
       var chips = root.querySelector(".bcl-chips");
       /* Sticky cannot work inside the .bcl-tool wrapper's overflow:hidden, so
@@ -1433,7 +1447,10 @@
         var activeBox = root.querySelector(".bcl-active-filters");
         if (activeBox) activeBox.innerHTML = activeFilterTagsHTML({ q: (input.value || "").trim(), category: cat, group: cat ? "" : activeGroup, open: openNow, local: bcOnly });
         if (!rows.length) {
-          list.innerHTML = '<div class="bcl-unavailable">No listings match that search. A missing business isn’t a judgment, it may just not be verified yet. <a href="/contact">Suggest it</a>.</div>';
+          var foodLink = root.id === "bcl-directory" && q.trim()
+            ? ' <a href="/food?q=' + esc(encodeURIComponent(input.value.trim())) + '">Search Food &amp; Drink for this name</a>.'
+            : '';
+          list.innerHTML = '<div class="bcl-unavailable">No listings match these filters.' + foodLink + ' <a href="/contact">Suggest a listing</a>.</div>';
           if (moreWrap) moreWrap.hidden = true;
           return;
         }
@@ -2919,6 +2936,16 @@ function initBclSectionJumps(doc) {
         intro.textContent = desc;
         host.parentNode.insertBefore(intro, host);
         setDescriptionMeta(desc);
+        if (!host.querySelector("article") && host.classList.contains("blog-masonry-wrapper")) {
+          var message = document.createElement("p");
+          message.className = "bcl-catnav-intro";
+          message.appendChild(document.createTextNode("No stories are published in this category yet. "));
+          var back = document.createElement("a");
+          back.href = "/around-town";
+          back.textContent = "Browse all Around Town stories";
+          message.appendChild(back);
+          host.parentNode.insertBefore(message, host);
+        }
       }
     }).catch(function () {
       /* A missing feed leaves the page exactly as Squarespace served it. */
@@ -4221,6 +4248,7 @@ function initBclSectionJumps(doc) {
         '<div class="bcl-note">Confirm with the host before you go. <a href="/contact">Add an event</a>.</div>';
 
       var input = root.querySelector(".bcl-ev-q");
+      addSearchJump(input, "Find events", "bcl-search-events");
       var catSel = root.querySelector(".bcl-ev-cat");
       var sortSel = root.querySelector(".bcl-ev-sort");
       var fromInput = root.querySelector(".bcl-ev-from");
