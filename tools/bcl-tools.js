@@ -5781,7 +5781,7 @@ function initBclSectionJumps(doc) {
         }).join("");
       })
       .catch(function () {
-        al.innerHTML = '<div class="bcl-today-noalert">NWS alerts are not loading. That is not an all-clear — check <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">weather.gov</a>.</div>';
+        al.innerHTML = '<div class="bcl-today-noalert">NWS alerts are not loading, and that is not an all-clear. Check <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">weather.gov</a>.</div>';
       });
 
     fetchJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + NWS_POINT.lat + "&longitude=" + NWS_POINT.lon + "&current=us_aqi&timezone=America%2FLos_Angeles")
@@ -7026,8 +7026,10 @@ function initBclSectionJumps(doc) {
       /* 3. directory: one category system */
       "#bcl-directory .bcl-controls select{display:none !important;}",
       "#bcl-directory .bcl-cat-same{display:none !important;}",
+      /* every rule that once set the mono label face, in plain type even before the page scan runs (phones) */
+      ".bcl-chip,.bcl-count,.bcl-load-more button,.bcl-card .bcl-sub,.bcl-verified,.bcl-ticker,.bcl-promo-kicker,.bcl-promo-when,.bcl-promo-more,.bcl-verdict,.bcl-res-superseded,.bcl-event-date,.bcl-event-cat,.bcl-cat-head span,.bcl-search-btn--fixed,.bcl-search-group,.bcl-dir-sub,.bcl-dir-badge,.bcl-dir-licence,.bcl-dir-verified,.bcl-dir-flag,.bcl-daterange button,.bcl-ics,.bcl-river-rows div b,.bcl-group-head,.bcl-tier-divider,.bcl-range button,.bcl-today-head span,.bcl-today-row b,.bcl-today-ev span,.bcl-today-otd b,.bcl-otd-kick,.bcl-otd-crumb,.bcl-otd-day,.bcl-recent-cat,.bcl-recent-date,.bcl-board-head a,.bcl-bi-kick,.bcl-today-noalert,.bcl-related-kicker,.bcl-share-label,.bcl-share .bcl-share-btn,.bcl-raincard-lab,.bcl-spot-kick,.bcl-jumpnav a,.bcl-tab,.bcl-badge,.bcl-article-jump,.bcl-menu__p,.bcl-menu-price,.bcl-article-reviewed,.bcl-rain-tile-label,.bcl-rain-field label,.bcl-rain-table thead th,.bcl-rain-flag,.bcl-rain-details summary{font-family:Inter,Arial,sans-serif !important;text-transform:none !important;letter-spacing:normal !important;}",
       /* Batch D: menu dropdowns as quiet panels */
-      ".header-nav-folder-content{background:#fffdf8 !important;border:1px solid #d8d1c1 !important;border-radius:0 !important;box-shadow:0 10px 24px rgba(23,63,54,.10) !important;padding:8px 0 !important;min-width:210px !important;}",
+      ".header-nav-folder-content{text-align:left !important;background:#fffdf8 !important;border:1px solid #d8d1c1 !important;border-radius:0 !important;box-shadow:0 10px 24px rgba(23,63,54,.10) !important;padding:8px 0 !important;min-width:210px !important;}",
       ".header-nav-folder-item{margin:0 !important;}",
       ".header-nav-folder-item a{display:block !important;padding:9px 18px !important;font-family:Inter,Arial,sans-serif !important;font-size:.9rem !important;letter-spacing:normal !important;text-transform:none !important;color:#173f36 !important;line-height:1.3 !important;}",
       ".header-nav-folder-item a:hover,.header-nav-folder-item a:focus-visible{background:#f5f1e7 !important;}",
@@ -7039,7 +7041,7 @@ function initBclSectionJumps(doc) {
       ".bcl-card .bcl-sub,.bcl-sub{font-family:Inter,Arial,sans-serif !important;font-size:.82rem !important;letter-spacing:normal !important;text-transform:none !important;color:#4b5550 !important;}",
       /* 4. homepage */
       ".bcl-today .bcl-today-pets{font-size:.85rem;margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(245,241,231,.2);color:#dfe6de !important;}",
-      ".bcl-today .bcl-today-pets a{color:#f0a883 !important;}",
+      ".bcl-today .bcl-today-pets a,#bcl-today #bcl-today-pets a,#bcl-today-pets a{color:#f0a883 !important;}",
       "#bcl-missing-pets.bcl-c-folded{display:none !important;}",
       /* 5. article business box */
       ".bcl-bizbox{box-sizing:border-box;max-width:none;margin:36px 0 8px;padding:20px 22px;border:1px solid #d8d1c1;background:#fffdf8;}",
