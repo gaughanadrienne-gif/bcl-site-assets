@@ -979,7 +979,9 @@
   function updatedSuffix(stamp, today) {
     var age = dayAge(stamp, today);
     if (age == null || age > STAMP_MAX_AGE_DAYS) return "";
-    return " · DATA UPDATED " + stamp;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(stamp));
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    return " · Updated " + (m ? months[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : stamp);
   }
 
   /* ---------- listings (directory + food) ---------- */
@@ -1206,7 +1208,9 @@
       function cards(rows) {
         return rows.map(function (l) { return listingCard(l, opts); }).join("");
       }
-      out += '<div class="bcl-cat-head"><h3>' + esc(c) + "</h3><span>" + shown + "</span></div>";
+      /* a category named like its group ("Food and Drink" under "Food & Drink") repeats the heading above it */
+      var same = g && String(g).toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ") === String(c).toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ");
+      out += '<div class="bcl-cat-head' + (same ? " bcl-cat-same" : "") + '"><h3>' + esc(c) + "</h3><span>" + shown + "</span></div>";
       if (local.length) {
         out += '<div class="bcl-dir-grid">' + cards(local) + "</div>";
       }
@@ -4889,7 +4893,7 @@ function initBclSectionJumps(doc) {
       alertNames = alerts.map(function (a) { return String((a.properties || {}).event || "Weather alert"); });
       var p0 = res[1].properties.periods[0] || {};
       statusRowSet(nwsRoot, "weather", alerts.length ? "bad" : "ok",
-        alerts.length ? alertNames.join(", ") : "No alerts. " + (p0.name ? p0.name + ": " : "") + (p0.shortForecast || "") + (p0.temperature != null ? ", " + p0.temperature + "°" : ""));
+        alerts.length ? alertNames.join(", ") : "No alerts. " + (p0.name ? p0.name.charAt(0) + p0.name.slice(1).toLowerCase() + ": " : "") + (p0.shortForecast ? p0.shortForecast.charAt(0) + p0.shortForecast.slice(1).toLowerCase() : "") + (p0.temperature != null ? ", " + p0.temperature + "°" : ""));
       var periods = res[1].properties.periods.slice(0, 4);
       var h = "";
       if (alerts.length) {
@@ -5750,6 +5754,8 @@ function initBclSectionJumps(doc) {
          Thursday to Saturday the weekend's next; runs that last for weeks only
          fill what is left. */
       function line(e, kick) {
+        /* sentence case: "THROUGH DEC 31" reads as "Through Dec 31" */
+        kick = String(kick).replace(/\b([A-Z])([A-Z]+)\b/g, function (m, x, y) { return (m === "AM" || m === "PM") ? m : x + y.toLowerCase(); });
         return "<div><span>" + kick + "</span>" + esc(e.title) + (e.location ? " · " + esc(String(e.location).split(",")[0]) : "") + "</div>";
       }
       var dated = upcoming.filter(function (e) { return !evIsOngoing(e, today); });
@@ -6974,11 +6980,18 @@ function initBclSectionJumps(doc) {
       "#bcl-status .bcl-status-shortcuts{margin:14px 0 26px;}",
       /* 3. directory: one category system */
       "#bcl-directory .bcl-controls select{display:none !important;}",
+      "#bcl-directory .bcl-cat-same{display:none !important;}",
+      ".bcl-article-layout .bcl-article-reviewed{max-width:none !important;margin-left:0 !important;margin-right:0 !important;}",
+      ".bcl-cat-head span{font-family:Inter,Arial,sans-serif !important;font-size:.85rem !important;letter-spacing:normal !important;}",
+      "@media (min-width:641px){#bcl-directory .bcl-chips{max-height:none !important;overflow:visible !important;}}",
+      /* late-drawn card sublines (river, air, jobs, listings) in plain type */
+      ".bcl-card .bcl-sub,.bcl-sub{font-family:Inter,Arial,sans-serif !important;font-size:.82rem !important;letter-spacing:normal !important;text-transform:none !important;color:#4b5550 !important;}",
       /* 4. homepage */
-      ".bcl-today-pets{font-size:.92rem;margin:10px 0 0;color:#4b5550;}",
+      ".bcl-today .bcl-today-pets{font-size:.85rem;margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(245,241,231,.2);color:#dfe6de !important;}",
+      ".bcl-today .bcl-today-pets a{color:#f0a883 !important;}",
       "#bcl-missing-pets.bcl-c-folded{display:none !important;}",
       /* 5. article business box */
-      ".bcl-bizbox{box-sizing:border-box;max-width:680px;margin:36px auto 8px;padding:20px 22px;border:1px solid #d8d1c1;background:#fffdf8;}",
+      ".bcl-bizbox{box-sizing:border-box;max-width:none;margin:36px 0 8px;padding:20px 22px;border:1px solid #d8d1c1;background:#fffdf8;}",
       ".bcl-bizbox h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:500;color:#173f36;margin:0 0 10px;}",
       ".bcl-bizbox dl{display:grid;grid-template-columns:7em 1fr;gap:6px 12px;margin:0 0 14px;}",
       ".bcl-bizbox dt{font-weight:600;color:#173f36;}",
