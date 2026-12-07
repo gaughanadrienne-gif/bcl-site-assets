@@ -6349,7 +6349,9 @@ function initBclSectionJumps(doc) {
       ".bcl-head-search:focus-visible{outline:3px solid #d56e47;outline-offset:3px;}",
       ".bcl-search-btn--fixed.bcl-search-btn--desktop{transition:opacity .2s,transform .2s;}",
       ".bcl-search-btn--fixed.bcl-search-btn--rest{opacity:0;transform:translateY(10px);pointer-events:none;}",
-      "@media (max-width:799px){.bcl-head-search{display:none;}}",
+      "@media (max-width:1199px){.bcl-head-search span{display:none;}.bcl-head-search{margin:0 18px 0 20px;}}",
+      /* Below this the nav already needs the room; the floating button stays on. */
+      "@media (max-width:1049px){.bcl-head-search{display:none;}}",
       /* 5. one newsletter */
       "#bcl-inline-newsletter-home,#bcl-inline-newsletter-residents{display:none !important;}"
     ].join("\n");
@@ -6396,7 +6398,12 @@ function initBclSectionJumps(doc) {
     var seen = {};
     function update() {
       var anyVisible = false;
-      for (var k in seen) if (seen[k]) anyVisible = true;
+      for (var k in seen) {
+        /* The header only stands in for the floating button while its own
+           Search control is showing (it is hidden on narrower desktops). */
+        if (k === "0" && !b.offsetWidth) continue;
+        if (seen[k]) anyVisible = true;
+      }
       fixed.classList.toggle("bcl-search-btn--rest", anyVisible);
       fixed.setAttribute("tabindex", anyVisible ? "-1" : "0");
     }
@@ -6405,6 +6412,7 @@ function initBclSectionJumps(doc) {
       update();
     });
     watch.forEach(function (n) { io.observe(n); });
+    window.addEventListener("resize", update);
     fixed.classList.add("bcl-search-btn--rest");
   }
 
