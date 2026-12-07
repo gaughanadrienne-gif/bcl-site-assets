@@ -6568,7 +6568,8 @@ function initBclSectionJumps(doc) {
     /* 3. shapes */
     var w = el.offsetWidth, h = el.offsetHeight;
     var rad = Math.max(parseFloat(cs.borderTopLeftRadius) || 0, parseFloat(cs.borderTopRightRadius) || 0, parseFloat(cs.borderBottomLeftRadius) || 0, parseFloat(cs.borderBottomRightRadius) || 0);
-    var circle = w && h && Math.abs(w - h) <= 4 && rad >= Math.min(w, h) / 2 - 1;
+    /* Pins, counts and dots stay round; a round button with a word in it does not. */
+    var circle = w && h && Math.abs(w - h) <= 4 && rad >= Math.min(w, h) / 2 - 1 && !/[A-Za-z]{2}/.test(el.textContent || "");
     if (rad >= 2 && !circle) el.classList.add("bcl-sq");
     if (cs.boxShadow && cs.boxShadow !== "none" && !circle) el.classList.add("bcl-noshadow");
     var bl = parseFloat(cs.borderLeftWidth) || 0;
