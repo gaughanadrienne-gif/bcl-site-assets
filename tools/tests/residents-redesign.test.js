@@ -36,3 +36,30 @@ test("group copy follows the brand rules", () => {
   const all = t.residentsGroupsHTML() + t.residentsHelpHTML();
   assert.ok(!/\u2014/.test(all), "no em-dashes");
 });
+
+test("hidden newcomer section links go to the visible first-month checklist", () => {
+  assert.equal(t.RES_RETARGET["#newcomer"], "#new-resident-checklist");
+  assert.ok(LIVE_ANCHORS.includes(t.RES_RETARGET["#newcomer"].slice(1)));
+});
+
+test("a target that wraps its details opens the details inside it", () => {
+  const details = { tagName: "DETAILS", open: false };
+  const wrapper = { tagName: "DIV", closest: () => null, querySelector: (s) => (s === "details" ? details : null), scrollIntoView() {} };
+  const saved = global.document;
+  global.document = { getElementById: (id) => (id === "new-resident-checklist" ? wrapper : null) };
+  try {
+    t.openResidentsTarget("#new-resident-checklist");
+    assert.equal(details.open, true);
+  } finally { global.document = saved; }
+});
+
+test("a target inside a details still opens that details", () => {
+  const details = { tagName: "DETAILS", open: false };
+  const inner = { tagName: "DIV", closest: (s) => (s === "details" ? details : null), querySelector: () => null, scrollIntoView() {} };
+  const saved = global.document;
+  global.document = { getElementById: () => inner };
+  try {
+    t.openResidentsTarget("#res-roads");
+    assert.equal(details.open, true);
+  } finally { global.document = saved; }
+});
