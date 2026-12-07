@@ -6480,6 +6480,7 @@ function initBclSectionJumps(doc) {
       /* 2. labels under headings */
       ".blog-item-top-wrapper .blog-item-title{order:1 !important;}",
       ".blog-item-top-wrapper .blog-item-meta-wrapper{order:2 !important;margin-top:10px !important;}",
+      ".blog-item-top-wrapper:has(.bcl-article-title) .blog-item-meta-wrapper{box-sizing:border-box;width:100%;max-width:680px;margin-left:auto !important;margin-right:auto !important;}",
       ".blog-item-summary .blog-title{order:0 !important;}",
       ".blog-item-summary .blog-meta-section{order:1 !important;margin:2px 0 10px !important;}",
       ".bcl-event-card>.bcl-event-title{order:-1 !important;}",
@@ -6492,11 +6493,11 @@ function initBclSectionJumps(doc) {
       ".bcl-section-head p,.bcl-hero-lede,.bcl-note,.bcl-download-copy{max-width:46rem !important;}",
       "#bcl-status .bcl-status-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr)) !important;}",
       ".bcl-event-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) !important;}",
-      ".bcl-related .bcl-recent,.bcl-recent{grid-template-columns:repeat(auto-fill,minmax(280px,1fr)) !important;}",
-      ".bcl-home .bcl-reports-wrap{max-width:1560px !important;padding:0 clamp(22px,5vw,64px) !important;}",
-      ".bcl-home .bcl-home-band{max-width:1560px !important;padding-left:clamp(22px,5vw,64px) !important;padding-right:clamp(22px,5vw,64px) !important;}",
-      ".bcl-home .hb-card{max-width:460px !important;}",
-      ".bcl-home .hb-card p{font-size:1rem !important;line-height:1.55 !important;}",
+      ".bcl-related .bcl-recent{grid-template-columns:repeat(auto-fit,minmax(240px,1fr)) !important;}",
+      "#bcl-home .bcl-reports-wrap{max-width:1560px !important;padding:0 clamp(22px,5vw,64px) !important;}",
+      "#bcl-home-band,#bcl-home .bcl-home-band{max-width:1560px !important;padding-left:clamp(22px,5vw,64px) !important;padding-right:clamp(22px,5vw,64px) !important;}",
+      "#bcl-home .hb-card{max-width:460px !important;}",
+      "#bcl-home .hb-card p{font-size:1rem !important;line-height:1.55 !important;}",
       "@media (max-width:600px){",
       "  .bcl-wrap:has(>.bcl-tool){padding-left:0 !important;padding-right:0 !important;}",
       "  .bcl-wrap>.bcl-tool{border-left:0 !important;border-right:0 !important;}",
@@ -6575,7 +6576,7 @@ function initBclSectionJumps(doc) {
     var mw = cs.maxWidth;
     if (own && /px$/.test(mw)) {
       var px = parseFloat(mw);
-      if (px >= 200 && px < 730 && own.length > 60 && !el.closest(".hb-card, .bcl-event-card, .bcl-recent-card, .bcl-card, form")) el.style.setProperty("max-width", "46rem", "important");
+      if (px >= 200 && px < 700 && size <= 18 && own.length > 60 && !/^H[1-6]$/.test(el.tagName) && !el.closest("article, .bcl-article-layout, .blog-item-content-wrapper, .hb-card, .bcl-event-card, .bcl-recent-card, .bcl-card, form")) el.style.setProperty("max-width", "46rem", "important");
     }
   }
 
