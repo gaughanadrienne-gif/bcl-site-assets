@@ -6449,6 +6449,253 @@ function initBclSectionJumps(doc) {
   }
   /* ===== end Batch A ===== */
 
+  /* ===== Design refresh, Batch A2 (Dec 7, 2026: full page-by-page audit) =====
+     Follows Batch A. Everything below works on the rendered page so it also
+     covers blocks drawn by bcl-archive.js, bcl-usability.js, Squarespace's own
+     blog lists and anything a tool re-renders later.
+     1. No small caps or mono labels: small text set in IBM Plex Mono, uppercase
+        or wide letter spacing becomes plain Inter; text typed in capitals is put
+        into sentence case, keeping acronyms and place names.
+     2. A label never sits above a heading: article and list meta, event dates
+        and the On This Day crumb move under their headings.
+     3. Square corners, no shadows, no thick left accent bars. True circles
+        (map pins, counts, logo dots) stay round.
+     4. Text runs at the body width: section intros, ledes and notes widen to
+        46rem; cramped grids get fewer, wider columns; phone panels go edge to
+        edge so text is not squeezed by two layers of padding.
+     5. Around Town cards use the text-free watercolor instead of the title
+        card with the baked-in label, and show the title as text.
+     6. One newsletter signup per page: the Jobs inline box is dropped. */
+  var BATCH_A2_CSS_ID = "bcl-batch-a2-css-v1";
+  var A2_SCOPE = "main, #footer-sections, .bcl-search-btn--fixed";
+  var A2_SKIP = "header, #header, .header, svg, code, pre, input, select, textarea, option, script, style, noscript";
+
+  function batchA2CSS() {
+    var plain = "font-family:Inter,Arial,sans-serif !important;text-transform:none !important;letter-spacing:normal !important;font-variant:normal !important;";
+    return [
+      ".bcl-plain{" + plain + "}",
+      ".bcl-plain-sm{font-size:.8rem !important;}",
+      ".bcl-sq{border-radius:0 !important;}",
+      ".bcl-noshadow{box-shadow:none !important;}",
+      /* 2. labels under headings */
+      ".blog-item-top-wrapper .blog-item-title{order:1 !important;}",
+      ".blog-item-top-wrapper .blog-item-meta-wrapper{order:2 !important;margin-top:10px !important;}",
+      ".blog-item-summary .blog-title{order:0 !important;}",
+      ".blog-item-summary .blog-meta-section{order:1 !important;margin:2px 0 10px !important;}",
+      ".bcl-event-card>.bcl-event-title{order:-1 !important;}",
+      ".bcl-otd-crumb{margin:8px 0 18px !important;}",
+      ".bcl-group-head{font-family:'Cormorant Garamond',Georgia,serif !important;font-size:1.55rem !important;font-weight:500 !important;letter-spacing:0 !important;text-transform:none !important;color:#173f36 !important;line-height:1.15 !important;padding:0 0 8px !important;margin:40px 0 8px !important;}",
+      ".bcl-recent-title{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;line-height:1.15;color:#173f36;margin:0 0 8px;}",
+      /* 4. widths */
+      ".bcl-section-head:not(:has(>.bcl-sec-viewall)){grid-template-columns:1fr !important;gap:10px !important;}",
+      ".bcl-section-head:has(>.bcl-sec-viewall){grid-template-columns:1fr auto !important;align-items:end !important;}",
+      ".bcl-section-head p,.bcl-hero-lede,.bcl-note,.bcl-download-copy{max-width:46rem !important;}",
+      "#bcl-status .bcl-status-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr)) !important;}",
+      ".bcl-event-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) !important;}",
+      ".bcl-related .bcl-recent,.bcl-recent{grid-template-columns:repeat(auto-fill,minmax(280px,1fr)) !important;}",
+      ".bcl-home .bcl-reports-wrap{max-width:1560px !important;padding:0 clamp(22px,5vw,64px) !important;}",
+      ".bcl-home .bcl-home-band{max-width:1560px !important;padding-left:clamp(22px,5vw,64px) !important;padding-right:clamp(22px,5vw,64px) !important;}",
+      ".bcl-home .hb-card{max-width:460px !important;}",
+      ".bcl-home .hb-card p{font-size:1rem !important;line-height:1.55 !important;}",
+      "@media (max-width:600px){",
+      "  .bcl-wrap:has(>.bcl-tool){padding-left:0 !important;padding-right:0 !important;}",
+      "  .bcl-wrap>.bcl-tool{border-left:0 !important;border-right:0 !important;}",
+      "  .bcl-verdict{padding:14px !important;gap:10px !important;}",
+      "  .bcl-verdict-mark{flex:0 0 24px !important;width:24px !important;height:24px !important;}",
+      "}",
+      /* 6. one newsletter */
+      "#bcl-inline-newsletter-jobs{display:none !important;}"
+    ].join("\n");
+  }
+
+  var A2_ACRONYMS = ["NWS", "AQI", "USGS", "CSLB", "PG&E", "SLV", "SLVWD", "SLVUSD", "CZU", "CAL FIRE", "BCVFD", "NOAA", "CHP", "RSVP", "YMCA", "LLC", "ADA", "DMV", "FAQ", "PDF", "ACIS", "UV", "EV", "ID", "US AQI", "PM2.5", "SCCO", "CA", "KSCO", "II", "III"];
+  var A2_PLACES = ["Boulder Creek", "Santa Cruz", "San Lorenzo", "Ben Lomond", "Felton", "Brookdale", "Big Basin", "Scotts Valley", "Bear Creek", "Zayante", "Lompico", "Los Gatos", "Highway", "California", "Park Hall", "Around Town", "Mountain Status", "On This Day", "Boulder Creek Local"];
+  var A2_CAL = ["January", "February", "March", "April", "June", "July", "August", "September", "October", "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Mon", "Tue", "Tues", "Wed", "Thu", "Thur", "Thurs", "Fri", "Sat", "Sun"];
+
+  function a2Re(word) { return new RegExp("(^|[^A-Za-z0-9])(" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![A-Za-z0-9])", "gi"); }
+
+  /* Sentence case for text typed in capitals. Pure function, exported for tests. */
+  function smartCase(s) {
+    var out = String(s).toLowerCase();
+    out = out.replace(/(^\s*|[.!?:]\s+|\s[·|•]\s+)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+    A2_PLACES.concat(A2_CAL).forEach(function (w) {
+      out = out.replace(a2Re(w), function (m, a) { return a + w; });
+    });
+    A2_ACRONYMS.forEach(function (w) {
+      out = out.replace(a2Re(w), function (m, a) { return a + w; });
+    });
+    out = out.replace(/\bmay(?=\s+\d)/g, "May").replace(/\bi\b/g, "I");
+    out = out.replace(/(\d)\s?(am|pm)\b/g, function (m, d, ap) { return d + " " + ap.toUpperCase(); });
+    return out;
+  }
+
+  function a2IsShouty(t) {
+    var letters = t.replace(/[^A-Za-z]/g, "");
+    if (letters.length < 3 || /[a-z]/.test(t)) return false;
+    /* A lone acronym ("NWS", "PDF") stays as typed. */
+    return smartCase(t).replace(/[^A-Za-z]/g, "") !== letters;
+  }
+
+  function a2Skip(el) { return !el || !el.closest || !!el.closest(A2_SKIP); }
+
+  var a2Seen = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+
+  function a2Element(el, win) {
+    if (a2Seen) { if (a2Seen.has(el)) return; a2Seen.add(el); }
+    if (a2Skip(el)) return;
+    var cs = win.getComputedStyle(el);
+    if (cs.display === "none") return;
+    var size = parseFloat(cs.fontSize) || 16;
+    var own = "";
+    for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) own += c.nodeValue;
+    own = own.trim();
+    /* 1. plain labels: only small text that carries its own words, not bare numbers */
+    if (own && size <= 16.5 && /[A-Za-z]{2}/.test(own)) {
+      var mono = /plex mono|monospace/i.test(cs.fontFamily);
+      var caps = cs.textTransform === "uppercase" || cs.fontVariant.indexOf("small-caps") >= 0;
+      var spaced = parseFloat(cs.letterSpacing) > 0.5;
+      if (mono || caps || spaced) {
+        el.classList.add("bcl-plain");
+        if (size < 12.5) el.classList.add("bcl-plain-sm");
+      }
+    }
+    /* 3. shapes */
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var rad = Math.max(parseFloat(cs.borderTopLeftRadius) || 0, parseFloat(cs.borderTopRightRadius) || 0, parseFloat(cs.borderBottomLeftRadius) || 0, parseFloat(cs.borderBottomRightRadius) || 0);
+    var circle = w && h && Math.abs(w - h) <= 4 && rad >= Math.min(w, h) / 2 - 1;
+    if (rad >= 2 && !circle) el.classList.add("bcl-sq");
+    if (cs.boxShadow && cs.boxShadow !== "none" && !circle) el.classList.add("bcl-noshadow");
+    var bl = parseFloat(cs.borderLeftWidth) || 0;
+    if (bl >= 3 && cs.borderLeftStyle !== "none" && bl > (parseFloat(cs.borderTopWidth) || 0) + 1) {
+      var bt = parseFloat(cs.borderTopWidth) || 0;
+      if (bt > 0) el.style.setProperty("border-left", cs.borderTopWidth + " " + cs.borderTopStyle + " " + cs.borderTopColor, "important");
+      else el.style.setProperty("border-left", "0", "important");
+    }
+    /* 4. text held to a short fixed measure inside a wide column */
+    var mw = cs.maxWidth;
+    if (own && /px$/.test(mw)) {
+      var px = parseFloat(mw);
+      if (px >= 200 && px < 730 && own.length > 60 && !el.closest(".hb-card, .bcl-event-card, .bcl-recent-card, .bcl-card, form")) el.style.setProperty("max-width", "46rem", "important");
+    }
+  }
+
+  function a2TextNodes(root) {
+    if (!root || !document.createTreeWalker) return;
+    var tw = document.createTreeWalker(root, 4, null, false), n, list = [];
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      var v = t.nodeValue;
+      if (!v || v.length > 160) return;
+      var p = t.parentElement;
+      if (a2Skip(p)) return;
+      if (!a2IsShouty(v.trim())) return;
+      var size = parseFloat(window.getComputedStyle(p).fontSize) || 16;
+      if (size > 18) return;
+      t.nodeValue = smartCase(v);
+    });
+  }
+
+  function a2MoveCrumb() {
+    var c = document.querySelector(".bcl-otd-crumb:not([data-bcl-moved])");
+    if (!c) return;
+    var h = c.nextElementSibling;
+    while (h && !/^H[1-3]$/.test(h.tagName)) h = h.nextElementSibling;
+    if (!h) return;
+    c.setAttribute("data-bcl-moved", "1");
+    h.parentNode.insertBefore(c, h.nextSibling);
+  }
+
+  function a2ReadingSlug(a) {
+    var href = a && a.getAttribute && a.getAttribute("href");
+    if (!href) return "";
+    var m = href.replace(/^https?:\/\/[^\/]+/, "").match(/^\/around-town\/([^\/?#]+)\/?(?:[?#].*)?$/);
+    if (!m || m[1] === "category" || m[1] === "tag") return "";
+    return decodeURIComponent(m[1]);
+  }
+
+  function a2Cards(root) {
+    var imgs = (root || document).querySelectorAll(".bcl-recent-img img, .bcl-spot-img img, .blog-item img, .summary-thumbnail-container img");
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.getAttribute("data-bcl-reading")) continue;
+      var item = img.closest(".blog-item, .summary-item, .bcl-recent-card, .bcl-spot");
+      var a = img.closest("a") || (item && item.querySelector("a[href*='/around-town/']"));
+      if (!a && item && item.tagName === "A") a = item;
+      var slug = a2ReadingSlug(a);
+      if (!slug) continue;
+      (function (img, url) {
+        var orig = { src: img.getAttribute("src"), srcset: img.getAttribute("srcset"), dsrc: img.getAttribute("data-src"), dimg: img.getAttribute("data-image") };
+        img.setAttribute("data-bcl-reading", "1");
+        img.onerror = function () {
+          img.onerror = null;
+          if (orig.dsrc) img.setAttribute("data-src", orig.dsrc);
+          if (orig.dimg) img.setAttribute("data-image", orig.dimg);
+          if (orig.srcset) img.setAttribute("srcset", orig.srcset);
+          if (orig.src) img.setAttribute("src", orig.src);
+        };
+        img.removeAttribute("srcset");
+        if (orig.dsrc) img.setAttribute("data-src", url);
+        if (orig.dimg) img.setAttribute("data-image", url);
+        img.setAttribute("src", url);
+      })(img, articleReadingHeaderUrl(slug));
+      var card = img.closest(".bcl-recent-card");
+      if (card && !card.querySelector(".bcl-recent-title")) {
+        var body = card.querySelector(".bcl-recent-body");
+        var t = document.createElement("span");
+        t.className = "bcl-recent-title";
+        t.textContent = img.getAttribute("alt") || "";
+        if (body && t.textContent) body.insertBefore(t, body.querySelector(".bcl-recent-sum") || body.firstChild);
+      }
+    }
+  }
+
+  function a2Pass(roots) {
+    var win = window;
+    roots.forEach(function (root) {
+      if (!root || root.nodeType !== 1) return;
+      if (root.matches && root.matches(A2_SCOPE)) a2Element(root, win);
+      var els = root.getElementsByTagName("*");
+      for (var i = 0; i < els.length; i++) a2Element(els[i], win);
+      a2TextNodes(root);
+    });
+    try { a2MoveCrumb(); } catch (e) {}
+    try { a2Cards(document); } catch (e) {}
+  }
+
+  function initBatchA2() {
+    if (!document.querySelector) return;
+    if (!document.getElementById(BATCH_A2_CSS_ID)) {
+      var st = document.createElement("style");
+      st.id = BATCH_A2_CSS_ID;
+      st.appendChild(document.createTextNode(batchA2CSS()));
+      (document.body || document.head).appendChild(st);
+    }
+    function all() { return Array.prototype.slice.call(document.querySelectorAll(A2_SCOPE)); }
+    a2Pass(all());
+    if (typeof MutationObserver === "undefined") return;
+    var pending = [], timer = null;
+    var mo = new MutationObserver(function (recs) {
+      recs.forEach(function (r) {
+        for (var i = 0; i < r.addedNodes.length; i++) {
+          var n = r.addedNodes[i];
+          if (n.nodeType === 1) pending.push(n);
+          else if (n.nodeType === 3 && n.parentElement) pending.push(n.parentElement);
+        }
+      });
+      if (timer) return;
+      timer = setTimeout(function () {
+        timer = null;
+        var batch = pending.filter(function (n) { return n.isConnected && n.closest && n.closest(A2_SCOPE); });
+        pending = [];
+        if (batch.length) a2Pass(batch);
+      }, 120);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    /* Late layout (fonts, lazy images) can change what reads as a circle. */
+    setTimeout(function () { a2Pass(all()); }, 2500);
+  }
+  /* ===== end Batch A2 ===== */
+
   function boot() {
     legacyFullWidthFallback();
     injectCSS();
@@ -6507,6 +6754,7 @@ function initBclSectionJumps(doc) {
     if (otd) initOnThisDay(otd);
     initShare();
     initBatchA();
+    initBatchA2();
   }
 
   if (typeof document !== "undefined") {
@@ -6552,5 +6800,8 @@ function initBclSectionJumps(doc) {
     module.exports.otdTodayHTML = otdTodayHTML;
     module.exports.otdHubHTML = otdHubHTML;
     module.exports.otdDayHTML = otdDayHTML;
+    module.exports.smartCase = smartCase;
+    module.exports.a2IsShouty = a2IsShouty;
+    module.exports.a2ReadingSlug = a2ReadingSlug;
   }
 })();
