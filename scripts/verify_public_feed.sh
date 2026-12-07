@@ -5,16 +5,42 @@ raw="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}"
 cdn="https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main"
 expected="$RUNNER_TEMP/expected.json"
 served="$RUNNER_TEMP/served.json"
+candidate="$RUNNER_TEMP/candidate.json"
+previous="$RUNNER_TEMP/previous.json"
+
+read_http() {
+  local url=$1 destination=$2 status
+  if ! status=$(curl -sS --max-time 15 -o "$destination" -w '%{http_code}' "$url"); then
+    echo "Read failed for $url (HTTP ${status:-000})." >&2
+    return 1
+  fi
+  if [[ "$status" != 200 ]]; then
+    echo "Read failed for $url (HTTP $status)." >&2
+    return 1
+  fi
+}
+
+read_blob() {
+  local commit=$1 file=$2 destination=$3
+  git show "$commit:data/$file" > "$destination" 2>/dev/null ||
+    read_http "$raw/$commit/data/$file" "$destination"
+}
+
+main_tip() {
+  git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1
+}
 
 read_once() {
   local file=$1
-  mismatch=false
-  revision=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1) || return 1
-  [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || return 1
-  curl -fsS --max-time 15 "$raw/$revision/data/$file" -o "$expected" || return 1
-  curl -fsS --max-time 15 "$cdn/data/$file" -o "$served" || return 1
+  outcome=unavailable
+  revision=$(main_tip) && [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || {
+    echo "Could not resolve refs/heads/main on github.com/$GITHUB_REPOSITORY." >&2
+    return 1
+  }
+  read_blob "$revision" "$file" "$expected" || return 1
+  read_http "$cdn/data/$file" "$served" || return 1
   if cmp -s "$expected" "$served"; then return 0; fi
-  mismatch=true
+  outcome=mismatch
   echo "Mismatch at $revision for $file (SHA-256 expected, served):"
   sha256sum "$expected" "$served"
   return 1
@@ -30,43 +56,50 @@ verify() {
 }
 
 prior_version_still_served() {
-  [[ "$mismatch" == true ]] &&
-    cmp -s "$served" "$RUNNER_TEMP/rentals-before.json" &&
-    cmp -s "$expected" "$RUNNER_TEMP/rentals-candidate.json"
+  [[ "$outcome" == mismatch ]] &&
+    cmp -s "$served" "$previous" && cmp -s "$expected" "$candidate"
 }
 
-recover_rentals() {
-  # The publisher keeps its ordinary purge. Only a first-attempt main push
-  # whose rental file was changed may recover an observed previous version.
-  [[ "$GITHUB_REPOSITORY" == "gaughanadrienne-gif/bcl-site-assets" &&
-     "${GITHUB_EVENT_NAME:-}" == push && "${GITHUB_REF:-}" == refs/heads/main &&
-     "${GITHUB_RUN_ATTEMPT:-}" == 1 && "${BCL_RENTAL_BEFORE:-}" =~ ^[0-9a-f]{40}$ &&
-     "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ && "$mismatch" == true ]] || return 1
-  git show "$GITHUB_SHA:data/rentals.json" > "$RUNNER_TEMP/rentals-candidate.json" || return 1
-  curl -fsS --max-time 15 "$raw/$BCL_RENTAL_BEFORE/data/rentals.json" -o "$RUNNER_TEMP/rentals-before.json" || return 1
+recheck_listing() {
+  local file=$1 before=${BCL_FEED_BEFORE:-} current
+  if [[ "$outcome" == unavailable ]]; then
+    echo "A source or CDN read was unavailable. Retrying $file read-only in five minutes."
+    sleep 300
+    verify "$file"
+    return $?
+  fi
+  [[ "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]] || return 1
+  if [[ "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]]; then
+    before=$(git rev-parse --verify "${GITHUB_SHA}^") || return 1
+  fi
+  [[ "$before" =~ ^[0-9a-f]{40}$ ]] || return 1
+  read_blob "$GITHUB_SHA" "$file" "$candidate" || return 1
+  read_blob "$before" "$file" "$previous" || return 1
   prior_version_still_served || return 1
-
-  echo "Public rentals still match the previous release. Rechecking after the ordinary publisher purge."
+  echo "Public $file matches the previous release. Waiting five minutes for propagation."
   sleep 300
-  if read_once rentals.json; then return 0; fi
-  if [[ "$mismatch" == true ]] && ! cmp -s "$expected" "$RUNNER_TEMP/rentals-candidate.json"; then
-    echo "Rental release superseded. Checking current delivery without a recovery purge."
-    verify rentals.json
+  if read_once "$file"; then return 0; fi
+  if ! prior_version_still_served; then
+    echo "Delivery evidence changed. Rechecking current $file without a purge."
+    verify "$file"
     return $?
   fi
-  prior_version_still_served || return 1
-  # Catch a newer release that arrived while the CDN read was in flight.
-  local current
-  current=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1) || return 1
+  # The publisher owns the ordinary purge. Manual dispatches and reruns only read.
+  [[ "$GITHUB_REPOSITORY" == gaughanadrienne-gif/bcl-site-assets &&
+     "${GITHUB_EVENT_NAME:-}" == push && "${GITHUB_REF:-}" == refs/heads/main &&
+     "${GITHUB_RUN_ATTEMPT:-}" == 1 ]] || return 1
+  # An unrelated newer commit can retain the target blob. Recheck if main moved
+  # while the CDN request was in flight, and never purge for an obsolete release.
+  current=$(main_tip) || return 1
   if [[ "$current" != "$revision" ]]; then
-    verify rentals.json
+    verify "$file"
     return $?
   fi
-  echo "Recovering the stale rentals.json edge once for verified revision $revision."
-  curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/rentals.json" ||
+  echo "Recovering stale data/$file once for verified revision $revision."
+  curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/$file" ||
     echo "Purge receipt unavailable. Checking actual public delivery."
   echo
-  verify rentals.json
+  verify "$file"
 }
 
 for file in "$@"; do
@@ -75,7 +108,7 @@ for file in "$@"; do
     *) echo "Unknown public feed: $file" >&2; exit 2 ;;
   esac
   if verify "$file"; then continue; fi
-  if [[ "$file" == rentals.json ]] && recover_rentals; then continue; fi
+  if [[ "$file" != articles-meta.json ]] && recheck_listing "$file"; then continue; fi
   echo "::error::Public CDN bytes could not be verified for data/$file."
   exit 1
 done
