@@ -6298,6 +6298,143 @@ function initBclSectionJumps(doc) {
     });
   }
 
+  /* ===== Design refresh, Batch A (approved Dec 7, 2026) =====
+     One block so it can be read, changed or removed in one place.
+     1. No eyebrows: the small caps labels above headings are hidden. They are
+        hidden, not deleted, because the Residents jump-nav and section logic
+        read .bcl-kicker text. Fact labels (On This Day date line, board row
+        dates, Today box On This Day line) move under the text as plain meta.
+     2. Empty band: hub pages (Visit, Residents, Map) lost the top padding rule
+        that other tool pages get from :has(.bcl-full).
+     3. One button style: square corners, Inter, rust for primary, forest
+        outline for secondary.
+     4. Search in the desktop header; the floating button shows only once the
+        header has scrolled away and hides over the newsletter band and footer.
+     5. One newsletter signup: the inline box is dropped on Home and Residents,
+        where it sat right above the footer signup, and the Jobs one uses the
+        same name and words as the footer band. */
+  var BATCH_A_CSS_ID = "bcl-batch-a-css-v1";
+  var EYEBROW_SEL = ".bcl-kicker,.hb-kicker,.bcl-res-group-k,.bcl-label,.bcl-related-kicker,.bcl-spot-kick,.bcl-promo-kicker,.bcl-recent-cat";
+  var NEWSLETTER_NAME = "The local letter";
+  var NEWSLETTER_TEXT = "Local events, a weekly business spotlight, and useful things to know about living here. In your inbox every Friday.";
+
+  function batchACSS() {
+    var meta = "font-family:Inter,Arial,sans-serif !important;font-size:.82rem !important;font-weight:400 !important;letter-spacing:0 !important;text-transform:none !important;";
+    return [
+      /* 1. eyebrows */
+      EYEBROW_SEL + ",.bcl-eyebrow-off{display:none !important;}",
+      ".bcl-otd-card{display:flex;flex-direction:column;}",
+      ".bcl-otd-card>*{order:2;}.bcl-otd-card>.bcl-otd-text{order:0;}",
+      ".bcl-otd-card>.bcl-otd-kick{order:1;" + meta + "color:#626c66 !important;margin:-4px 0 12px !important;}",
+      ".bcl-bi{display:flex !important;flex-direction:column;}",
+      ".bcl-bi>*{order:2;}.bcl-bi>.bcl-bi-title{order:0;}",
+      ".bcl-bi>.bcl-bi-kick{order:1;" + meta + "font-size:.8rem !important;color:#626c66 !important;margin:2px 0 0 !important;}",
+      ".bcl-today-otd{display:flex;flex-direction:column;}",
+      ".bcl-today-otd>*{order:2;}.bcl-today-otd>.bcl-today-otd-text{order:0;}",
+      ".bcl-today-otd>b{order:1;" + meta + "color:rgba(255,253,248,.78) !important;margin:4px 0 0 !important;}",
+      /* 2. empty band above hub pages */
+      "main .page-section:has(.bcl-hub-v2),main .page-section:has(#bcl-map){padding-top:0 !important;}",
+      /* 3. one button style */
+      ".hb-btn,.bcl-mapbtn{border-radius:0 !important;font-family:Inter,Arial,sans-serif !important;font-weight:700 !important;letter-spacing:.03em !important;text-transform:none !important;}",
+      ".hb-btn{background:#d56e47 !important;border:1px solid #d56e47 !important;color:#fff !important;}",
+      ".hb-btn:hover{background:#bc5937 !important;border-color:#bc5937 !important;}",
+      ".bcl-mapbtn{background:transparent !important;border:1px solid #173f36 !important;color:#173f36 !important;}",
+      ".bcl-mapbtn:hover{background:#173f36 !important;color:#fff !important;}",
+      ".header-menu .theme-btn--primary,.header-menu .btn,.header-actions .btn,.header-skip-link{border-radius:0 !important;font-family:Inter,Arial,sans-serif !important;}",
+      /* 4. search */
+      ".bcl-head-search{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:6px 2px;margin:0 22px 0 0;cursor:pointer;color:#173f36;font:600 13px/1 Inter,Arial,sans-serif;letter-spacing:.26px;}",
+      ".bcl-head-search svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}",
+      ".bcl-head-search:hover{color:#d56e47;}",
+      ".bcl-head-search:focus-visible{outline:3px solid #d56e47;outline-offset:3px;}",
+      ".bcl-search-btn--fixed.bcl-search-btn--desktop{transition:opacity .2s,transform .2s;}",
+      ".bcl-search-btn--fixed.bcl-search-btn--rest{opacity:0;transform:translateY(10px);pointer-events:none;}",
+      "@media (max-width:799px){.bcl-head-search{display:none;}}",
+      /* 5. one newsletter */
+      "#bcl-inline-newsletter-home,#bcl-inline-newsletter-residents{display:none !important;}"
+    ].join("\n");
+  }
+
+  function batchAEyebrowFallback() {
+    /* Catches any eyebrow added later under a class not in EYEBROW_SEL: a
+       short uppercase, letter-spaced line sitting right above a heading in a
+       BCL block. Data labels are not followed by a heading, so they stay. */
+    var root = document.querySelectorAll(".bcl, [id^='bcl-']");
+    for (var r = 0; r < root.length; r++) {
+      var cands = root[r].querySelectorAll("p, span, div");
+      for (var i = 0; i < cands.length; i++) {
+        var el = cands[i];
+        if (el.children.length || el.classList.contains("bcl-eyebrow-off")) continue;
+        var t = (el.textContent || "").trim();
+        if (!t || t.length > 45) continue;
+        var next = el.nextElementSibling;
+        if (!next || !/^H[1-4]$/.test(next.tagName)) continue;
+        var cs = window.getComputedStyle(el);
+        if (cs.textTransform !== "uppercase" && parseFloat(cs.letterSpacing) < 0.8) continue;
+        el.classList.add("bcl-eyebrow-off");
+      }
+    }
+  }
+
+  function batchAHeaderSearch() {
+    var actions = document.querySelector(".header-display-desktop .header-actions--right");
+    var fixed = document.getElementById("bcl-search-btn");
+    if (!actions || !fixed || document.getElementById("bcl-head-search")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "bcl-head-search";
+    b.className = "bcl-head-search";
+    b.setAttribute("aria-label", "Search the site");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>Search</span>';
+    b.addEventListener("click", function () { fixed.click(); });
+    var cta = actions.querySelector(".header-actions-action--cta");
+    actions.insertBefore(b, cta || actions.firstChild);
+
+    if (!("IntersectionObserver" in window)) return;
+    var header = document.querySelector("header#header") || document.querySelector("header");
+    var watch = [header, document.querySelector(".bcl-newsband"), document.getElementById("footer-sections")].filter(Boolean);
+    var seen = {};
+    function update() {
+      var anyVisible = false;
+      for (var k in seen) if (seen[k]) anyVisible = true;
+      fixed.classList.toggle("bcl-search-btn--rest", anyVisible);
+      fixed.setAttribute("tabindex", anyVisible ? "-1" : "0");
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[watch.indexOf(en.target)] = en.isIntersecting; });
+      update();
+    });
+    watch.forEach(function (n) { io.observe(n); });
+    fixed.classList.add("bcl-search-btn--rest");
+  }
+
+  function batchANewsletter() {
+    if (!/^\/jobs\/?$/.test(location.pathname)) return;
+    var tries = 0;
+    (function rename() {
+      var box = document.getElementById("bcl-inline-newsletter-jobs");
+      if (!box) { if (++tries < 40) setTimeout(rename, 250); return; }
+      var h = box.querySelector("h2"), p = box.querySelector("h2 + p");
+      if (h) h.textContent = NEWSLETTER_NAME;
+      if (p) p.textContent = NEWSLETTER_TEXT;
+    })();
+  }
+
+  function initBatchA() {
+    if (!document.getElementById(BATCH_A_CSS_ID)) {
+      var st = document.createElement("style");
+      st.id = BATCH_A_CSS_ID;
+      st.appendChild(document.createTextNode(batchACSS()));
+      (document.body || document.head).appendChild(st);
+    }
+    try { batchAHeaderSearch(); } catch (e) {}
+    try { batchANewsletter(); } catch (e) {}
+    batchAEyebrowFallback();
+    /* Home board, spotlight and On This Day render after data loads. */
+    setTimeout(batchAEyebrowFallback, 1500);
+    setTimeout(batchAEyebrowFallback, 4000);
+  }
+  /* ===== end Batch A ===== */
+
   function boot() {
     legacyFullWidthFallback();
     injectCSS();
@@ -6355,6 +6492,7 @@ function initBclSectionJumps(doc) {
     var otd = document.getElementById("bcl-otd");
     if (otd) initOnThisDay(otd);
     initShare();
+    initBatchA();
   }
 
   if (typeof document !== "undefined") {
