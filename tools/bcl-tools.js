@@ -3295,15 +3295,34 @@ function initBclSectionJumps(doc) {
       "</div></a>";
   }
 
+  /* The homepage features this week's spotlight in its own card, so the
+     Latest strip skips that post and shows the next one instead. Either fetch
+     can land first; whichever lands second redraws the strip. */
+  var recentState = { root: null, items: null };
+  function featuredSpotSlug() {
+    var a = document.querySelector("#bcl-home-spotlight a.bcl-spot");
+    var m = a && String(a.getAttribute("href") || "").match(/\/around-town\/([^\/?#]+)/);
+    return m ? m[1] : "";
+  }
+  function drawRecentArticles() {
+    var root = recentState.root, items = recentState.items;
+    if (!root || !items) return;
+    var skip = featuredSpotSlug();
+    var newest = items
+      .filter(function (it) { return !skip || it.urlId !== skip; })
+      .sort(function (a, b) { return (b.publishOn || 0) - (a.publishOn || 0); })
+      .slice(0, 3);
+    if (!newest.length) throw new Error("no items");
+    root.innerHTML = newest.map(articleCardHTML).join("");
+  }
+
   function initRecentArticles(root) {
     if (!root) return;
     fetchBlogItems(1)
       .then(function (items) {
-        var newest = items
-          .sort(function (a, b) { return (b.publishOn || 0) - (a.publishOn || 0); })
-          .slice(0, 3);
-        if (!newest.length) throw new Error("no items");
-        root.innerHTML = newest.map(articleCardHTML).join("");
+        recentState.root = root;
+        recentState.items = items;
+        drawRecentArticles();
       })
       .catch(function () {
         // If the feed is unavailable, drop the whole section rather than show an empty block.
@@ -4047,6 +4066,7 @@ function initBclSectionJumps(doc) {
         }
         sec.innerHTML = '<div class="bcl-wrap">' + spotlightCardHTML(entry, item) + "</div>";
         sec.style.display = "";
+        try { drawRecentArticles(); } catch (e) {}
 
         var link = sec.querySelector("a.bcl-spot");
         if (link) {
