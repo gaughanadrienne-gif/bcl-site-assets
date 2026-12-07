@@ -42,13 +42,14 @@
 
   /* Resident-first ordering: everyday needs lead; search-once categories close the page. */
   var CAT_GROUPS = [
-    ["Home & Property", ["General Contractors & Construction", "Plumbing & HVAC", "Electrical & Solar", "Landscaping & Gardening", "Tree Care & Defensible Space", "Excavation, Grading & Paving", "Handyman & Property Maintenance", "House Cleaning", "Well & Pump / Water", "Home Services & Repair"]],
-    ["Health & Personal", ["Health & Wellness", "Sports & Fitness", "Beauty", "Pets & Animals", "Pets", "Florists"]],
+    /* Batch C: the Directory opens on food, shops and everyday services; home trades follow. */
+    ["Food & Drink", ["Food and Drink", "Vineyards & Wine Tasting"]],
     ["Shops & Essentials", ["Shopping", "Errands & Essentials", "Automotive", "Transportation", "Utilities & Essential Services"]],
-    ["Money & Property", ["Money & Professional Services", "Real Estate"]],
+    ["Health & Personal", ["Health & Wellness", "Sports & Fitness", "Beauty", "Pets & Animals", "Pets", "Florists"]],
     ["Family & Learning", ["Education & Childcare"]],
     ["Community & Civic", ["Community & Nonprofit", "Government & Public Services", "Emergency & Public Safety", "Parks & Recreation", "Arts & Culture"]],
-    ["Food & Drink", ["Food and Drink", "Vineyards & Wine Tasting"]],
+    ["Home & Property", ["General Contractors & Construction", "Plumbing & HVAC", "Electrical & Solar", "Landscaping & Gardening", "Tree Care & Defensible Space", "Excavation, Grading & Paving", "Handyman & Property Maintenance", "House Cleaning", "Well & Pump / Water", "Home Services & Repair"]],
+    ["Money & Property", ["Money & Professional Services", "Real Estate"]],
     ["Stay", ["Lodging"]],
     ["Weddings & Celebrations", ["Event Venues", "Catering & Bar", "Cakes & Desserts", "Wedding Services", "Party Rentals & Decor", "Kids Parties"]]
   ];
@@ -407,7 +408,7 @@
       ".bcl-event-title{font-weight:600;color:#173f36 !important;font-size:.96rem;line-height:1.3;}",
       ".bcl-event-meta{font-size:.8rem;color:#626c66 !important;line-height:1.4;}",
       ".bcl-event-cat{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.08em;color:#2f6754 !important;text-transform:uppercase;margin-top:auto;padding-top:6px;}",
-      ".bcl-event-notice{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.08em;color:#8f4f45 !important;text-transform:uppercase;font-weight:700;}",
+      ".bcl-event-notice{font-family:Inter,Arial,sans-serif;font-size:.85rem;color:#4b5550 !important;font-weight:400;}",
       ".bcl-event-card a{color:#2e6b46 !important;font-size:.82rem;}",
       ".bcl-event-correction{margin-top:3px;}",
       ".bcl-cat-head{display:flex;align-items:center;gap:10px;margin:28px 0 12px;}",
@@ -4071,6 +4072,37 @@ function initBclSectionJumps(doc) {
     }, true);
   }
 
+  /* ---------- Batch C helpers for the events page ---------- */
+  var EV_TOWNS = ["Boulder Creek", "Felton", "Ben Lomond"];
+  function eventTown(e) {
+    var loc = String((e || {}).location || "");
+    for (var i = 0; i < EV_TOWNS.length; i++) if (loc.indexOf(EV_TOWNS[i]) >= 0) return EV_TOWNS[i];
+    return "";
+  }
+  function eventIsFree(e) {
+    var t = [e.title, e.description, e.notice, e.cost, e.price].join(" ");
+    return /(^|[^-\w])free\b(?!-)/i.test(t) && !/\$\s?\d/.test(String(e.notice || ""));
+  }
+  var EV_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var EV_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function eventDayHeading(p, todayKey) {
+    var key = p.y + "-" + pad2(p.mo) + "-" + pad2(p.d);
+    var t = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(todayKey || ""));
+    var d = new Date(Date.UTC(p.y, p.mo - 1, p.d));
+    if (t) {
+      var today = Date.UTC(+t[1], +t[2] - 1, +t[3]);
+      var diff = Math.round((d.getTime() - today) / 86400000);
+      if (diff === 0) return "Today";
+      if (diff === 1) return "Tomorrow";
+    }
+    var label = EV_WEEKDAYS[d.getUTCDay()] + ", " + EV_MONTHS[p.mo - 1] + " " + p.d;
+    return (t && +t[1] !== p.y) ? label + ", " + p.y : label;
+  }
+  function eventsUpdatedWords(stamp) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(stamp || ""));
+    return m ? " · Updated " + EV_MONTHS[+m[2] - 1].slice(0, 3) + " " + (+m[3]) : "";
+  }
+
   function initEvents(root) {
     root.innerHTML = '<div class="bcl-count">Loading events…</div>';
     fetchJSON(REPO + "/data/events.json").then(function (data) {
@@ -4095,18 +4127,26 @@ function initBclSectionJumps(doc) {
       cats.sort();
 
       root.innerHTML =
-        '<div class="bcl-range"><button data-r="all" class="bcl-on">All upcoming</button><button data-r="today">Today</button>' +
-        '<button data-r="weekend">This weekend</button><button data-r="7">Next 7 days</button><button data-r="30">Next 30 days</button></div>' +
+        /* Design refresh Batch C: one filter row. When and where are chips; dates, type and sort sit behind More filters. */
+        '<div class="bcl-ev-row">' +
+        '<div class="bcl-range" role="group" aria-label="When"><button data-r="all" class="bcl-on">All upcoming</button><button data-r="today">Today</button>' +
+        '<button data-r="weekend">This weekend</button><button data-r="7">Next 7 days</button></div>' +
+        '<div class="bcl-ev-chips" role="group" aria-label="Where and cost">' +
+        EV_TOWNS.map(function (t) { return '<button type="button" data-town="' + esc(t) + '" aria-pressed="false">' + esc(t) + "</button>"; }).join("") +
+        '<button type="button" data-free="1" aria-pressed="false">Free</button></div>' +
+        '<input type="search" class="bcl-ev-q" placeholder="Search events" aria-label="Search events">' +
+        '<button type="button" class="bcl-ev-more" aria-expanded="false" aria-controls="bcl-ev-morepanel">More filters</button>' +
+        "</div>" +
+        '<div class="bcl-ev-morepanel" id="bcl-ev-morepanel" hidden>' +
         '<div class="bcl-daterange"><label>From <input type="date" class="bcl-ev-from" aria-label="Events from date"></label>' +
         '<label>To <input type="date" class="bcl-ev-to" aria-label="Events to date"></label>' +
         '<button type="button" class="bcl-ev-clear">Clear dates</button></div>' +
         '<div class="bcl-controls">' +
-        '<input type="search" class="bcl-ev-q" placeholder="Search events" aria-label="Search events">' +
         '<select class="bcl-ev-cat" aria-label="Filter by type"><option value="">All types</option>' +
         cats.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("") + "</select>" +
         '<select class="bcl-ev-sort" aria-label="Sort events"><option value="date">Soonest first</option><option value="name">Name A to Z</option><option value="type">By type</option></select>' +
         '<button type="button" class="bcl-filter-reset">Reset filters</button>' +
-        "</div>" +
+        "</div></div>" +
         '<div class="bcl-count" aria-live="polite"></div><div class="bcl-event-grid" id="bcl-events-list"></div>' +
         '<div class="bcl-load-more" hidden><button type="button" aria-controls="bcl-events-list"></button></div>' +
         '<div class="bcl-note">Confirm with the host before you go. <a href="/contact">Add an event</a>.</div>';
@@ -4125,6 +4165,24 @@ function initBclSectionJumps(doc) {
       var visibleLimit = batchSize;
       var range = "all";
       var rangeBtns = [].slice.call(root.querySelectorAll(".bcl-range button"));
+      var town = "", freeOnly = false;
+      var chipBtns = [].slice.call(root.querySelectorAll(".bcl-ev-chips button"));
+      var moreToggle = root.querySelector(".bcl-ev-more"), morePanel = root.querySelector(".bcl-ev-morepanel");
+      moreToggle.addEventListener("click", function () {
+        var open = morePanel.hidden;
+        morePanel.hidden = !open;
+        moreToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        moreToggle.textContent = open ? "Fewer filters" : "More filters";
+      });
+      chipBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.hasAttribute("data-free")) freeOnly = !freeOnly;
+          else town = town === b.getAttribute("data-town") ? "" : b.getAttribute("data-town");
+          visibleLimit = batchSize;
+          track("event_filter_use", { filter: b.hasAttribute("data-free") ? "free" : "town", value: trackText(b.textContent, 40) });
+          render();
+        });
+      });
       var searchState = toolSearchState(location.search);
       if (searchState.q) input.value = searchState.q;
 
@@ -4138,6 +4196,11 @@ function initBclSectionJumps(doc) {
         var q = (input.value || "").toLowerCase();
         var cat = catSel.value;
         var mode2 = activeRange();
+        chipBtns.forEach(function (b) {
+          var on = b.hasAttribute("data-free") ? freeOnly : b.getAttribute("data-town") === town;
+          b.className = on ? "bcl-on" : "";
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
         rangeBtns.forEach(function (b) {
           b.className = (mode2 !== "custom" && b.getAttribute("data-r") === range) ? "bcl-on" : "";
           b.setAttribute("aria-pressed", b.className === "bcl-on" ? "true" : "false");
@@ -4145,6 +4208,8 @@ function initBclSectionJumps(doc) {
         var rows = all.filter(function (e) {
           if (!eventInRange(e, { range: mode2, from: fromInput.value, to: toInput.value, today: now })) return false;
           if (cat && (e.category || "Community") !== cat) return false;
+          if (town && eventTown(e) !== town) return false;
+          if (freeOnly && !eventIsFree(e)) return false;
           return eventMatchesQuery(e, q);
         });
         var mode = sortSel.value;
@@ -4156,21 +4221,23 @@ function initBclSectionJumps(doc) {
              fresh heading every time the key changes, so a stray ongoing event in
              the middle would print "Happening now" twice. */
           var ao = evIsOngoing(a, now), bo = evIsOngoing(b, now);
-          if (ao !== bo) return ao ? -1 : 1;
+          /* Batch C: dated events lead; exhibits that run for weeks follow as one block. */
+          if (ao !== bo) return ao ? 1 : -1;
           if (ao && bo) return String(a.end).localeCompare(String(b.end));
           return String(a.start).localeCompare(String(b.start));
         });
         var shown = Math.min(visibleLimit, rows.length);
         var visible = rows.slice(0, shown);
-        count.textContent = "SHOWING " + shown + " OF " + rows.length + " MATCHING · " + all.length + " UPCOMING" + updatedSuffix(data.updated);
+        count.textContent = rows.length + (rows.length === 1 ? " event" : " events") + (rows.length < all.length ? " of " + all.length : "") + eventsUpdatedWords(data.updated);
         var left = rows.length - shown;
         moreWrap.hidden = left <= 0;
         if (left > 0) moreBtn.textContent = "Load " + Math.min(batchSize, left) + " more";
         var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        /* Day headers: Today, Tomorrow, then the weekday and date. */
         function monthKey(e) {
-          if (evIsOngoing(e, now)) return "Happening now";
+          if (evIsOngoing(e, now)) return "Running now";
           var p = evParts(e.start);
-          return p ? MONTHS[p.mo - 1] + " " + p.y : "Undated";
+          return p ? eventDayHeading(p, now) : "Undated";
         }
         if (mode === "date" && visible.length) {
           var html = "", lastKey = null;
@@ -4218,6 +4285,8 @@ function initBclSectionJumps(doc) {
         toInput.value = "";
         range = "all";
         visibleLimit = batchSize;
+        town = "";
+        freeOnly = false;
         replaceToolResetUrl("events", location, history);
         render();
         input.focus();
@@ -4307,18 +4376,32 @@ function initBclSectionJumps(doc) {
     return "Hazardous";
   }
 
+  /* Batch C: the glanceable status row at the top of Mountain Status. Each
+     feed reports into its own line as it lands; a feed that fails says so in
+     gray, which is never an all-clear. */
+  function statusRowSet(el, key, tone, text) {
+    var root = el && el.closest ? el.closest("#bcl-status, .bcl-status-root") : null;
+    var row = root && root.querySelector('.bcl-strow[data-k="' + key + '"]');
+    if (!row) return;
+    row.setAttribute("data-tone", tone);
+    var t = row.querySelector(".bcl-strow-txt");
+    if (t) t.textContent = text;
+  }
+
   function fillAQI(el) {
     fetchJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + NWS_POINT.lat + "&longitude=" + NWS_POINT.lon + "&current=us_aqi,pm2_5&timezone=America%2FLos_Angeles")
       .then(function (d) {
         var c = d.current || {};
         var cat = aqiCategory(c.us_aqi);
         if (cat === null) throw new Error("no aqi");
+        statusRowSet(el, "air", c.us_aqi <= 50 ? "ok" : c.us_aqi <= 150 ? "watch" : "bad", cat + " (AQI " + Math.round(c.us_aqi) + ")");
         el.innerHTML =
           '<div class="bcl-name">Air quality: ' + esc(cat) + "</div>" +
           '<div class="bcl-sub">US AQI ' + Math.round(c.us_aqi) + (c.pm2_5 != null ? " · PM2.5 " + Math.round(c.pm2_5) + ' <span style="text-transform:none">µg/m³</span>' : "") + "</div>" +
           '<p>Modeled estimate for Boulder Creek from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, using <a href="https://confluence.ecmwf.int/spaces/CKB/pages/202173092/CAMS+Regional+European+air+quality+analysis+and+forecast+data+documentation" target="_blank" rel="noopener">Copernicus Atmosphere Monitoring Service (CAMS)</a> data. During smoke events, confirm with the <a href="https://fire.airnow.gov/" target="_blank" rel="noopener">AirNow Fire and Smoke Map</a>, which uses ground monitors.</p>' + statusRetrievedHTML();
       })
       .catch(function () {
+        statusRowSet(el, "air", "unknown", "Not loading. Check AirNow.");
         el.innerHTML = '<div class="bcl-name">Air quality: unavailable</div><p>The estimate didn\'t load; that is not an all-clear. Check the <a href="https://fire.airnow.gov/" target="_blank" rel="noopener">AirNow Fire and Smoke Map</a>.</p>';
       });
   }
@@ -4363,20 +4446,26 @@ function initBclSectionJumps(doc) {
   }
 
   function statusRetrievedHTML(now) {
-    return '<div class="bcl-meta bcl-retrieved">Retrieved ' + esc((now || new Date()).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'short' })) + '. Source observations may be older.</div>';
+    return '<div class="bcl-meta bcl-retrieved">Retrieved ' + esc((now || new Date()).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })) + '. Source observations may be older.</div>';
   }
 
   function caltransSchedule(l, now) {
     var c = (l || {}).closure || {}, t = c.closureTimestamp || {};
     var indefinite = t.isClosureEndIndefinite === 'true';
     var end = Number(t.closureEndEpoch), expired = !indefinite && end > 0 && end * 1000 < +(now || new Date());
-    var startText = /^\d{4}-\d{2}-\d{2}$/.test(t.closureStartDate || '') ? t.closureStartDate : '';
-    var endText = /^\d{4}-\d{2}-\d{2}$/.test(t.closureEndDate || '') ? t.closureEndDate : '';
+    function words(ymd) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || '');
+      if (!m) return '';
+      var mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return mons[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+    }
+    var startText = words(t.closureStartDate);
+    var endText = words(t.closureEndDate);
     function scheduledTime(value) {
       var match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(value || '');
       if (!match || +match[1] > 23 || +match[2] > 59) return '';
       var hour = +match[1];
-      return ' at ' + (hour % 12 || 12) + ':' + match[2] + (hour < 12 ? ' AM' : ' PM') + ' Pacific';
+      return ' at ' + (hour % 12 || 12) + ':' + match[2] + (hour < 12 ? ' AM' : ' PM');
     }
     if (startText) startText += scheduledTime(t.closureStartTime);
     if (endText) endText += scheduledTime(t.closureEndTime);
@@ -4421,6 +4510,12 @@ function initBclSectionJumps(doc) {
         });
         rows = dedupeCaltrans(sortCaltrans(rows));
         var total = rows.length;
+        var on9 = rows.filter(function (l) { return ((l.location || {}).begin || {}).beginRoute === "SR-9"; });
+        var full9 = on9.filter(function (l) { return /full/i.test(String((l.closure || {}).typeOfClosure || "")); }).length;
+        statusRowSet(el, "hwy9", full9 ? "bad" : on9.length ? "watch" : "ok",
+          !on9.length ? "No Caltrans work reported" :
+          on9.length + (on9.length === 1 ? " work zone, " : " work zones, ") +
+          (full9 ? full9 + (full9 === 1 ? " full closure" : " full closures") : "no full closures"));
         rows = rows.slice(0, 6);
         var h = "";
         if (total) {
@@ -4447,6 +4542,7 @@ function initBclSectionJumps(doc) {
         return total;
       })
       .catch(function () {
+        statusRowSet(el, "hwy9", "unknown", "Caltrans feed not loading. Check QuickMap.");
         el.innerHTML = '<div class="bcl-name">Road closures: feed unavailable</div><p>That is not an all-clear. Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> and the <a href="https://experience.arcgis.com/experience/09f637a4d84946edbb5aab283766c9de/" target="_blank" rel="noopener">county road dashboard</a>.</p>';
         return null;
       });
@@ -4508,7 +4604,7 @@ function initBclSectionJumps(doc) {
 
   function riverTimeText(iso) {
     var d = new Date(iso);
-    return isNaN(d.getTime()) ? "" : d.toLocaleString();
+    return isNaN(d.getTime()) ? "" : d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   }
 
   /* A gauge that stops reporting does not error, it just keeps serving its last
@@ -4571,8 +4667,10 @@ function initBclSectionJumps(doc) {
     ]).then(function (res) {
       var reading = riverReading(res[0]);
       if (!reading) throw new Error("no reading");
+      statusRowSet(el, "river", "info", [reading.stage != null ? reading.stage.toFixed(1) + " ft" : "", reading.flow != null ? Math.round(reading.flow) + " cubic ft/sec" : ""].filter(Boolean).join(", ") + " at Big Trees");
       el.innerHTML = riverCardHTML(reading, riverFloodCategories(res[1])) + statusRetrievedHTML();
     }).catch(function () {
+      statusRowSet(el, "river", "unknown", "Gauge not loading. Check USGS.");
       el.innerHTML = '<div class="bcl-name">River gauge: unavailable</div>' +
         "<p>The San Lorenzo River reading didn't load. That means there is no reading here, not that the river is low. " +
         'Check the <a href="' + RIVER.usgs + '" target="_blank" rel="noopener">USGS gauge page</a> and the ' +
@@ -4581,7 +4679,7 @@ function initBclSectionJumps(doc) {
   }
 
   function rightNowStatic() {
-    return '<div class="bcl-card" data-kind="Power · official links">' +
+    return '<div class="bcl-card" id="bcl-st-power" data-kind="Power · official links">' +
       '<div class="bcl-name">Power</div>' +
       '<div class="bcl-actionrow"><a href="https://pgealerts.alerts.pge.com/outage-tools/outage-map/" target="_blank" rel="noopener">See the 95006 outage map</a></div>' +
       '<div class="bcl-actionrow"><a href="https://www.pge.com/en/account/manage-my-account/online-account-preferences/outage-alerts.html" target="_blank" rel="noopener">Get outage alerts for your address</a></div>' +
@@ -4710,6 +4808,10 @@ function initBclSectionJumps(doc) {
       '<a href="https://www.watchduty.org/">Watch Duty</a>' +
       '<a href="https://web.pulsepoint.org/?agencies=44020">PulsePoint</a>' +
       '<a class="bcl-sc-911" href="tel:911">Call 911</a>';
+    /* Batch C: answer first. The official links sit under the status row
+       instead of in the hero, ahead of any data. */
+    var rowList = root && root.querySelector ? root.querySelector(".bcl-strows") : null;
+    if (rowList) { rowList.parentNode.insertBefore(nav, rowList.nextSibling); return; }
     if (host === root) host.insertBefore(nav, host.firstChild);
     else {
       var heading = host.querySelector('h1'), intro = heading && heading.nextElementSibling;
@@ -4746,16 +4848,23 @@ function initBclSectionJumps(doc) {
   function initStatus(root) {
     root.innerHTML =
       '<div class="bcl-verdict is-unknown" role="status"><div class="bcl-verdict-mark" aria-hidden="true">&#8230;</div><div><div class="bcl-verdict-title">Checking official alerts&#8230;</div><p>This page links to official sources; it never replaces them.</p></div></div>' +
+      '<ul class="bcl-strows" aria-label="Conditions at a glance">' +
+      [["hwy9", "Highway 9", "Checking Caltrans", "#bcl-st-roads"], ["power", "Power", "Not tracked here. See the PG&E outage map.", "#bcl-st-power"],
+        ["air", "Air", "Checking", "#bcl-st-air"], ["weather", "Weather", "Checking alerts", "#bcl-st-weather"], ["river", "River", "Checking the gauge", "#bcl-st-river"]]
+        .map(function (r) {
+          return '<li class="bcl-strow" data-k="' + r[0] + '" data-tone="' + (r[0] === "power" ? "info" : "unknown") + '"><a href="' + r[3] + '"><span class="bcl-strow-dot" aria-hidden="true"></span>' +
+            '<b>' + esc(r[1]) + '</b><span class="bcl-strow-txt">' + esc(r[2]) + "</span></a></li>";
+        }).join("") + "</ul>" +
       '<h3>Right now</h3>' +
       /* Use one grid with uniform column counts and card widths. grid-auto-rows:1fr supplies equal heights. */
       '<div class="bcl-status-grid">' +
-      '<div class="bcl-card bcl-aqi" data-kind="Air · modeled estimate"><div class="bcl-count">Checking air quality…</div></div>' +
-      '<div class="bcl-card bcl-roads" data-kind="Roads · Caltrans closures"><div class="bcl-count">Checking Caltrans closures…</div></div>' +
-      '<div class="bcl-card bcl-river" data-kind="River · current reading"><div class="bcl-count">Checking the river gauge…</div></div>' +
+      '<div class="bcl-card bcl-aqi" id="bcl-st-air" data-kind="Air · modeled estimate"><div class="bcl-count">Checking air quality…</div></div>' +
+      '<div class="bcl-card bcl-roads" id="bcl-st-roads" data-kind="Roads · Caltrans closures"><div class="bcl-count">Checking Caltrans closures…</div></div>' +
+      '<div class="bcl-card bcl-river" id="bcl-st-river" data-kind="River · current reading"><div class="bcl-count">Checking the river gauge…</div></div>' +
       rightNowStatic() +
       "</div>" +
       '<p class="bcl-note">Each available panel shows when it was retrieved. An unavailable panel is not an all-clear.</p>' +
-      '<div class="bcl-nws" style="margin-top:18px;"><div class="bcl-count">Checking National Weather Service…</div></div>' +
+      '<div class="bcl-nws" id="bcl-st-weather" style="margin-top:18px;"><div class="bcl-count">Checking National Weather Service…</div></div>' +
       sirensLinks();
 
     hideStatusFallbackCopy(root);
@@ -4778,6 +4887,9 @@ function initBclSectionJumps(doc) {
       if (!res[0] || !Array.isArray(res[0].features) || !res[1] || !res[1].properties || !Array.isArray(res[1].properties.periods) || !res[1].properties.periods.length) throw new Error('Incomplete NWS response');
       var alerts = res[0].features;
       alertNames = alerts.map(function (a) { return String((a.properties || {}).event || "Weather alert"); });
+      var p0 = res[1].properties.periods[0] || {};
+      statusRowSet(nwsRoot, "weather", alerts.length ? "bad" : "ok",
+        alerts.length ? alertNames.join(", ") : "No alerts. " + (p0.name ? p0.name + ": " : "") + (p0.shortForecast || "") + (p0.temperature != null ? ", " + p0.temperature + "°" : ""));
       var periods = res[1].properties.periods.slice(0, 4);
       var h = "";
       if (alerts.length) {
@@ -4787,7 +4899,7 @@ function initBclSectionJumps(doc) {
             ' <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Details at weather.gov</a></div>';
         }).join("");
       } else {
-        h += '<div class="bcl-count">NO ACTIVE NWS ALERTS FOR THIS POINT · CHECKED ' + esc(new Date().toLocaleString()) + "</div>";
+        h += '<div class="bcl-count">No active NWS alerts for this point · checked ' + esc(new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + "</div>";
       }
       if (periods.length) {
         h += '<h3>Forecast (NWS)</h3><div class="bcl-forecast-grid">' + periods.map(function (p) {
@@ -4797,6 +4909,7 @@ function initBclSectionJumps(doc) {
       h += '<div class="bcl-note">Source: <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">National Weather Service</a>, retrieved when you loaded this page. If anything here looks stale, trust the official page.</div>';
       nwsRoot.innerHTML = h + statusRetrievedHTML();
     }).catch(function () {
+      statusRowSet(nwsRoot, "weather", "unknown", "NWS not loading. Check weather.gov.");
       unavailable(nwsRoot, "Live weather data", "Use the official sources below.");
     }).then(function () {
       return Promise.resolve(roadsDone).catch(function () { return null; });
@@ -5609,7 +5722,7 @@ function initBclSectionJumps(doc) {
       .then(function (d) {
         var feats = d.features || [];
         if (!feats.length) {
-          al.innerHTML = '<div class="bcl-today-noalert">No active NWS alerts for Boulder Creek · checked ' + esc(new Date().toLocaleTimeString()) + "</div>";
+          al.innerHTML = '<div class="bcl-today-noalert">No active NWS alerts for Boulder Creek · checked ' + esc(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })) + "</div>";
           return;
         }
         al.innerHTML = feats.slice(0, 3).map(function (a) {
@@ -5633,20 +5746,35 @@ function initBclSectionJumps(doc) {
     fetchJSON(REPO + "/data/events.json").then(function (data) {
       var upcoming = nextEvents(data.events || [], today, (data.events || []).length);
       upcoming = upcoming.filter(function (e) { return !evHasEnded(e); });
-      var todays = upcoming.filter(function (e) {
-        return eventInRange(e, { range: "today", today: today });
-      }).slice(0, 3);
-      if (todays.length) {
-        ev.innerHTML = todays.map(function (e) {
-          var kick = evIsOngoing(e, today)
-            ? "ON NOW · " + evThroughChip(e.end)
-            : evDateChip(e.start).replace(/^[A-Z]{3} [A-Z]{3} \d+( · )?/, "") + (evParts(e.start).h == null ? "TODAY" : "");
-          return "<div><span>" + kick + "</span>" + esc(e.title) + (e.location ? " · " + esc(String(e.location).split(",")[0]) : "") + "</div>";
-        }).join("");
-      } else if (upcoming.length) {
-        var n = upcoming[0];
-        var kick = evIsOngoing(n, today) ? "ON NOW · " + evThroughChip(n.end) : "NEXT · " + evDateChip(n.start);
-        ev.innerHTML = "<div><span>" + kick + "</span>" + esc(n.title) + (n.location ? " · " + esc(String(n.location).split(",")[0]) : "") + "</div>";
+      /* Batch C: a real today. Today's and tonight's dated events first; on
+         Thursday to Saturday the weekend's next; runs that last for weeks only
+         fill what is left. */
+      function line(e, kick) {
+        return "<div><span>" + kick + "</span>" + esc(e.title) + (e.location ? " · " + esc(String(e.location).split(",")[0]) : "") + "</div>";
+      }
+      var dated = upcoming.filter(function (e) { return !evIsOngoing(e, today); });
+      var todays = dated.filter(function (e) { return eventInRange(e, { range: "today", today: today }); });
+      var picks = todays.slice(0, 3).map(function (e) {
+        var p = evParts(e.start);
+        var kick = p.h == null ? "Today" : (p.h >= 17 ? "Tonight " : "Today ") + evDateChip(e.start).replace(/^[A-Z]{3} [A-Z]{3} \d+( · )?/, "");
+        return line(e, kick);
+      });
+      var dow = new Date(Date.UTC(todayParts.y, todayParts.mo - 1, todayParts.d)).getUTCDay();
+      if (picks.length < 3 && dow >= 4 && dow <= 6) {
+        dated.filter(function (e) {
+          return todays.indexOf(e) < 0 && eventInRange(e, { range: "weekend", today: today });
+        }).slice(0, 3 - picks.length).forEach(function (e) {
+          picks.push(line(e, "This weekend · " + evDateChip(e.start)));
+        });
+      }
+      if (!picks.length && dated.length) picks.push(line(dated[0], "Next · " + evDateChip(dated[0].start)));
+      if (picks.length < 2) {
+        upcoming.filter(function (e) { return evIsOngoing(e, today); }).slice(0, 2 - picks.length).forEach(function (e) {
+          picks.push(line(e, "On now · " + evThroughChip(e.end)));
+        });
+      }
+      if (picks.length) {
+        ev.innerHTML = picks.join("");
       } else {
         ev.innerHTML = "<div>No verified upcoming events on the calendar.</div>";
       }
@@ -6804,6 +6932,247 @@ function initBclSectionJumps(doc) {
   }
   /* ===== end Batch B ===== */
 
+  /* ===== Design refresh, Batch C: answer first (Dec 7, 2026) =====
+     Approved with the review doc. Script-level fixes 7 to 11:
+     1. Events: one filter row (built in initEvents), styled here.
+     2. Mountain Status: the status row (built in initStatus), styled here.
+     3. Directory: one category system. The group chips stay; the 38-item
+        dropdown is hidden but kept, so shared ?category= links still work.
+     4. Homepage: Today box, the local board, spotlight, map, Around Town,
+        rain, Explore. Missing pets folds into one line in the Today box while
+        nothing is reported; a real report moves the panel back above Today.
+        The spotlight's article is not repeated in Around Town. The rain card
+        speaks plainly.
+     5. Spotlight articles: published date, a box with where to find the
+        business (from the directory data), share buttons once. */
+  var BATCH_C_CSS_ID = "bcl-batch-c-css-v1";
+  function batchCCSS() {
+    return [
+      /* 1. events row */
+      "#bcl-events .bcl-ev-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;}",
+      "#bcl-events .bcl-ev-row .bcl-range{margin:0;}",
+      "#bcl-events .bcl-ev-chips{display:flex;flex-wrap:wrap;gap:8px;}",
+      "#bcl-events .bcl-range button,#bcl-events .bcl-ev-chips button,#bcl-events .bcl-ev-more{font-family:Inter,Arial,sans-serif !important;font-size:.85rem !important;letter-spacing:normal !important;text-transform:none !important;padding:8px 14px;min-height:40px;border:1px solid #173f36;background:#fffdf8 !important;color:#173f36 !important;border-radius:0 !important;cursor:pointer;}",
+      "#bcl-events .bcl-range button.bcl-on,#bcl-events .bcl-ev-chips button.bcl-on{background:#173f36 !important;color:#f5f1e7 !important;}",
+      "#bcl-events .bcl-ev-more{border-style:dashed;}",
+      "#bcl-events .bcl-ev-q{flex:1 1 200px;min-width:0;min-height:40px;padding:8px 12px;border:1px solid #c9c2b2;border-radius:0;font-size:.95rem;}",
+      "#bcl-events .bcl-ev-morepanel{padding:12px 0 4px;border-top:1px solid #e3ddcf;margin:0 0 14px;}",
+      "#bcl-events .bcl-count{font-family:Inter,Arial,sans-serif !important;letter-spacing:normal !important;text-transform:none !important;font-size:.85rem;}",
+      "@media (max-width:640px){#bcl-events .bcl-ev-row{gap:8px;}#bcl-events .bcl-range,#bcl-events .bcl-ev-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px;}#bcl-events .bcl-range button,#bcl-events .bcl-ev-chips button{flex:0 0 auto;}#bcl-events .bcl-ev-q{flex-basis:100%;}}",
+      /* 2. status row */
+      ".bcl-strows{list-style:none;margin:18px 0 8px;padding:0;border-top:1px solid #e3ddcf;}",
+      ".bcl-strow{margin:0;padding:0;border-bottom:1px solid #e3ddcf;}",
+      ".bcl-strow a{display:grid;grid-template-columns:14px 7.5em 1fr;align-items:baseline;gap:10px;padding:11px 2px;color:#1f2a26 !important;text-decoration:none !important;}",
+      ".bcl-strow a:hover .bcl-strow-txt{text-decoration:underline;}",
+      ".bcl-strow b{font-weight:600;color:#173f36;}",
+      ".bcl-strow-dot{width:11px;height:11px;border-radius:50% !important;background:#a7a99f;align-self:center;}",
+      ".bcl-strow[data-tone=ok] .bcl-strow-dot{background:#2a7d55;}",
+      ".bcl-strow[data-tone=watch] .bcl-strow-dot{background:#c98a1b;}",
+      ".bcl-strow[data-tone=bad] .bcl-strow-dot{background:#b3412f;}",
+      ".bcl-strow[data-tone=info] .bcl-strow-dot{background:#5d7a8c;}",
+      "@media (max-width:640px){.bcl-strow a{grid-template-columns:12px 6.2em 1fr;gap:8px;font-size:.95rem;}}",
+      "#bcl-status .bcl-status-shortcuts{margin:14px 0 26px;}",
+      /* 3. directory: one category system */
+      "#bcl-directory .bcl-controls select{display:none !important;}",
+      /* 4. homepage */
+      ".bcl-today-pets{font-size:.92rem;margin:10px 0 0;color:#4b5550;}",
+      "#bcl-missing-pets.bcl-c-folded{display:none !important;}",
+      /* 5. article business box */
+      ".bcl-bizbox{box-sizing:border-box;max-width:680px;margin:36px auto 8px;padding:20px 22px;border:1px solid #d8d1c1;background:#fffdf8;}",
+      ".bcl-bizbox h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:500;color:#173f36;margin:0 0 10px;}",
+      ".bcl-bizbox dl{display:grid;grid-template-columns:7em 1fr;gap:6px 12px;margin:0 0 14px;}",
+      ".bcl-bizbox dt{font-weight:600;color:#173f36;}",
+      ".bcl-bizbox dd{margin:0;}",
+      ".bcl-bizbox .bcl-bizbox-links{display:flex;flex-wrap:wrap;gap:8px 18px;}",
+      "@media (max-width:640px){.bcl-bizbox dl{grid-template-columns:1fr;gap:2px;}.bcl-bizbox dd{margin:0 0 8px;}}",
+      ".bcl-meta-sep{margin:0 .45em;color:#8a8f88;}"
+    ].join("\n");
+  }
+
+  /* 4. homepage order and the folded pets panel */
+  var C_HOME_ORDER = ["bcl-home-board", "bcl-home-spotlight", "bcl-home-band", "bcl-home-recent", "bcl-home-rain", "bcl-home-explore"];
+  function cHomeOrder() {
+    var home = document.getElementById("bcl-home");
+    var today = document.getElementById("bcl-today");
+    var todaySec = today && today.closest("section");
+    if (!home || !todaySec || todaySec.parentNode !== home) return;
+    var pets = document.getElementById("bcl-missing-pets");
+    var hasReports = !!(pets && !pets.classList.contains("is-empty") && pets.querySelector(".bcl-reports-card"));
+    var empty = !!(pets && pets.classList.contains("is-empty"));
+    if (pets) pets.classList.toggle("bcl-c-folded", empty && !hasReports);
+    var box = today.querySelector(".bcl-today");
+    var line = document.getElementById("bcl-today-pets");
+    if (empty && !hasReports && box) {
+      if (!line) {
+        line = document.createElement("p");
+        line.id = "bcl-today-pets";
+        line.className = "bcl-today-pets";
+        var view = pets.querySelector('a[href*="community-reports/pets"]');
+        var post = pets.querySelector('a[href*="community-reports/new"]');
+        line.innerHTML = "No missing pets reported right now." +
+          (post ? ' <a href="' + esc(post.getAttribute("href")) + '">Report one</a>' : "") +
+          (view ? ' · <a href="' + esc(view.getAttribute("href")) + '">See past reports</a>' : "");
+        var links = box.querySelector(".bcl-today-links");
+        box.insertBefore(line, links || null);
+      }
+    } else if (line) line.remove();
+    /* After Today (or after the pets panel when it leads), in a fixed order. */
+    var after = (hasReports && pets.parentNode === home && pets.nextElementSibling === todaySec) ? todaySec :
+      (pets && pets.parentNode === home && todaySec.nextElementSibling === pets ? pets : todaySec);
+    C_HOME_ORDER.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.parentNode !== home) return;
+      if (after.nextElementSibling !== el) home.insertBefore(el, after.nextSibling);
+      after = el;
+    });
+  }
+  function cHomeDedupe() {
+    var spot = document.querySelector("#bcl-home-spotlight a.bcl-spot, #bcl-home-spotlight a[href*='/around-town/']");
+    var recent = document.getElementById("bcl-recent");
+    if (!recent) return;
+    /* Spotlight links that live in the page's own header injection count too. */
+    var hrefs = [].slice.call(document.querySelectorAll("#bcl-home-spotlight a[href*='/around-town/'], #bcl-home a.bcl-spot[href*='/around-town/']"))
+      .map(function (a) { return a.getAttribute("href").replace(/[?#].*$/, "").replace(/\/$/, ""); });
+    if (!spot && !hrefs.length) return;
+    [].slice.call(recent.children).forEach(function (card) {
+      var a = card.matches && card.matches("a") ? card : card.querySelector("a[href*='/around-town/']");
+      if (!a) return;
+      var h = (a.getAttribute("href") || "").replace(/^https?:\/\/[^\/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
+      if (hrefs.indexOf(h) >= 0) card.classList.add("bcl-batch-hidden");
+    });
+  }
+  function cHomeRain() {
+    var card = document.querySelector("#bcl-home-rain .bcl-raincard");
+    if (!card || card.getAttribute("data-c")) return;
+    var lab = card.querySelector(".bcl-raincard-lab"), note = card.querySelector(".bcl-raincard-note");
+    if (lab) lab.textContent = "Rain since October 1, Ben Lomond gauge";
+    if (note) {
+      var t = note.textContent || "";
+      var pct = /(\d+)% of the long-record median/.exec(t);
+      var rank = /wetter than (\d+) of (\d+) years/.exec(t);
+      var gap = /Incomplete observations/i.test(t);
+      var out = pct ? pct[1] + "% of the usual amount for this point in the season." : "";
+      if (rank) out += " Wetter than " + rank[1] + " of the last " + rank[2] + " years so far.";
+      if (gap) out += " The gauge missed some days, so the real total is likely a little higher.";
+      if (out) note.textContent = out.trim();
+    }
+    card.setAttribute("data-c", "1");
+  }
+  function initBatchCHome() {
+    if (!document.getElementById("bcl-home")) return;
+    var run = function () { cHomeOrder(); cHomeDedupe(); cHomeRain(); };
+    run();
+    [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(run, ms); });
+    var home = document.getElementById("bcl-home");
+    if (typeof MutationObserver === "function" && home) {
+      var busy = false;
+      new MutationObserver(function () {
+        if (busy) return;
+        busy = true;
+        setTimeout(function () { busy = false; cHomeOrder(); cHomeDedupe(); cHomeRain(); }, 50);
+      }).observe(home, { childList: true });
+      var pets = document.getElementById("bcl-missing-pets");
+      if (pets) new MutationObserver(function () { cHomeOrder(); }).observe(pets, { attributes: true, attributeFilter: ["class"], childList: true });
+    }
+  }
+
+  /* 5. spotlight articles */
+  function cNormName(n) { return String(n || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function cDateWords(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || "");
+    return m ? LONG_MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : "";
+  }
+  function initBatchCArticle() {
+    var slug = articleSlugFromPath(location.pathname);
+    if (!slug) return;
+    /* Share once, at the end. */
+    var top = document.getElementById("bcl-share-top") || document.querySelector(".bcl-share-top");
+    if (top) top.remove();
+    /* Category and date read as two facts, not one run-on line. */
+    [].slice.call(document.querySelectorAll(".blog-item-meta-wrapper")).forEach(function (w) {
+      if (w.querySelector(".bcl-meta-sep")) return;
+      var cat = w.querySelector(".blog-item-category, .blog-categories-list, a[href*='category']");
+      var time = w.querySelector("time");
+      if (cat && time) {
+        var sep = document.createElement("span");
+        sep.className = "bcl-meta-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "·";
+        var catTop = cat;
+        while (catTop.parentNode && catTop.parentNode !== w && !catTop.parentNode.contains(time)) catTop = catTop.parentNode;
+        catTop.parentNode.insertBefore(sep, catTop.nextSibling);
+      }
+    });
+    /* The ISO checked date at the end reads as machine output. */
+    var content = document.querySelector(".blog-item-content") || document.querySelector("main");
+    if (content) {
+      [].slice.call(content.querySelectorAll("p, div, span")).forEach(function (el) {
+        if (el.children.length) return;
+        var m = /^(\s*Information checked )(\d{4}-\d{2}-\d{2})(\.?\s*)$/.exec(el.textContent || "");
+        if (m) el.textContent = m[1] + cDateWords(m[2]) + ".";
+      });
+    }
+    if (document.getElementById("bcl-bizbox")) return;
+    Promise.all([
+      fetchJSON(REPO + "/data/" + SPOTLIGHT_FILE),
+      fetchJSON(REPO + "/data/directory.json").catch(function () { return { listings: [] }; }),
+      fetchJSON(REPO + "/data/food.json").catch(function () { return { listings: [] }; })
+    ]).then(function (res) {
+      var entry = ((res[0] || {}).schedule || []).filter(function (r) { return r && r.slug === slug; })[0];
+      if (!entry || !entry.business) return;
+      /* Published date: the week the spotlight ran. */
+      var pub = cDateWords(entry.week);
+      if (pub) {
+        [].slice.call(document.querySelectorAll("time.dt-published, time[data-content-field='published-on']")).forEach(function (t) {
+          if (t.getAttribute("data-c")) return;
+          t.setAttribute("data-c", "1");
+          t.setAttribute("datetime", entry.week);
+          var span = t.querySelector("span");
+          (span || t).textContent = "Published " + pub;
+        });
+      }
+      var want = cNormName(entry.business);
+      var pool = ((res[2] || {}).listings || []).concat((res[1] || {}).listings || []);
+      var biz = pool.filter(function (l) { return cNormName(l.name) === want; })[0] ||
+        pool.filter(function (l) { var n = cNormName(l.name); return n && (n.indexOf(want) === 0 || want.indexOf(n) === 0); })[0];
+      if (!biz || document.getElementById("bcl-bizbox")) return;
+      var rows = [];
+      if (biz.address) rows.push(["Where", esc(biz.address)]);
+      else if (biz.locality) rows.push(["Where", esc(biz.locality) + (biz.no_storefront ? ", no storefront" : "")]);
+      if (biz.hours_text) rows.push([biz.address ? "Hours" : "Find them", esc(biz.hours_text)]);
+      if (biz.phone) rows.push(["Phone", '<a href="tel:' + esc(String(biz.phone).replace(/[^\d+]/g, "")) + '">' + esc(biz.phone) + "</a>"]);
+      var links = [];
+      if (biz.website) links.push('<a href="' + esc(biz.website) + '" target="_blank" rel="noopener">Website</a>');
+      links.push('<a href="/directory?q=' + encodeURIComponent(biz.name) + '">In the directory</a>');
+      if (biz.lat != null || biz.address) links.push('<a href="/map">On the town map</a>');
+      var box = document.createElement("aside");
+      box.id = "bcl-bizbox";
+      box.className = "bcl-bizbox";
+      box.setAttribute("aria-label", "About " + biz.name);
+      box.innerHTML = "<h2>Visit " + esc(biz.name) + "</h2>" +
+        (rows.length ? "<dl>" + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" : "") +
+        '<div class="bcl-bizbox-links">' + links.join("") + "</div>";
+      var endShare = document.getElementById("bcl-share-end") || document.querySelector(".bcl-share-end");
+      var target = document.querySelector(".blog-item-content");
+      if (endShare && endShare.parentNode) endShare.parentNode.insertBefore(box, endShare);
+      else if (target && target.parentNode) target.parentNode.insertBefore(box, target.nextSibling);
+    }).catch(function () { /* no box, by design */ });
+  }
+
+  function initBatchC() {
+    if (typeof document === "undefined") return;
+    if (!document.getElementById(BATCH_C_CSS_ID)) {
+      var st = document.createElement("style");
+      st.id = BATCH_C_CSS_ID;
+      st.textContent = batchCCSS();
+      document.head.appendChild(st);
+    }
+    initBatchCHome();
+    initBatchCArticle();
+    setTimeout(initBatchCArticle, 1500);
+  }
+  /* ===== end Batch C ===== */
+
   function boot() {
     legacyFullWidthFallback();
     injectCSS();
@@ -6864,6 +7233,7 @@ function initBclSectionJumps(doc) {
     initBatchA();
     initBatchA2();
     initBatchB();
+    initBatchC();
   }
 
   if (typeof document !== "undefined") {

@@ -50,11 +50,12 @@ test("chip counts partition the listings: every listing lands in exactly one gro
 
 test("buildGroupChips: chips follow the resident-first group order, not the alphabet", () => {
   const html = t.buildGroupChips(GROUPS, {}, "", 0);
-  // "" is the All chip. Home & Property leads because everyday needs lead.
+  // "" is the All chip. Batch C (Dec 7, 2026): food, shops and personal
+  // services lead; home trades follow.
   assert.deepEqual(groups(html), [
     "",
-    "Home &amp; Property",
     "Health &amp; Personal",
+    "Home &amp; Property",
     "Weddings &amp; Celebrations",
   ]);
 });
