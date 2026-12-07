@@ -6530,6 +6530,11 @@ function initBclSectionJumps(doc) {
     return out;
   }
 
+  var A2_CAL_CAPS = /\b(JANUARY|FEBRUARY|MARCH|APRIL|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|JUN|JUL|AUG|SEPT?|OCT|NOV|DEC|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY|MON|TUES?|WED|THU(?:RS?)?|FRI|SAT|SUN)\b/g;
+  function a2CalWords(v) {
+    return String(v).replace(A2_CAL_CAPS, function (w) { return w.charAt(0) + w.slice(1).toLowerCase(); });
+  }
+
   function a2IsShouty(t) {
     var letters = t.replace(/[^A-Za-z]/g, "");
     if (letters.length < 3 || /[a-z]/.test(t)) return false;
@@ -6589,10 +6594,13 @@ function initBclSectionJumps(doc) {
       if (!v || v.length > 160) return;
       var p = t.parentElement;
       if (a2Skip(p)) return;
-      if (!a2IsShouty(v.trim())) return;
       var size = parseFloat(window.getComputedStyle(p).fontSize) || 16;
       if (size > 18) return;
-      t.nodeValue = smartCase(v);
+      if (a2IsShouty(v.trim())) { t.nodeValue = smartCase(v); return; }
+      /* Mixed lines like "WED DEC 9 · 11 AM to 12 PM": only the day and
+         month words are in capitals, so only those change. */
+      var fixed = a2CalWords(v);
+      if (fixed !== v) t.nodeValue = fixed;
     });
   }
 
@@ -6600,7 +6608,7 @@ function initBclSectionJumps(doc) {
     var c = document.querySelector(".bcl-otd-crumb:not([data-bcl-moved])");
     if (!c) return;
     var h = c.nextElementSibling;
-    while (h && !/^H[1-3]$/.test(h.tagName)) h = h.nextElementSibling;
+    if (h && !/^H[1-3]$/.test(h.tagName)) h = h.querySelector("h1, h2, h3");
     if (!h) return;
     c.setAttribute("data-bcl-moved", "1");
     h.parentNode.insertBefore(c, h.nextSibling);
@@ -6803,6 +6811,7 @@ function initBclSectionJumps(doc) {
     module.exports.otdDayHTML = otdDayHTML;
     module.exports.smartCase = smartCase;
     module.exports.a2IsShouty = a2IsShouty;
+    module.exports.a2CalWords = a2CalWords;
     module.exports.a2ReadingSlug = a2ReadingSlug;
   }
 })();
