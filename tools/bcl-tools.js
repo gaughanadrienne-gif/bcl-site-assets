@@ -6468,7 +6468,7 @@ function initBclSectionJumps(doc) {
      6. One newsletter signup per page: the Jobs inline box is dropped. */
   var BATCH_A2_CSS_ID = "bcl-batch-a2-css-v1";
   var A2_SCOPE = "main, #footer-sections, .bcl-search-btn--fixed";
-  var A2_SKIP = "header, #header, .header, svg, code, pre, input, select, textarea, option, script, style, noscript";
+  var A2_SKIP = "#header, .header-menu, svg, code, pre, input, select, textarea, option, script, style, noscript";
 
   function batchA2CSS() {
     var plain = "font-family:Inter,Arial,sans-serif !important;text-transform:none !important;letter-spacing:normal !important;font-variant:normal !important;";
@@ -6491,9 +6491,9 @@ function initBclSectionJumps(doc) {
       ".bcl-section-head:not(:has(>.bcl-sec-viewall)){grid-template-columns:1fr !important;gap:10px !important;}",
       ".bcl-section-head:has(>.bcl-sec-viewall){grid-template-columns:1fr auto !important;align-items:end !important;}",
       ".bcl-section-head p,.bcl-hero-lede,.bcl-note,.bcl-download-copy{max-width:46rem !important;}",
-      "#bcl-status .bcl-status-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr)) !important;}",
-      ".bcl-event-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) !important;}",
-      ".bcl-related .bcl-recent{grid-template-columns:repeat(auto-fit,minmax(240px,1fr)) !important;}",
+      "#bcl-status .bcl-status-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)) !important;}",
+      ".bcl-event-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)) !important;}",
+      ".bcl-related .bcl-recent{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)) !important;}",
       "#bcl-home .bcl-reports-wrap{max-width:1560px !important;padding:0 clamp(22px,5vw,64px) !important;}",
       "#bcl-home-band,#bcl-home .bcl-home-band{max-width:1560px !important;padding-left:clamp(22px,5vw,64px) !important;padding-right:clamp(22px,5vw,64px) !important;}",
       "#bcl-home .hb-card{max-width:460px !important;}",
