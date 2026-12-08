@@ -43,7 +43,9 @@ test("shift wraps the year and can skip empty days", () => {
 test("today panel falls forward to the next day with an entry", () => {
   const d = { days: { "12-09": { y: 1900, t: "A thing & more.", s: "Src", k: "ev" } } };
   const html = t.otdTodayHTML(d, "2026-12-07");
-  assert.match(html, /Nothing checked for December 7 yet\. Coming up, December 9: /);
+  assert.match(html, /On December 9 in 1900/);
+  assert.match(html, /More from December 9/);
+  assert.doesNotMatch(html, /On this day in/);
   assert.match(html, /A thing &amp; more\./);
   assert.match(html, /\/on-this-day\?day=december-9/);
   assert.strictEqual(t.otdTodayHTML({ days: {} }, "2026-12-07"), "");

@@ -485,21 +485,30 @@
       /* Forest-green card: the homepage's one dark block, so the live conditions
          read first. Every child colour is re-stated for the dark ground. */
       ".bcl-today{background:#173f36 !important;color:#f5f1e7 !important;border:1px solid #0d2c26;border-radius:16px;overflow:hidden;padding:26px 28px;font-family:Inter,Arial,sans-serif;box-shadow:0 14px 34px rgba(13,44,38,.16);}",
-      ".bcl-today-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;}",
+      ".bcl-today-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 16px;}",
       ".bcl-today-head h2{font-family:'Cormorant Garamond',Georgia,serif;color:#fffdf8 !important;font-size:1.7rem;margin:0 !important;line-height:1;}",
-      ".bcl-today-head span{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;color:#9fb8a9 !important;margin-left:auto;text-transform:uppercase;}",
+      ".bcl-today-head span{font-family:Inter,Arial,sans-serif;font-size:.9rem;color:#c9d3cd !important;margin-left:auto;}",
+      /* three tiles: weather, air, alerts */
+      ".bcl-today-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px;}",
+      ".bcl-tdt{background:#24493e;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0;}",
+      ".bcl-tdt strong{font-family:Inter,Arial,sans-serif;font-weight:500;font-size:1.35rem;line-height:1.2;color:#fffdf8 !important;overflow-wrap:anywhere;}",
+      ".bcl-tdt span{font-size:.85rem;line-height:1.35;color:#c9d3cd !important;}",
+      ".bcl-tdt[data-tone=alert]{background:#a8492a;}",
+      ".bcl-tdt[data-tone=alert] span{color:#ffffff !important;}",
+      ".bcl-today .bcl-tdt a{color:#fffdf8 !important;}",
       ".bcl-today-row{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem;color:#f5f1e7 !important;margin:0 0 4px;}",
       ".bcl-today-row b{color:#a8bd7f !important;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px;font-weight:500;}",
       ".bcl-today-ev{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(245,241,231,.2);}",
       ".bcl-today-ev div{font-size:.9rem;margin:3px 0;color:#f5f1e7 !important;}",
       ".bcl-today-ev span{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:#f0a883 !important;margin-right:8px;}",
       ".bcl-today a{color:#f0a883 !important;text-decoration:underline;}",
-      ".bcl-today-links{margin-top:12px;font-size:.82rem;}",
+      ".bcl-today-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;}",
       /* On This Day: one line of local history inside the Today panel */
-      ".bcl-today-otd{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(245,241,231,.2);}",
-      ".bcl-today-otd b{color:#a8bd7f !important;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px;font-weight:500;}",
-      ".bcl-today-otd-text{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.18rem;line-height:1.3;color:#fffdf8 !important;}",
-      ".bcl-today-otd-links{margin-top:6px;font-size:.82rem;}",
+      ".bcl-today-otd{margin:0 0 16px;padding:18px;border-radius:10px;background:#f5f1e7 !important;color:#1c2a26 !important;}",
+      ".bcl-today .bcl-today-otd-when{font-family:Inter,Arial,sans-serif;font-size:.85rem;color:#4b5650 !important;margin:0 0 6px !important;}",
+      ".bcl-today-otd-text{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;line-height:1.4;color:#1c2a26 !important;}",
+      ".bcl-today-otd-links{margin-top:8px;font-size:.9rem;}",
+      ".bcl-today .bcl-today-otd a{color:#9a4421 !important;}",
       /* On This Day page: hub and date views */
       ".bcl-otd-card{background:#fffdf8;border:1px solid #d9d3c3;border-left:4px solid #A8442A;padding:22px 24px;margin:0 0 18px;}",
       ".bcl-otd-kick{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#A8442A !important;margin:0 0 8px !important;}",
@@ -519,7 +528,7 @@
       ".bcl-otd-current{background:#173f36 !important;color:#fffdf8 !important;}",
       ".bcl-otd-note{font-size:.86rem;color:#4b5650 !important;max-width:none;}",
       "#bcl-otd .bcl-hero .bcl-wrap>.bcl-hero-lede,#bcl-otd .bcl-otd-note{max-width:none !important;}",
-      "@media (max-width:640px){.bcl-controls{flex-direction:column;}.bcl-controls input,.bcl-controls select{flex:0 0 auto;width:100%;}.bcl-today-head span{margin-left:0;}}",
+      "@media (max-width:640px){.bcl-controls{flex-direction:column;}.bcl-controls input,.bcl-controls select{flex:0 0 auto;width:100%;}.bcl-today{padding:22px 20px;}.bcl-today-tiles{gap:8px;}.bcl-tdt{padding:10px;}.bcl-tdt strong{font-size:1.1rem;}.bcl-tdt span{font-size:.78rem;}}",
       /* Homepage: Latest from Around Town + consolidated Explore grid */
       ".bcl-sec-viewall{color:#d56e47 !important;font-weight:600;font-size:.92rem;text-decoration:none !important;white-space:nowrap;}",
       ".bcl-recent{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}",
@@ -554,7 +563,7 @@
       ".bcl-bi-title{display:block;font-weight:600;color:#173f36 !important;font-size:.95rem;line-height:1.3;}",
       ".bcl-bi-meta{display:block;font-size:.8rem;color:#626c66 !important;line-height:1.4;margin-top:2px;}",
       ".bcl-board .bcl-unavailable,.bcl-board .bcl-count{margin:14px 0;font-size:.85rem;}",
-      ".bcl-today-alerts{margin:0 0 12px;}",
+      ".bcl-today-alerts{margin:0 0 14px;}",
       /* On the green card a solid brick block fights the ground, so the alert
          inverts to cream and carries its urgency in a brick edge and headword. */
       ".bcl-today-alerts .bcl-alert{background:#f5f1e7 !important;color:#1c2a26 !important;border:1px solid #e3ddcf;border-left:4px solid #8f4f45;border-radius:10px;margin:0 0 8px;padding:12px 16px;font-size:.9rem;}",
@@ -5762,27 +5771,42 @@ function initBclSectionJumps(doc) {
     var today = eventTodayKey();
     var todayParts = evParts(today);
     var now = new Date(Date.UTC(todayParts.y, todayParts.mo - 1, todayParts.d));
-    var days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-    var mons = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-    var stamp = days[now.getUTCDay()] + " " + mons[now.getUTCMonth()] + " " + now.getUTCDate();
+    /* Calmer card (her pick, Dec 7, 2026): three tiles for weather, air and
+       alerts, On This Day in a light panel, one row of links. Events live in
+       the Happening next board below, so the card no longer repeats them. */
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var stamp = days[now.getUTCDay()] + ", " + mons[now.getUTCMonth()] + " " + now.getUTCDate();
+    function tile(cls, label) {
+      return '<div class="bcl-tdt ' + cls + '"><strong>…</strong><span>' + label + "</span></div>";
+    }
     root.innerHTML =
       '<div class="bcl-today">' +
       '<div class="bcl-today-head"><h2>Today in Boulder Creek</h2><span>' + stamp + "</span></div>" +
-      '<div class="bcl-today-alerts"><div class="bcl-today-noalert">Checking National Weather Service alerts…</div></div>' +
-      '<div class="bcl-today-row">' +
-      '<div class="bcl-td-wx"><b>Weather</b>Checking…</div>' +
-      '<div class="bcl-td-air"><b>Air</b>Checking…</div>' +
+      '<div class="bcl-today-alerts" hidden></div>' +
+      '<div class="bcl-today-tiles">' +
+      tile("bcl-td-wx", "Weather") +
+      tile("bcl-td-air", "Air quality") +
+      tile("bcl-td-al", "Weather alerts") +
       "</div>" +
-      '<div class="bcl-today-ev"><div>Checking the calendar…</div></div>' +
       '<div class="bcl-today-otd" hidden></div>' +
-      '<div class="bcl-today-links"><a href="/events">Full calendar</a> &nbsp;·&nbsp; <a href="/mountain-status">Roads, power, and conditions</a></div>' +
+      '<div class="bcl-today-links"><a href="/mountain-status">Roads, power, and conditions</a><a href="/events">Full calendar</a></div>' +
       "</div>";
 
     var wx = root.querySelector(".bcl-td-wx");
     var air = root.querySelector(".bcl-td-air");
-    var ev = root.querySelector(".bcl-today-ev");
+    var alt = root.querySelector(".bcl-td-al");
     var al = root.querySelector(".bcl-today-alerts");
     var otdBox = root.querySelector(".bcl-today-otd");
+    function setTile(el, value, label, tone) {
+      el.innerHTML = "<strong>" + value + "</strong><span>" + label + "</span>";
+      if (tone) el.setAttribute("data-tone", tone); else el.removeAttribute("data-tone");
+    }
+    /* "Mostly Sunny" reads as "Mostly sunny" */
+    function sentence(t) {
+      t = String(t || "").trim();
+      return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : "";
+    }
 
     /* One checked line of local history. A failed fetch just leaves it hidden. */
     fetchJSON(REPO + OTD_FILE).then(function (data) {
@@ -5804,14 +5828,11 @@ function initBclSectionJumps(doc) {
         var p0 = ((res[0].properties || {}).periods || [])[0];
         var now = res[1] && ((res[1].properties || {}).periods || [])[0];
         if (!p0 && !now) throw new Error("no period");
-        var lead = now
-          ? esc(String(now.temperature)) + "° " + esc(now.shortForecast || "")
-          : esc(p0.shortForecast || "");
-        var trail = p0
-          ? " · " + (p0.isDaytime ? "high" : "low") + " " + esc(String(p0.temperature)) + "°"
-          : "";
-        wx.innerHTML = "<b>Weather</b>" + lead + trail;
-      }).catch(function () { wx.innerHTML = '<b>Weather</b><a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">weather.gov</a>'; });
+        var temp = now ? now.temperature : p0.temperature;
+        var words = sentence((now || p0).shortForecast);
+        var trail = p0 ? (p0.isDaytime ? "high " : "low ") + esc(String(p0.temperature)) : "";
+        setTile(wx, esc(String(temp)) + "°", esc(words) + (words && trail ? ", " : "") + trail || "Weather");
+      }).catch(function () { setTile(wx, '<a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Forecast</a>', "Weather"); });
 
     /* Active NWS alerts for the Boulder Creek point. An empty list is an explicit
        "none active as of <time>", and a failed fetch is never rendered as all-clear. */
@@ -5819,9 +5840,12 @@ function initBclSectionJumps(doc) {
       .then(function (d) {
         var feats = d.features || [];
         if (!feats.length) {
-          al.innerHTML = '<div class="bcl-today-noalert">No active NWS alerts for Boulder Creek · checked ' + esc(apClock(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }))) + "</div>";
+          setTile(alt, "None", "Weather alerts");
+          alt.title = "No active National Weather Service alerts for Boulder Creek, checked " + apClock(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }));
           return;
         }
+        setTile(alt, feats.length === 1 ? "1 active" : feats.length + " active", "Weather alerts", "alert");
+        al.hidden = false;
         al.innerHTML = feats.slice(0, 3).map(function (a) {
           var p = a.properties || {};
           return '<div class="bcl-alert"><strong>' + esc(p.event || "Weather alert") + "</strong> " + esc(p.headline || "") +
@@ -5829,7 +5853,8 @@ function initBclSectionJumps(doc) {
         }).join("");
       })
       .catch(function () {
-        al.innerHTML = '<div class="bcl-today-noalert">NWS alerts are not loading, and that is not an all-clear. Check <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">weather.gov</a>.</div>';
+        /* never an all-clear when the check failed */
+        setTile(alt, "Unknown", 'Not loading. <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Check weather.gov</a>');
       });
 
     fetchJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + NWS_POINT.lat + "&longitude=" + NWS_POINT.lon + "&current=us_aqi&timezone=America%2FLos_Angeles")
@@ -5837,47 +5862,9 @@ function initBclSectionJumps(doc) {
         var v = (d.current || {}).us_aqi;
         var cat = aqiCategory(v);
         if (cat === null) throw new Error("no aqi");
-        air.innerHTML = "<b>Air</b>" + esc(cat) + " (AQI " + Math.round(v) + ")";
-      }).catch(function () { air.innerHTML = '<b>Air</b><a href="https://fire.airnow.gov/" target="_blank" rel="noopener">AirNow map</a>'; });
+        setTile(air, esc(cat), "Air quality, AQI " + Math.round(v), v > 100 ? "alert" : "");
+      }).catch(function () { setTile(air, '<a href="https://fire.airnow.gov/" target="_blank" rel="noopener">AirNow</a>', "Air quality"); });
 
-    fetchJSON(REPO + "/data/events.json").then(function (data) {
-      var upcoming = nextEvents(data.events || [], today, (data.events || []).length);
-      upcoming = upcoming.filter(function (e) { return !evHasEnded(e); });
-      /* Batch C: a real today. Today's and tonight's dated events first; on
-         Thursday to Saturday the weekend's next; runs that last for weeks only
-         fill what is left. */
-      function line(e, kick) {
-        /* sentence case: "THROUGH DEC 31" reads as "Through Dec 31" */
-        kick = String(kick).replace(/\b([A-Z])([A-Z]+)\b/g, function (m, x, y) { return (m === "AM" || m === "PM") ? m : x + y.toLowerCase(); });
-        return "<div><span>" + kick + "</span>" + esc(e.title) + (e.location ? " · " + esc(String(e.location).split(",")[0]) : "") + "</div>";
-      }
-      var dated = upcoming.filter(function (e) { return !evIsOngoing(e, today); });
-      var todays = dated.filter(function (e) { return eventInRange(e, { range: "today", today: today }); });
-      var picks = todays.slice(0, 3).map(function (e) {
-        var p = evParts(e.start);
-        var kick = p.h == null ? "Today" : (p.h >= 17 ? "Tonight " : "Today ") + evDateChip(e.start).replace(/^[A-Z]{3} [A-Z]{3} \d+( · )?/, "");
-        return line(e, kick);
-      });
-      var dow = new Date(Date.UTC(todayParts.y, todayParts.mo - 1, todayParts.d)).getUTCDay();
-      if (picks.length < 3 && dow >= 4 && dow <= 6) {
-        dated.filter(function (e) {
-          return todays.indexOf(e) < 0 && eventInRange(e, { range: "weekend", today: today });
-        }).slice(0, 3 - picks.length).forEach(function (e) {
-          picks.push(line(e, "This weekend · " + evDateChip(e.start)));
-        });
-      }
-      if (!picks.length && dated.length) picks.push(line(dated[0], "Next · " + evDateChip(dated[0].start)));
-      if (picks.length < 2) {
-        upcoming.filter(function (e) { return evIsOngoing(e, today); }).slice(0, 2 - picks.length).forEach(function (e) {
-          picks.push(line(e, "On now · " + evThroughChip(e.end)));
-        });
-      }
-      if (picks.length) {
-        ev.innerHTML = picks.join("");
-      } else {
-        ev.innerHTML = "<div>No verified upcoming events on the calendar.</div>";
-      }
-    }).catch(function () { ev.innerHTML = '<div><a href="/events">See the calendar</a></div>'; });
   }
 
   /* ---------- On This Day (home Today panel, /on-this-day hub and date views) ----------
@@ -5996,13 +5983,12 @@ function initBclSectionJumps(doc) {
       shown = otdShift(key, 1, data && data.days);
       e = shown && otdEntry(data, shown);
       if (!e) return "";
-      lead = "Nothing checked for " + otdLabel(key) + " yet. Coming up, " + otdLabel(shown) + ": ";
+      lead = "next";
     }
-    var ago = otdYearsAgoText(e.y, today);
-    var kick = (lead ? esc(otdLabel(shown)) : "On this day") + " · " + esc(String(e.y)) + (ago ? " · " + ago : "");
-    return '<b>' + kick + "</b>" +
-      '<div class="bcl-today-otd-text">' + esc(lead) + esc(e.t) + "</div>" +
-      '<div class="bcl-today-otd-links"><a href="' + otdHref(shown) + '">' + esc(otdLabel(shown)) + ' in history</a> &nbsp;·&nbsp; <a href="' + OTD_PATH + '">Every date</a></div>';
+    var when = (lead ? "On " + esc(otdLabel(shown)) + " in " : "On this day in ") + esc(String(e.y));
+    return '<p class="bcl-today-otd-when">' + when + "</p>" +
+      '<div class="bcl-today-otd-text">' + esc(e.t) + "</div>" +
+      '<div class="bcl-today-otd-links"><a href="' + otdHref(shown) + '">More from ' + esc(otdLabel(shown)) + "</a></div>";
   }
 
   function otdCardHTML(key, e, today, headTag) {
@@ -6562,9 +6548,7 @@ function initBclSectionJumps(doc) {
       ".bcl-bi{display:flex !important;flex-direction:column;}",
       ".bcl-bi>*{order:2;}.bcl-bi>.bcl-bi-title{order:0;}",
       ".bcl-bi>.bcl-bi-kick{order:1;" + meta + "font-size:.8rem !important;color:#626c66 !important;margin:2px 0 0 !important;}",
-      ".bcl-today-otd{display:flex;flex-direction:column;}",
-      ".bcl-today-otd>*{order:2;}.bcl-today-otd>.bcl-today-otd-text{order:0;}",
-      ".bcl-today-otd>b{order:1;" + meta + "color:rgba(255,253,248,.78) !important;margin:4px 0 0 !important;}",
+
       /* 2. empty band above hub pages */
       "main .page-section:has(.bcl-hub-v2),main .page-section:has(#bcl-map){padding-top:0 !important;}",
       /* 3. one button style */
@@ -7088,8 +7072,8 @@ function initBclSectionJumps(doc) {
       /* late-drawn card sublines (river, air, jobs, listings) in plain type */
       ".bcl-card .bcl-sub,.bcl-sub{font-family:Inter,Arial,sans-serif !important;font-size:.82rem !important;letter-spacing:normal !important;text-transform:none !important;color:#4b5550 !important;}",
       /* 4. homepage */
-      ".bcl-today .bcl-today-pets{font-size:.85rem;margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(245,241,231,.2);color:#dfe6de !important;}",
-      ".bcl-today .bcl-today-pets a,#bcl-today #bcl-today-pets a,#bcl-today-pets a{color:#f0a883 !important;}",
+      ".bcl-today .bcl-today-pets{font-size:.95rem;line-height:1.45;margin:0 0 14px !important;padding:12px 14px;border-radius:10px;background:#a8492a !important;color:#ffffff !important;}",
+      ".bcl-today .bcl-today-pets a,#bcl-today #bcl-today-pets a,#bcl-today-pets a{color:#ffffff !important;text-decoration:underline;}",
       "#bcl-missing-pets.bcl-c-folded{display:none !important;}",
       /* 5. article business box */
       ".bcl-bizbox{box-sizing:border-box;max-width:none;margin:36px 0 8px;padding:20px 22px;border:1px solid #d8d1c1;background:#fffdf8;}",
@@ -7116,18 +7100,16 @@ function initBclSectionJumps(doc) {
     if (pets) pets.classList.toggle("bcl-c-folded", empty && !hasReports);
     var box = today.querySelector(".bcl-today");
     var line = document.getElementById("bcl-today-pets");
-    if (empty && !hasReports && box) {
+    /* Calmer Today card: nothing about pets on a quiet day; one clay line
+       when a pet has been reported. */
+    if (hasReports && box) {
       if (!line) {
         line = document.createElement("p");
         line.id = "bcl-today-pets";
         line.className = "bcl-today-pets";
-        var view = pets.querySelector('a[href*="community-reports/pets"]');
-        var post = pets.querySelector('a[href*="community-reports/new"]');
-        line.innerHTML = "No missing pets reported right now." +
-          (post ? ' <a href="' + esc(post.getAttribute("href")) + '">Report one</a>' : "") +
-          (view ? ' · <a href="' + esc(view.getAttribute("href")) + '">See past reports</a>' : "");
-        var links = box.querySelector(".bcl-today-links");
-        box.insertBefore(line, links || null);
+        line.innerHTML = 'A missing pet has been reported. <a href="#bcl-missing-pets">See the report</a>';
+        var head = box.querySelector(".bcl-today-head");
+        box.insertBefore(line, head ? head.nextSibling : box.firstChild);
       }
     } else if (line) line.remove();
     /* After Today (or after the pets panel when it leads), in a fixed order. */
