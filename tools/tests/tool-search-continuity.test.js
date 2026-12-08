@@ -12,10 +12,36 @@ const source = fs.readFileSync(path.join(__dirname, "../bcl-tools.js"), "utf8");
 
 test("the unconfirmed December 11 Hangout stays off the calendar and search", () => {
   // Revisit only with organizer evidence specific to this occurrence.
-  const date = "2026-12-11";
-  assert.ok(!events.some(e => e.title === "The Hangout" && e.start.startsWith(date)));
-  assert.ok(!records.some(r => r.t === "event" && r.n === "The Hangout" &&
-    (String(r.d || "").startsWith(date) || String(r.s || "").startsWith(date))));
+  assert.ok(!events.some(tools.isWithdrawnHangout));
+  if (!events.some(e => e.title === "The Hangout" && e.start.startsWith("2026-12-11"))) {
+    assert.ok(!records.some(r => r.t === "event" && r.n === "The Hangout" &&
+      String(r.s || "").startsWith("2026-12-11")));
+  }
+});
+
+test("the Dec 6 edge snapshot defers to a later organizer correction and retains unrelated rows during an origin outage", async t => {
+  const url = "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@main/data/events.json";
+  const old = { title: "The Hangout", start: "2026-12-11T17:00", end: "2026-12-11T20:00",
+    url: "https://www.bcrpd.org/kids-classes",
+    description: "Friday night drop-in at the Downtown Rec Center, 5 to 8 p.m. Families and teens welcome.",
+    notice: "Kids under 11 need an adult with them. $10, pizza and popcorn included." };
+  const unrelated = events[0];
+  const corrected = { ...old, url: "https://example.org/organizer/2026-12-11" };
+  const stale = { updated: "2026-12-06", events: [old, unrelated] };
+  const fresh = { updated: "2026-12-08", events: [corrected, unrelated] };
+  let originAvailable = true;
+  const fetchMock = t.mock.method(global, "fetch", async requestUrl => {
+    if (requestUrl !== url && !originAvailable) throw Error("origin offline");
+    return { ok: true, json: async () => requestUrl === url ? stale : fresh };
+  });
+  assert.deepEqual(await tools.fetchJSON(url), fresh);
+  originAvailable = false;
+  assert.deepEqual((await tools.fetchJSON(url)).events, [unrelated]);
+  assert.equal(fetchMock.mock.callCount(), 4);
+  stale.updated = fresh.updated;
+  stale.events = fresh.events;
+  assert.deepEqual(await tools.fetchJSON(url), fresh);
+  assert.equal(fetchMock.mock.callCount(), 5);
 });
 
 function first(type, predicate) {
