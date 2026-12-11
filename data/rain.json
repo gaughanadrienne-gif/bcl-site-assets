@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10",
- "generated_at": "2026-12-10T05:50:03-08:00",
+ "updated": "2026-12-11",
+ "generated_at": "2026-12-11T05:50:03-08:00",
  "station": {
   "id": "USC00040673",
   "name": "Ben Lomond No. 4",
@@ -2221,12 +2221,12 @@
  "current": {
   "wy": 2027,
   "to_date": 14.46,
-  "through": "2026-12-09",
-  "day_index": 70,
+  "through": "2026-12-10",
+  "day_index": 71,
   "missing_days": 1,
   "accumulated_days": 0,
   "gaps": [
-   "2026-12-10"
+   "2026-12-11"
   ],
   "wet_season_gaps": 1,
   "normal_to_date": 9.88,
@@ -2297,6 +2297,7 @@
    14.08,
    14.08,
    14.12,
+   14.46,
    14.46,
    14.46,
    14.46,
