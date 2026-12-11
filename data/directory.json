@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-12-10",
  "note": "Verified listings for Boulder Creek Local. Inclusion is not endorsement. Corrections: bouldercreeklocal.com/contact",
- "count": 309,
+ "count": 310,
  "listings": [
   {
    "name": "Hennig Studios",
@@ -4675,6 +4675,22 @@
    "hours_text": null,
    "service_area": "San Lorenzo Valley",
    "verified_at": "2026-11-23",
+   "lat": null,
+   "lon": null,
+   "tile": null
+  },
+  {
+   "name": "Goddess Skincare Studio",
+   "category": "Beauty",
+   "subcategory": "Esthetics and lash services",
+   "description": "Ashleigh Moore offers facials, waxing, tinting, and eyelash extensions at her Boulder Creek skincare studio.",
+   "address": "13266 Highway 9, Suite D",
+   "locality": "Boulder Creek",
+   "phone": "408-827-8741",
+   "website": "https://www.fresha.com/a/goddess-skincare-studio-boulder-creek-13266-highway-9-zr9llqvs",
+   "hours_text": "By appointment; book online",
+   "service_area": "Boulder Creek",
+   "verified_at": "2026-12-10",
    "lat": null,
    "lon": null,
    "tile": null
