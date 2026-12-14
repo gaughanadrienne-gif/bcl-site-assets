@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "note": "Verified listings for Boulder Creek Local. Inclusion is not endorsement. Corrections: bouldercreeklocal.com/contact",
  "count": 310,
  "listings": [
@@ -426,7 +426,7 @@
    "address": "13270 Big Basin Way",
    "locality": "Boulder Creek",
    "phone": "831-338-2131",
-   "website": "https://www.bouldercreekdental.com/",
+   "website": null,
    "hours_text": "Monday-Thursday 9am-5pm; Friday-Sunday closed",
    "service_area": "Boulder Creek and surrounding communities",
    "verified_at": "2026-07-15",
