@@ -145,12 +145,19 @@
     return "/contact?topic=correction&reference=" + encodeURIComponent(bits.join("\n"));
   }
 
-  /* Analytics events complement Squarespace GA4 pageviews. Search terms are trimmed and lowercased; no additional personal data is collected. Calls are no-ops when gtag is unavailable. */
+  /* Custom events only. Squarespace can emit its initial page view before
+     this footer script loads. Do not pass URL parameters or referrer data. */
 
   function track(name, params) {
     try {
       if (typeof window === "undefined" || typeof window.gtag !== "function") return false;
-      window.gtag("event", name, params || {});
+      if (location.origin !== "https://www.bouldercreeklocal.com") return false;
+      var payload = Object.assign({}, params);
+      delete payload.search_term;
+      delete payload.link_url;
+      payload.page_location = location.origin + location.pathname;
+      payload.page_referrer = "";
+      window.gtag("event", name, payload);
       return true;
     } catch (err) { return false; }
   }
@@ -1249,7 +1256,7 @@
     }
     var verified = monthYear(l.verified_at);
     if (verified) h += '<div class="bcl-dir-verified">Last verified ' + esc(verified) + "</div>";
-    var listingUrl = l.article || ("/directory?q=" + encodeURIComponent(l.name || ""));
+    var listingUrl = opts && opts.food ? "/food?q=" + encodeURIComponent(l.name || "") : l.article || ("/directory?q=" + encodeURIComponent(l.name || ""));
     h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(l.name, listingUrl)) + '" aria-label="Report a correction for ' + esc(l.name) + '">Fix this</a></div>';
     return h + "</div>";
   }
@@ -1420,15 +1427,29 @@
         syncMountedShareLinks();
       }
 
+      /* Only published names and structured filters belong in URLs. */
+      function publicName(listings, query, allowPartial) {
+        var term = query.trim().toLowerCase();
+        if (!term) return "";
+        var matches = listings.filter(function (item) {
+          return item.name && item.name.toLowerCase().indexOf(term) >= 0;
+        });
+        var exact = matches.find(function (item) { return item.name.toLowerCase() === term; });
+        if (exact) return exact.name;
+        return allowPartial && term.length >= 3 && matches.length === 1 ? matches[0].name : "";
+      }
+      var foodListings;
       function syncUrlState() {
         if (!window.history || !window.history.replaceState) return;
         var next = listingFilterUrl({
-          q: (input.value || "").trim(),
+          q: publicName(all, input.value, false),
           category: select.value || activeGroup || "",
           open: !!openBox.checked,
           local: !!bcBox.checked
         }, location);
-        window.history.replaceState(window.history.state, "", next);
+        if (next !== location.pathname + location.search + location.hash) {
+          window.history.replaceState(window.history.state, "", next);
+        }
         syncMountedShareLinks();
       }
 
@@ -1474,13 +1495,22 @@
         if (activeBox) activeBox.innerHTML = activeFilterTagsHTML({ q: (input.value || "").trim(), category: cat, group: cat ? "" : activeGroup, open: openNow, local: bcOnly });
         if (!rows.length) {
           var foodLink = root.id === "bcl-directory" && q.trim()
-            ? ' <a href="/food?q=' + esc(encodeURIComponent(input.value.trim())) + '">Search Food &amp; Drink for this name</a>.'
+            ? ' <a class="bcl-food-fallback" href="/food">Search Food &amp; Drink</a>.'
             : '';
           list.innerHTML = '<div class="bcl-unavailable">No listings match these filters.' + foodLink + ' <a href="/contact">Suggest a listing</a>.</div>';
+          if (foodLink) {
+            var fallback = list.querySelector(".bcl-food-fallback");
+            if (!foodListings) foodListings = fetchJSON(REPO + "/data/food.json");
+            foodListings.then(function (data) {
+              if (!fallback.isConnected) return;
+              var name = publicName(data.listings || [], q, true);
+              if (name) fallback.href = "/food?q=" + encodeURIComponent(name);
+            }).catch(function () { /* keep the unfiltered Food link */ });
+          }
           if (moreWrap) moreWrap.hidden = true;
           return;
         }
-        list.innerHTML = buildDirectoryHTML(rows, { cap: q ? 0 : 6, limit: batchSize ? visibleLimit : 0, openNow: openNow, now: now });
+        list.innerHTML = buildDirectoryHTML(rows, { food: dataFile === "food.json", cap: q ? 0 : 6, limit: batchSize ? visibleLimit : 0, openNow: openNow, now: now });
         if (moreWrap) {
           var left = rows.length - shown;
           moreWrap.hidden = left <= 0;
@@ -1505,30 +1535,25 @@
       function reportSearch(q, hits) {
         var term = trackText(q, 100);
         if (searchTimer) clearTimeout(searchTimer);
-        if (term.length < 2 || term === lastReported) return;
+        if (term.length < 2) { lastReported = ""; return; }
+        if (term === lastReported) return;
         searchTimer = setTimeout(function () {
           lastReported = term;
-          track("directory_search", { list: label, search_term: term, results: hits });
-          if (!hits) track("directory_zero_results", { list: label, search_term: term });
+          track("directory_search", { list: label, results: hits });
+          if (!hits) track("directory_zero_results", { list: label });
         }, 900);
       }
 
       /* Phone, directions and website are the only things a reader can DO with
          a listing, so they are what "the directory worked" looks like. */
       list.addEventListener("click", function (ev) {
-        var a = ev.target && ev.target.closest ? ev.target.closest(".bcl-dir-card a") : null;
+        var a = ev.target && ev.target.closest ? ev.target.closest(".bcl-dir-card .bcl-dir-links a") : null;
         if (!a) return;
-        var card = a.closest(".bcl-dir-card");
-        var nameEl = card && card.querySelector(".bcl-dir-name");
         var href = a.getAttribute("href") || "";
         var kind = href.indexOf("tel:") === 0 ? "phone"
-          : href.indexOf("google.com/maps") > -1 ? "directions" : "website";
-        track("directory_result_click", {
-          list: label,
-          business: trackText(nameEl ? nameEl.textContent : "", 100),
-          action: kind,
-          link_url: trackText(href, 100)
-        });
+          : href.indexOf("google.com/maps") > -1 ? "directions"
+          : /^https?:\/\//i.test(href) && !/^https?:\/\/(www\.)?bouldercreeklocal\.com\//i.test(href) ? "website" : "";
+        if (kind) track("directory_result_click", { list: label, action: kind });
       });
       /* Filter as you type, but coalesce the keystrokes: each render rebuilds
          every visible card, and on the directory that is up to 317 of them. */
@@ -4183,14 +4208,80 @@ function initBclSectionJumps(doc) {
       });
     }, true);
 
-    /* The contact form is where a wrong hour, a closed business or a bad phone
-       number gets reported. Squarespace posts it over AJAX, so listen in the
-       capture phase and never touch the event. */
+    /* Capture intent only. Never inspect email, correction details or any
+       other typed field. The MailerLite provider owns confirmation. */
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest && ev.target.closest('a[href="#mlb2-43834690"]');
+      if (!a) return;
+      var place = a.closest(".bcl-weekend-invite") ? "events" :
+        location.pathname.replace(/\/$/, "") === "/around-town/boulder-creek-holiday-events" ? "holiday_guide" : "";
+      if (!place) return;
+      var footer = document.getElementById("mlb2-43834690");
+      var input = footer && footer.querySelector('input[type="email"]');
+      if (input && input.getClientRects().length) {
+        setTimeout(function () {
+          input.focus({ preventScroll: true });
+          input.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }, 0);
+      }
+      track("newsletter_invite_click", { placement: place });
+    });
+    var pendingCorrection = null;
+    function stopCorrection() {
+      if (!pendingCorrection) return;
+      pendingCorrection.observer.disconnect();
+      clearTimeout(pendingCorrection.timer);
+      pendingCorrection = null;
+    }
+    window.addEventListener("pagehide", stopCorrection);
     document.addEventListener("submit", function (ev) {
       var f = ev.target;
       if (!f || f.tagName !== "FORM") return;
-      if (f.closest(".bcl-search-overlay")) return;
-      track("correction_submit", { page_path: trackText(location.pathname, 100) });
+      if (f.matches("form.ml-block-form") && f.method === "post" &&
+          f.action === "https://assets.mailerlite.com/jsonp/2514969/forms/193202991568783062/subscribe") {
+        track("newsletter_signup_intent", {
+          placement: f.closest(".bcl-inline-newsletter") ? "inline" :
+            f.closest(".bcl-newsband") ? "footer" : "other"
+        });
+        return;
+      }
+
+      if (!/^\/contact\/?$/.test(location.pathname) || !f.matches("form.react-form-contents")) return;
+      var block = f.closest(".sqs-block-form#block-yui_3_17_2_1_1788644498610_430");
+      if (!block) return;
+      stopCorrection();
+      var topic = f.querySelector("select");
+      function correctionSelected() {
+        var option = topic && topic.options[topic.selectedIndex];
+        return option && option.textContent.trim() === "Report a correction";
+      }
+      if (!correctionSelected()) return;
+      track("correction_intent", { page_path: "/contact" });
+
+      /* Only the known native acknowledgement replacing this exact form
+         counts. A failed send, an old message, or a different topic cannot
+         establish success. This signal does not prove inbox delivery. */
+      var success = ".react-form-post-submit .form-submission-text";
+      if (typeof MutationObserver === "undefined" || block.querySelector(success)) return;
+      var observer = new MutationObserver(function () {
+        if (!pendingCorrection || pendingCorrection.observer !== observer) return;
+        if (!block.isConnected || !/^\/contact\/?$/.test(location.pathname)) {
+          stopCorrection();
+          return;
+        }
+        var message = block.querySelector(success);
+        if (!message || block.querySelector("form") || !message.getClientRects().length ||
+            getComputedStyle(message).visibility !== "visible") return;
+        if (message.textContent.trim().indexOf("Thanks for sending this in. We'll review your message.") !== 0) return;
+        stopCorrection();
+        track("correction_submit", { page_path: "/contact" });
+      });
+      pendingCorrection = { observer: observer, timer: setTimeout(stopCorrection, 60000) };
+      observer.observe(block, { childList: true, subtree: true, attributes: true, characterData: true });
+    }, true);
+    document.addEventListener("change", function (ev) {
+      if (pendingCorrection && ev.target && ev.target.matches &&
+          ev.target.matches(".sqs-block-form form.react-form-contents select")) stopCorrection();
     }, true);
   }
 
@@ -4223,6 +4314,18 @@ function initBclSectionJumps(doc) {
   function eventsUpdatedWords(stamp) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(stamp || ""));
     return m ? " · Updated " + EV_MONTHS[+m[2] - 1].slice(0, 3) + " " + (+m[3]) : "";
+  }
+
+  /* Share the existing footer signup. Do not create a second subscriber form. */
+  function weekendInvite(grid) {
+    if (!document.getElementById("mlb2-43834690")) return;
+    var first = grid.querySelector(".bcl-event-grid") || grid.querySelector(".bcl-event-card");
+    if (!first) return;
+    var invite = document.createElement("p");
+    invite.className = "bcl-weekend-invite";
+    invite.style.cssText = "grid-column:1/-1;margin:8px 0 16px;";
+    invite.innerHTML = '<a style="display:inline-flex;align-items:center;min-height:44px;color:#205b48;text-decoration:underline;text-underline-offset:3px" href="#mlb2-43834690">Get next weekend’s plans on Friday</a>';
+    first.insertAdjacentElement("afterend", invite);
   }
 
   function initEvents(root) {
@@ -4376,12 +4479,14 @@ function initBclSectionJumps(doc) {
           html += "</div>";
           grid.innerHTML = html;
           grid.className = "bcl-event-flow";
+          weekendInvite(grid);
           return;
         }
         grid.className = "bcl-event-grid";
         grid.innerHTML = visible.length ? visible.map(eventCard).join("") : (input.value ?
           toolSearchEmptyMessage("events", input.value) :
           '<div class="bcl-unavailable">No events match. Try clearing the search or type filter.</div>');
+        if (visible.length) weekendInvite(grid);
       }
       rangeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -4433,12 +4538,11 @@ function initBclSectionJumps(doc) {
         /* Every link out of an event card goes to the organizer. That click is
            the whole point of the calendar, so it is the event worth counting. */
         var link = t && t.closest && t.closest(".bcl-event-card a[href]");
-        if (link) {
+        if (link && !link.classList.contains("bcl-event-correction")) {
           var card = link.closest(".bcl-event-card");
           var titleEl = card && card.querySelector(".bcl-event-title");
           track("event_outbound_click", {
-            event_title: trackText(titleEl ? titleEl.textContent : "", 100),
-            link_url: trackText(link.getAttribute("href"), 100)
+            event_title: trackText(titleEl ? titleEl.textContent : "", 100)
           });
         }
       });
