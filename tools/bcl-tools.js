@@ -800,16 +800,52 @@
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {
-      if (url !== "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@main/data/events.json" ||
-          data.updated !== "2026-12-06" || !data.events.some(isWithdrawnHangout)) return data;
-      // The Dec 6 CDN snapshot can survive a successful purge. Prefer the publisher's current feed.
-      return fetchJSON("https://raw.githubusercontent.com/gaughanadrienne-gif/bcl-site-assets/main/data/events.json").then(function (fresh) {
-        if (!Array.isArray(fresh.events)) throw new Error("Invalid events feed");
-        return fresh;
-      }).catch(function () {
-        return Object.assign({}, data, { events: data.events.filter(function (e) { return !isWithdrawnHangout(e); }) });
-      });
+      // Some edges keep earlier snapshots after a successful purge. Retry only
+      // a known stale public feed, never pin the other independently updated data.
+      var prefix = "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@main/data/";
+      if (url.indexOf(prefix) !== 0) return data;
+      var file = url.slice(prefix.length);
+      var safe = omitStaleRows(file, data);
+      if (safe === data) return data;
+      return fetchJSON("https://raw.githubusercontent.com/gaughanadrienne-gif/bcl-site-assets/main/data/" + file).then(function (fresh) {
+        var valid = file === "events.json" ? Array.isArray(fresh.events) :
+          file === "search-index.json" ? Array.isArray(fresh.records) :
+          fresh.articles && typeof fresh.articles === "object" && !Array.isArray(fresh.articles);
+        return valid && omitStaleRows(file, fresh) === fresh ? fresh : safe;
+      }).catch(function () { return safe; });
     });
+  }
+
+  function omitStaleRows(file, data) {
+    if (file === "events.json" && Array.isArray(data.events)) {
+      var kept = data.events.filter(function (e) {
+        if (data.updated === "2026-12-06" && isWithdrawnHangout(e)) return false;
+        if (e.start === "2026-12-24T09:00" && /Early bib pickup December 12/.test(e.notice)) return false;
+        if (e.start === "2026-12-20T14:00" && /25 recipe copies/.test(e.description)) return false;
+        return true;
+      });
+      if (kept.length !== data.events.length) return Object.assign({}, data, { events: kept });
+    }
+    if (file === "search-index.json" && Array.isArray(data.records)) {
+      var records = data.records.filter(function (r) {
+        return !(r.u === "/around-town/boulder-creek-holiday-events" && /Checked December 9/.test(r.s)) &&
+          !(r.n === "Holiday Cookie Exchange Fundraiser" && /2026-12-20.*25 recipe copies/.test(r.s));
+      });
+      if (records.length !== data.records.length) return Object.assign({}, data, { records: records, count: records.length });
+    }
+    if ((file === "articles-meta.json" || file === "articles.json") && data.articles) {
+      var guide = data.articles["boulder-creek-holiday-events"];
+      var health = data.articles["health-services-boulder-creek"];
+      var oldGuide = guide && guide.reviewedAt === "2026-12-09";
+      var oldLink = health && /bouldercreekdental[.]com/i.test(health.html);
+      if (oldGuide || oldLink) {
+        var articles = Object.assign({}, data.articles);
+        if (oldGuide) delete articles["boulder-creek-holiday-events"];
+        if (oldLink) delete articles["health-services-boulder-creek"];
+        return Object.assign({}, data, { articles: articles });
+      }
+    }
+    return data;
   }
 
   function isWithdrawnHangout(e) {
