@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "schedule": [
     {
       "week": "2026-09-03",
@@ -72,12 +72,6 @@
       "slug": "wildstone-bakery-boulder-creek",
       "business": "Wildstone Bakery",
       "blurb": "Wildstone Bakery began with a longing for New York bagels and sourdough from Paris. The bread is baked overnight in Boulder Creek."
-    },
-    {
-      "week": "2026-12-10",
-      "slug": "confident-movement-with-miss-b",
-      "business": "Confident Movement with Miss B",
-      "blurb": "Beka Matthews grew up taking gymnastics, dance and cheer at her neighborhood rec center in Phoenix. Today she teaches movement classes for children in Boulder Creek."
     }
   ]
 }
