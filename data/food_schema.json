@@ -424,7 +424,7 @@
    "position": 22,
    "item": {
     "@type": "BarOrPub",
-    "name": "The River Run at Brookdale Lodge",
+    "name": "Brookdale Bar & Lounge",
     "description": "Cocktail lounge and live-music venue at the Historic Brookdale Lodge, with weekend bands, DJ nights, sports on the big screens, and a summer beer garden...",
     "telephone": "(831) 609-6010",
     "address": {
@@ -437,7 +437,8 @@
      "@type": "GeoCoordinates",
      "latitude": 37.107853,
      "longitude": -122.109227
-    }
+    },
+    "url": "https://www.brookdalelodge.com/"
    }
   },
   {
