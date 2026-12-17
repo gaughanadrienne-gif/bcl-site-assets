@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-17",
   "schedule": [
     {
       "week": "2026-09-03",
@@ -78,6 +78,12 @@
       "slug": "confident-movement-with-miss-b",
       "business": "Confident Movement with Miss B",
       "blurb": "Beka Matthews grew up taking gymnastics, dance and cheer at her neighborhood rec center in Phoenix. Today she teaches movement classes for children in Boulder Creek."
+    },
+    {
+      "week": "2026-12-17",
+      "slug": "brookdale-lodge-brookdale",
+      "business": "Brookdale Lodge",
+      "blurb": "At Brookdale Lodge, you could once sit at the bar and watch someone swim past the window. From the Mermaid Room, the view was straight into the pool, below the waterline."
     }
   ]
 }
