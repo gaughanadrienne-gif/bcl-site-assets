@@ -760,6 +760,7 @@
    "phone": "(831) 338-4144",
    "website": "https://www.bcrpd.org/",
    "hours_text": "Downtown office Tuesday-Friday 10:00 a.m.-2:00 p.m.; Bear Creek Community Center hours vary. Downtown Rec Center closed December 23 to 27, 2026, and December 30, 2026, through January 4, 2027.",
+   "temporary_hours": {"display_only": true, "suffix": " Downtown Rec Center closed December 23 to 27, 2026, and December 30, 2026, through January 4, 2027.", "closed": [["2026-12-23", "2026-12-27"], ["2026-12-30", "2027-01-04"]]},
    "service_area": "Boulder Creek Recreation and Park District",
    "verified_at": "2026-07-15",
    "lat": 37.126117,
@@ -2577,6 +2578,7 @@
    "service_area": "Scotts Valley, San Lorenzo Valley, Santa Cruz, and San Jose area",
    "verified_at": "2026-07-17",
    "hours_text": "Monday-Friday 8am-5pm; Saturday-Sunday closed. Closed December 25 through January 3. Regular hours resume Monday, January 4.",
+   "temporary_hours": {"suffix": ". Closed December 25 through January 3. Regular hours resume Monday, January 4.", "closed": [["2026-12-25", "2027-01-03"]]},
    "lat": 37.0546702,
    "lon": -122.0119529,
    "tile": "4x4-and-more.png"
