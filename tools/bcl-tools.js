@@ -1451,7 +1451,33 @@
         '<div class="bcl-note">Something wrong or missing? <a href="/contact">Send an update</a>.</div>';
 
       var input = root.querySelector("input");
-      if (root.id === "bcl-directory") addSearchJump(input, "Search listings", "bcl-search-directory");
+      if (root.id === "bcl-directory") {
+        addSearchJump(input, "Search listings", "bcl-search-directory");
+        // Search inputs also match :focus-visible on clicks. Wait for native Tab navigation.
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Tab") return;
+          var lastY;
+          var frames = 0;
+          window.requestAnimationFrame(function reveal() {
+            if (event.defaultPrevented || document.activeElement !== input || ++frames > 35) return;
+            // Native focus scrolling can span several frames. Never interrupt it.
+            if (window.scrollY !== lastY) {
+              lastY = window.scrollY;
+              window.requestAnimationFrame(reveal);
+              return;
+            }
+            var box = input.getBoundingClientRect();
+            // Leave fully offscreen jumps to the browser. Allow room for the focus ring.
+            if (box.bottom <= 0 || box.top >= window.innerHeight) return;
+            var gap = 8;
+            var bottom = window.innerHeight - gap;
+            var delta = box.top < gap ? Math.floor(box.top - gap) : Math.ceil(box.bottom - bottom);
+            if (box.top < gap || box.bottom > bottom) {
+              window.scrollBy({ top: delta, behavior: "instant" });
+            }
+          });
+        });
+      }
       var select = root.querySelector("select");
       var chips = root.querySelector(".bcl-chips");
       /* Sticky cannot work inside the .bcl-tool wrapper's overflow:hidden, so
