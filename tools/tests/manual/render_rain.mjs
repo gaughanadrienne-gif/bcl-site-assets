@@ -34,7 +34,7 @@ const ASSETS = path.resolve(HERE, "..", "..", "..");
 const OUT = path.join(HERE, "_render");
 fs.mkdirSync(OUT, { recursive: true });
 
-const puppeteer = require(process.env.PUPPETEER || "C:/Users/Adrie/node_modules/puppeteer");
+const puppeteer = require(process.env.PUPPETEER || path.join(require("node:os").homedir(), "node_modules", "puppeteer"));
 const url = p => "file:///" + p.split(path.sep).join("/");
 
 const tools = fs.readFileSync(path.join(ASSETS, "tools", "bcl-tools.js"), "utf8");

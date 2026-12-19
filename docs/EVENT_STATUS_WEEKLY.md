@@ -14,9 +14,11 @@ The check is read-only. It never edits or publishes `data/events.json`. A review
 The task is intentionally not registered by this repository change. After the code is released into the shared BCL checkout, an authorized controller can stage it for Wednesday at 6:10 a.m. Pacific with:
 
 ```powershell
+# Run from the bcl-site-assets repository root.
+$runner = (Resolve-Path -LiteralPath '.\scripts\run_event_status_weekly.bat').Path
 $action = New-ScheduledTaskAction `
   -Execute 'cmd.exe' `
-  -Argument '/c ""C:\Users\Adrie\OneDrive\Businesses\Boulder Creek Local\Website\bcl-site-assets\scripts\run_event_status_weekly.bat""'
+  -Argument ('/c ""{0}""' -f $runner)
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Wednesday -At '6:10 AM'
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable
 Register-ScheduledTask `

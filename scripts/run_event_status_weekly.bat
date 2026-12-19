@@ -5,9 +5,9 @@ REM owner/controller step documented in docs/EVENT_STATUS_WEEKLY.md.
 
 setlocal
 
-set PATH=C:\Users\Adrie\AppData\Local\Programs\Python\Python314;C:\Users\Adrie\AppData\Local\Programs\Python\Python314\Scripts;C:\Windows\System32;%PATH%
+set PATH=%LOCALAPPDATA%\Programs\Python\Python314;%LOCALAPPDATA%\Programs\Python\Python314\Scripts;C:\Windows\System32;%PATH%
 
-cd /d "C:\Users\Adrie\OneDrive\Businesses\Boulder Creek Local\Website\bcl-site-assets"
+cd /d "%~dp0.." || exit /b 1
 if errorlevel 1 exit /b 2
 if not exist review mkdir review
 
