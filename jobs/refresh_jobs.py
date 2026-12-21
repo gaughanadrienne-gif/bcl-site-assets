@@ -195,6 +195,8 @@ def build_jobs(sources, fetchers, today, manual_path=MANUAL_JOBS_PATH, previous_
             try:
                 job = normalize_job(raw, source, today)
                 job, field_reason = apply_reviewed_fields(job, today, register=reviewed_register)
+                if not field_reason and source.get("parser") == "edjoin":
+                    job, field_reason = edjoin.reconcile_deadline(raw, job)
                 ok, reason = include_job(job, today=today)
                 if field_reason:
                     ok, reason = False, field_reason

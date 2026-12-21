@@ -25,6 +25,7 @@ Response: {"data": [...], "totalRecords": N, "totalPages": N, ...}
 
 import datetime
 import re
+from zoneinfo import ZoneInfo
 
 from shared.bcl_ingest import sanitize_text
 
@@ -77,6 +78,31 @@ def _deadline(row):
     return _iso_date(row.get("displayUntil"))
 
 
+def _pacific_cutoff(value):
+    # Modern EDJOIN .NET timestamps have 13 digits. Reject seconds,
+    # placeholders and partial matches instead of inventing a deadline.
+    match = _DOTNET_DATE.fullmatch(value.strip()) if isinstance(value, str) else None
+    if not match or not re.fullmatch(r"[1-9][0-9]{12}", match[1]):
+        return ""
+    seconds, millis = divmod(int(match[1]), 1000)
+    instant = datetime.datetime.fromtimestamp(seconds, ZoneInfo("America/Los_Angeles"))
+    return instant.replace(microsecond=millis * 1000).isoformat(
+        timespec="milliseconds" if millis else "seconds")
+
+
+def reconcile_deadline(raw, job):
+    """After source review, fill only an unresolved EDJOIN closing day."""
+    if raw.get("application_deadline") != "By Date":
+        return job, None
+    cutoff = raw.get("_edjoin_cutoff")
+    if job.get("application_deadline") != "By Date":
+        # A reviewed day needs positive, matching evidence on every run.
+        if not cutoff or job["application_deadline"] not in {cutoff[:10], cutoff}:
+            return dict(job, application_deadline="By Date"), "reviewed-fields-source-conflict"
+        return job, None
+    return (dict(job, application_deadline=cutoff) if cutoff else job), None
+
+
 def parse(payload, source):
     """`payload` is the decoded JSON dict from http_json."""
     if isinstance(payload, dict):
@@ -119,4 +145,6 @@ def parse(payload, source):
             "eligibility_text": sanitize_text(row.get("jobType") or ""),
             "application_deadline": _deadline(row),
         })
+        if rows[-1]["application_deadline"] == "By Date":
+            rows[-1]["_edjoin_cutoff"] = _pacific_cutoff(row.get("displayUntil"))
     return rows
