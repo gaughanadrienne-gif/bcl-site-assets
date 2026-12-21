@@ -34,7 +34,7 @@
    "item": {
     "@type": "BarOrPub",
     "name": "Big Basin Vineyards Estate Vineyard & Tasting Room",
-    "description": "Estate winery offering weekend wine tastings at its Boulder Creek vineyard.",
+    "description": "Taste mountain-grown wines at the Boulder Creek estate on Memory Lane.",
     "url": "https://www.bigbasinvineyards.com/visit-2/",
     "address": {
      "@type": "PostalAddress",
@@ -46,7 +46,8 @@
      "@type": "GeoCoordinates",
      "latitude": 37.181908,
      "longitude": -122.159846
-    }
+    },
+    "telephone": "(831) 621-8028"
    }
   },
   {
