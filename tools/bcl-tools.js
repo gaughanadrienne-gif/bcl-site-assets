@@ -1056,7 +1056,33 @@
       (dt.getFullYear() !== now.getFullYear() ? ", " + dt.getFullYear() : "");
   }
 
+  // The ingestion job supplies Pacific wall time with its explicit UTC offset.
+  // Day-only deadlines retain the existing end-of-day behavior.
+  function jobCutoff(value) {
+    if (typeof value !== "string" || (value.length !== 25 && value.length !== 29) ||
+        !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{3})?-0[78]:00$/.test(value) ||
+        !jobDeadlineDay(value)) return null;
+    var at = new Date(value);
+    if (!isFinite(at.getTime())) return null;
+    var clock = pacificClock(at);
+    if (!clock || clock.year + "-" + pad2(clock.month) + "-" + pad2(clock.date) + "T" +
+        pad2(clock.hour) + ":" + pad2(clock.minute) !== value.slice(0, 16)) return null;
+    return at;
+  }
+
   function jobDeadlineText(value, todayOpt) {
+    var at = jobCutoff(value);
+    if (at) {
+      var current = isDateLike(todayOpt) ? todayOpt.getTime() : Date.now();
+      var label = at.toLocaleString("en-US", {
+        timeZone: "America/Los_Angeles", weekday: "long", month: "long", day: "numeric",
+        year: "numeric", hour: "numeric", minute: "2-digit", hour12: true,
+        second: at.getUTCSeconds() || at.getUTCMilliseconds() ? "2-digit" : undefined,
+        fractionalSecondDigits: at.getUTCMilliseconds() ? 3 : undefined
+      }).replace(/[\u202f\u00a0]/g, " ");
+      return (current >= at.getTime() ? "Applications closed " : "Applications close ") +
+        label + " Pacific" + (value.slice(11, 19) === "00:00:00" && !at.getUTCMilliseconds() ? " (start of day)" : "");
+    }
     var raw = String(value || "").trim();
     if (!raw || /^(?:continuous|until filled|by date)$/i.test(raw)) return "";
     var dt = flexibleLocalDate(raw, todayOpt);
@@ -1766,6 +1792,10 @@
   }
 
   function jobIsExpired(job, todayOpt) {
+    var at = jobCutoff(job && job.application_deadline);
+    if (at && (todayOpt == null || isDateLike(todayOpt))) {
+      return (todayOpt == null ? Date.now() : todayOpt.getTime()) >= at.getTime();
+    }
     var closingDay = jobDeadlineDay(job && job.application_deadline);
     return !!closingDay && closingDay < eventTodayKey(todayOpt);
   }
