@@ -130,7 +130,7 @@ test("directory and food hits deep-link with ?q= so the tool pre-filters", () =>
 
 test("article hits link to a real article path", () => {
   R.filter((r) => r.t === "article").forEach((r) => {
-    assert.match(r.u, /^\/(?:around-town|ask-a-local)\/[a-z0-9-]+$/, r.u);
+    assert.match(r.u, /^\/around-town\/[a-z0-9-]+$/, r.u);
   });
 });
 
@@ -153,4 +153,12 @@ test("mobile article search is in-flow instead of covering the story", () => {
   assert.match(SRC, /articleBtn\.className = "bcl-search-btn bcl-article-search"/);
   assert.match(SRC, /articleHost\.insertBefore\(articleBtn, articleHost\.firstChild\)/);
   assert.match(SRC, /returnFocus = e\.currentTarget/);
+});
+
+test("Ask a Local has its own section, result group and article paths", () => {
+  const answers = R.filter((r) => r.u.startsWith("/ask-a-local/"));
+  assert.ok(answers.length > 0);
+  assert.equal(logic.searchRecords(R, "ask a local", 1)[0].rec.u, "/ask-a-local");
+  assert.deepEqual(logic.groupHits(answers.map((rec) => ({rec}))).map((g) => g.label), ["Ask a Local"]);
+  answers.forEach((r) => assert.match(logic.toolSearchHref(r), /^\/ask-a-local\/[a-z0-9-]+$/));
 });
