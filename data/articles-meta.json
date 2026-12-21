@@ -31,6 +31,10 @@
    "headerImage": "brand/article-reading-headers/annual-events-boulder-creek-gemini-20260911.webp",
    "imageAlt": "Watercolor illustration of a covered Boulder Creek sidewalk with shop windows, red porch posts, a blank easel and distant anonymous pedestrians."
   },
+  "appliance-repair-boulder-creek": {
+   "title": "Who repairs appliances in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
   "atmospheric-rivers-santa-cruz-mountains": {
    "title": "Atmospheric Rivers Explained for Santa Cruz Mountain Residents",
    "reviewedAt": "2026-09-04",
@@ -277,6 +281,10 @@
    "headerImage": "brand/article-reading-headers/brookdale-lodge-brookdale.webp",
    "imageAlt": "Watercolor of Brookdale Lodge with timbered gables, stone columns and two lampposts beneath misty redwoods."
   },
+  "brush-clearing-defensible-space-boulder-creek": {
+   "title": "Who clears brush and helps with defensible space in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "butter-late-than-never-boulder-creek": {
    "title": "Butter Late Than Never: from LinkedIn to a Boulder Creek bakery",
    "reviewedAt": "2026-11-05",
@@ -289,11 +297,23 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/buying-local-boulder-creek.webp",
    "imageAlt": "Watercolor illustration looking along downtown Boulder Creek, with covered storefronts, the pale gabled IOOF building and wooded hills."
   },
+  "cell-phone-coverage-boulder-creek": {
+   "title": "Which cell phone carrier works best in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
+  "chainsaw-repair-boulder-creek": {
+   "title": "Where can I get a chainsaw fixed near Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
   "childcare-boulder-creek": {
    "title": "Childcare in Boulder Creek: Start Here",
    "reviewedAt": "2026-08-07",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/childcare-boulder-creek.webp",
    "imageAlt": "A small wooden playhouse and scattered garden toys in a sunlit clearing under redwoods."
+  },
+  "chimney-sweep-boulder-creek": {
+   "title": "Who cleans chimneys and wood stoves in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "christmas-tree-farms-near-boulder-creek": {
    "title": "Where to get a Christmas tree near Boulder Creek",
@@ -306,6 +326,10 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "brand/article-reading-headers/churches-boulder-creek-20260910.webp",
    "imageAlt": "A small white church with a modest steeple among tall redwoods in morning fog."
+  },
+  "clogged-drain-boulder-creek": {
+   "title": "Who can unclog a drain in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "coffee-boulder-creek": {
    "title": "Coffee in Boulder Creek: Where to Get a Cup",
@@ -349,11 +373,19 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/day-with-kids-boulder-creek.webp",
    "imageAlt": "A wooden playground and picnic tables in a redwood park, families out in the dappled light."
   },
+  "deep-cleaning-move-out-boulder-creek": {
+   "title": "Who does deep cleaning or move-out cleaning in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "does-it-snow-boulder-creek": {
    "title": "Does It Snow in Boulder Creek? Mountain Weather Through the Year",
    "reviewedAt": "2026-12-16",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/does-it-snow-boulder-creek.webp",
    "imageAlt": "A rare light dusting of snow on redwood boughs and a quiet mountain road under grey winter light."
+  },
+  "dog-grooming-boulder-creek": {
+   "title": "Who offers dog grooming near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "downtown-boulder-creek-guide": {
    "title": "Downtown Boulder Creek in an Afternoon",
@@ -366,6 +398,10 @@
    "reviewedAt": "2026-08-12",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/driving-mountain-roads.webp",
    "imageAlt": "A winding two-lane road curving through tall redwoods, a yellow center line in filtered light."
+  },
+  "dump-runs-boulder-creek": {
+   "title": "Who does dump runs in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
   },
   "earthquakes-santa-cruz-mountains": {
    "title": "Earthquakes in the Santa Cruz Mountains: A Boulder Creek Preparedness Guide",
@@ -397,6 +433,10 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/essential-shops-boulder-creek.webp",
    "imageAlt": "Watercolor illustration looking along downtown Boulder Creek, with covered storefronts, the pale gabled IOOF building and wooded hills."
   },
+  "ev-charger-installation-repair-boulder-creek": {
+   "title": "Who can install or repair a home EV charger in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "event-planning-san-lorenzo-valley": {
    "title": "Planning an Event in the San Lorenzo Valley: Halls, Caterers and Where to Start",
    "reviewedAt": "2026-09-25",
@@ -408,6 +448,10 @@
    "reviewedAt": "2026-09-25",
    "headerImage": "brand/article-reading-headers/every-home-service-boulder-creek-20260910.webp",
    "imageAlt": "Home-service tools by the porch of a redwood mountain home, a ladder, a toolbox and a coiled hose."
+  },
+  "fallen-tree-removal-boulder-creek": {
+   "title": "Who can remove a fallen tree in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "family-day-trips-boulder-creek": {
    "title": "Family Day Trips From Boulder Creek",
@@ -426,6 +470,14 @@
    "reviewedAt": "2026-07-28",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/fire-insurance-santa-cruz-mountains.webp",
    "imageAlt": "A well-kept redwood mountain home ringed by cleared defensible space under a clear morning sky."
+  },
+  "firewood-delivery-boulder-creek": {
+   "title": "Who delivers firewood in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
+  "firewood-splitting-boulder-creek": {
+   "title": "Who can split firewood at my house in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "first-friday-boulder-creek": {
    "title": "First Friday in Boulder Creek: The Monthly Art Walk Downtown",
@@ -463,6 +515,10 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/fun-things-boulder-creek.webp",
    "imageAlt": "A sunny day at a redwood park in Boulder Creek, families picnicking and children playing."
   },
+  "furnace-heat-pump-repair-boulder-creek": {
+   "title": "Who can fix my furnace or heat pump in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "gardeners-yard-help-boulder-creek": {
    "title": "Finding a Gardener or Yard Help in Boulder Creek",
    "reviewedAt": "2026-09-04",
@@ -474,6 +530,10 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/general-contractors-boulder-creek.webp",
    "imageAlt": "A wooden ladder leaning against the eaves of a redwood mountain home under tall trees."
+  },
+  "generator-service-boulder-creek": {
+   "title": "Who can service my generator in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
   },
   "ginias-gems-boulder-creek": {
    "title": "Ginia's Gems: Handmade Jewelry on Highway 9",
@@ -487,6 +547,14 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/good-vibes-boulder-creek.webp",
    "imageAlt": "Watercolor illustration of the green gabled Good Vibes boutique in Boulder Creek, with a red door and green-and-cream striped awning."
   },
+  "gravel-delivery-driveway-repair-boulder-creek": {
+   "title": "Who delivers gravel or fixes dirt driveways in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
+  "guitar-drum-lessons-boulder-creek": {
+   "title": "Where can my kids take guitar or drum lessons near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "gyms-near-boulder-creek": {
    "title": "The Closest Gyms to Boulder Creek, Compared",
    "reviewedAt": "2026-09-04",
@@ -498,6 +566,10 @@
    "reviewedAt": "2026-10-12",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/halloween-downtown-boulder-creek.webp",
    "imageAlt": "Watercolor illustration of anonymous Halloween visitors beside a downtown Boulder Creek crosswalk and gas station canopy, with wooded hills behind."
+  },
+  "handyman-small-jobs-boulder-creek": {
+   "title": "Who can I hire for small handyman jobs in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "health-services-boulder-creek": {
    "title": "Health Services in Boulder Creek: The Providers Who Practice in Town",
@@ -546,6 +618,14 @@
    "reviewedAt": "2026-08-17",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/history-of-boulder-creek.webp",
    "imageAlt": "An 1890s lumber-boom main street in Boulder Creek, horse-drawn wagons on a wide dirt road."
+  },
+  "home-internet-boulder-creek": {
+   "title": "What’s the best internet provider in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
+  "home-propane-delivery-boulder-creek": {
+   "title": "Who delivers propane to homes in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "house-cleaners-boulder-creek": {
    "title": "House Cleaners Who Serve Boulder Creek",
@@ -655,6 +735,10 @@
    "headerImage": "brand/article-reading-headers/lone-wolf-kenpo-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor illustration of the red Lone Wolf Kenpo hall with three upper windows, a white balcony and curved entrance canopy in Boulder Creek."
   },
+  "low-cost-pet-vaccinations-boulder-creek": {
+   "title": "Where can I get low-cost shots for my dog or cat near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "mary-pickford-boulder-creek": {
    "title": "Mary Pickford in Boulder Creek: A Romance of the Redwoods",
    "reviewedAt": "2026-08-17",
@@ -677,6 +761,14 @@
    "title": "Miss Brooke's Class: music for toddlers, company for parents",
    "headerImage": "brand/article-reading-headers/miss-brookes-class-boulder-creek.webp",
    "imageAlt": "Watercolor of a seated teacher and a circle of young children in a redwood grove."
+  },
+  "mobile-mechanics-boulder-creek": {
+   "title": "Which mechanics will come to my driveway in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
+  "mobile-vet-boulder-creek": {
+   "title": "Is there a mobile vet who comes to Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "money-taxes-boulder-creek": {
    "title": "Taxes, Banking, and Money Help in Boulder Creek",
@@ -738,6 +830,14 @@
    "headerImage": "brand/article-reading-headers/pet-boarding-sitting-boulder-creek-20260910.webp",
    "imageAlt": "A dog bed and a leash hanging by a cabin door, forest light coming through the doorway."
   },
+  "piano-lessons-boulder-creek": {
+   "title": "Where can my child take piano lessons near Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
+  "piano-tuning-boulder-creek": {
+   "title": "Who can tune my piano in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "pizza-in-boulder-creek": {
    "title": "Pizza in Boulder Creek: Round Table Is Open on Central Avenue",
    "reviewedAt": "2026-09-22",
@@ -762,6 +862,10 @@
    "headerImage": "brand/article-reading-headers/preschools-boulder-creek-20260910.webp",
    "imageAlt": "Tiny chairs and a painting easel on a sunny cottage porch, paper lanterns and redwood shade beyond."
   },
+  "propane-refill-boulder-creek": {
+   "title": "Where can I refill or exchange a propane tank in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "realtors-boulder-creek": {
    "title": "Realtors in Boulder Creek: How to Choose a Mountain Agent",
    "reviewedAt": "2026-09-04",
@@ -785,6 +889,14 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/river-dogs-boulder-creek.webp",
    "imageAlt": "Watercolor illustration of a Chicago-style hot dog in a paper tray, with tomato wedges, a pickle spear, green peppers and mustard on a poppy-seed bun."
+  },
+  "rodent-proofing-boulder-creek": {
+   "title": "Who can rodent-proof my house in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
+  "roof-leak-gutter-cleaning-boulder-creek": {
+   "title": "Who can fix a roof leak or clean my gutters in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "san-lorenzo-valley-flume-history": {
    "title": "The Flume: How Boulder Creek Floated Its Lumber to Felton",
@@ -864,6 +976,10 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/septic-basics-boulder-creek.webp",
    "imageAlt": "A grassy backyard among redwoods with a septic access lid and vent pipe just visible in the lawn."
   },
+  "septic-pumping-boulder-creek": {
+   "title": "Who pumps septic tanks in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
   "shop-local-holiday-gift-guide-boulder-creek": {
    "title": "Shop Local: A Boulder Creek Holiday Gift Guide",
    "reviewedAt": "2026-09-04",
@@ -887,6 +1003,10 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "brand/article-reading-headers/spa-services-boulder-creek-20260910.webp",
    "imageAlt": "Steam rising from a wooden soaking tub on a deck surrounded by redwoods and ferns."
+  },
+  "spay-neuter-boulder-creek": {
+   "title": "Where can I get my pet spayed or neutered for less near Boulder Creek?",
+   "reviewedAt": "2026-12-20"
   },
   "splashfest-boulder-creek": {
    "title": "Splashfest 2026 in Boulder Creek: A Family Guide",
@@ -917,6 +1037,10 @@
    "headerImage": "brand/article-reading-headers/springygirl-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor of a grey gabled boutique with a white scalloped awning, display windows and a sidewalk bench."
   },
+  "stump-grinding-boulder-creek": {
+   "title": "Who can grind down a tree stump in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "stumptown-supply-boulder-creek": {
    "title": "Stumptown Supply: Boulder Creek History on a Shirt",
    "reviewedAt": "2026-08-05",
@@ -940,6 +1064,10 @@
    "reviewedAt": "2026-08-12",
    "headerImage": "brand/article-reading-headers/swimming-boulder-creek-san-lorenzo-river-gemini-20260911.webp",
    "imageAlt": "Watercolor illustration of a shaded river pool at Junction Park, with a large boulder on the left and exposed roots along the right bank beneath trees."
+  },
+  "swimming-lessons-boulder-creek": {
+   "title": "Where can my kids take swimming lessons near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "taes-edo-sushi-boulder-creek": {
    "title": "Tae's Edo Sushi Bar: The Sushi Restaurant in Boulder Creek",
@@ -965,6 +1093,14 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/town-of-lorenzo-boulder-creek.webp",
    "imageAlt": "An 1870s village of wooden false-front buildings on a rutted dirt street beside a river flat."
   },
+  "tractor-repair-boulder-creek": {
+   "title": "Who can come to my place to fix a tractor in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
+  "transfer-switch-installation-boulder-creek": {
+   "title": "Who can install a generator transfer switch in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "tree-house-cafe-boulder-creek": {
    "title": "The Tree House Cafe: The Boulder Creek Coffee Shop With Redwoods Inside It",
    "reviewedAt": "2026-09-04",
@@ -989,6 +1125,10 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/twenty-years-of-rain-san-lorenzo-valley.webp",
    "imageAlt": "Rain falling through redwoods onto a creek running high and brown, ridgelines fading into grey fog."
   },
+  "used-motor-oil-car-batteries-boulder-creek": {
+   "title": "Where can I take used motor oil and old car batteries near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "vets-pet-services-boulder-creek": {
    "title": "Vets and Pet Services In and Around Boulder Creek",
    "reviewedAt": "2026-09-04",
@@ -1001,11 +1141,23 @@
    "headerImage": "brand/article-reading-headers/viscosity-art-glass-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor illustration of the red Viscosity Art Glass storefront with a broad display window and recessed doorway, beside neighboring storefronts in Boulder Creek."
   },
+  "water-heater-repair-boulder-creek": {
+   "title": "Who can fix or replace my water heater in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "wedding-venues-san-lorenzo-valley": {
    "title": "Getting Married in the San Lorenzo Valley: Venues and Local Vendors",
    "reviewedAt": "2026-09-25",
    "headerImage": "brand/article-reading-headers/wedding-venues-san-lorenzo-valley-20260910.webp",
    "imageAlt": "An outdoor wedding set up among tall redwoods, string lights over simple wooden chairs."
+  },
+  "well-pump-repair-boulder-creek": {
+   "title": "Who can fix my well pump in Boulder Creek?",
+   "reviewedAt": "2026-12-20"
+  },
+  "well-water-testing-boulder-creek": {
+   "title": "Where can I get my well water tested in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "what-are-the-sirens-for-boulder-creek": {
    "title": "What Are the Sirens For? How to Look Up Boulder Creek Emergency Calls",
@@ -1108,6 +1260,10 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/winter-landslide-warning-signs-boulder-creek.webp",
    "imageAlt": "A forested hillside above a wooden home showing slumping soil and a leaning tree after heavy rain."
+  },
+  "yard-cleanup-garden-maintenance-boulder-creek": {
+   "title": "Who can help with yard cleanup and regular garden care in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   }
  }
 }

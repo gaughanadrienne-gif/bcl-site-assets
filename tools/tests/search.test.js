@@ -130,7 +130,7 @@ test("directory and food hits deep-link with ?q= so the tool pre-filters", () =>
 
 test("article hits link to a real article path", () => {
   R.filter((r) => r.t === "article").forEach((r) => {
-    assert.match(r.u, /^\/around-town\/[a-z0-9-]+$/, r.u);
+    assert.match(r.u, /^\/(?:around-town|ask-a-local)\/[a-z0-9-]+$/, r.u);
   });
 });
 
