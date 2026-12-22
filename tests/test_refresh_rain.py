@@ -331,3 +331,30 @@ def test_missing_monthly_series_is_disclosed_without_claiming_full_validation(mo
     assert payload['record']['reportable_years']==1
     assert payload['method']['cross_checked_years']==0
     assert payload['method']['monthly_unchecked_years']==[2000]
+
+
+@pytest.mark.parametrize("values, expected, through, inches", [
+    (["0.68", "M"], [], "2026-12-21", 0.68),
+    (["M", "0.68", "M"], ["2026-12-20"], "2026-12-21", 0.68),
+    (["0.68", "M", "M"], ["2026-12-21"], "2026-12-20", 0.68),
+    (["0.68", "0.00"], [], "2026-12-22", 0.68),
+    (["0.68", "T"], [], "2026-12-22", 0.68),
+    (["0.68", "0.42"], [], "2026-12-22", 1.10),
+    (["M"], ["2026-12-22"], None, 0.0),
+])
+def test_pending_day_vs_actual_gaps(values, expected, through, inches, monkeypatch):
+    import rain.refresh_rain as rain
+    monkeypatch.setattr(rain, "MIN_REPORTABLE_YEARS", 1)
+    rows = _full_year(2025)
+    rows.extend(daily_rows([("2026-12-%02d" % day, val)
+                            for day, val in enumerate(values, 23 - len(values))]))
+    payload = build_payload(rows, [], date(2026, 12, 22), "2026-12-22T05:50:00-08:00")
+    current = payload["current"]
+    assert current["through"] == through
+    assert current["to_date"] == inches
+    assert current["gaps"] == expected
+    assert current["missing_days"] == current["wet_season_gaps"] == len(expected)
+    assert (current["drier_years_to_date"] is None) == (through is None)
+    assert payload["excluded"][-1]["missing"] == len(expected)
+    if values == ["0.68", "M"]:
+        assert current["storms"][0]["incomplete"]

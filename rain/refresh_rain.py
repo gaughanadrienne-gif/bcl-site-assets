@@ -377,6 +377,11 @@ def build_payload(daily_rows, monthly_rows, today, generated_at):
     cumulative = cumulative_series(days, current_wy)
     to_date = round(current["total"], 2)
     gaps = missing_dates(days, current_wy)
+    # ACIS can include a placeholder before today's reading arrives. Keep
+    # earlier gaps, unobserved seasons and storm-edge uncertainty intact.
+    if last_obs and last_obs < today.isoformat() and days[-1] == (today, None, "M"):
+        gaps.pop()
+        current["missing"] = len(gaps)
     rank = rank_to_date(series_by_year, day_index, to_date) if day_index else None
     normal = band["p50"][day_index - 1] if day_index else None
 
