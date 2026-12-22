@@ -1308,6 +1308,79 @@
     return open == null ? "unknown" : (open ? "open" : "closed");
   }
 
+/* Food only. A missing tag is unknown. Keep the ordinary browse view inclusive. */
+  var DINING_LABELS = {breakfast:"Breakfast", lunch:"Lunch", dinner:"Dinner", menu:"With menu", takeout:"Takeout", delivery:"Delivery", outdoor:"Outdoor seating", dogs:"Dogs welcome", monday:"Open Mondays"};
+  var DINING_MEALS = ["breakfast","lunch","dinner"];
+  function foodMatches(l, flags) {
+    var d = l.dining || {};
+    return flags.every(function (key) {
+      return key === "menu" ? !!d.menu : (d.tags || []).indexOf(key) >= 0;
+    });
+  }
+  function foodActions(l) {
+    var d = l.dining;
+    if (!d) return "";
+    var links = [d.menu, d.shop, d.action].filter(function (a) {
+      return a && /^(https:\/\/[^\s]+|\/around-town\/[a-z0-9-]+(?:#bcl-menu)?|tel:\+1\d{10})$/.test(a.href);
+    }).map(function (a) {
+      var ext = /^https:/.test(a.href);
+      return '<a href="' + esc(a.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') +
+        ' aria-label="' + esc(a.label + " for " + l.name) + '">' + esc(a.label) + '</a>';
+    }).join("");
+    var tags = d.tags.filter(function (k) {return k !== "monday" && DINING_LABELS[k];}).map(function(k){return DINING_LABELS[k];});
+    return (tags.length ? '<div class="bc-meals">' + tags.join(' · ') + '</div>' : '') +
+      (links ? '<div class="bc-menus">' + links + '</div>' : '') +
+      (d.note ? '<div class="bc-service">' + esc(d.note) + '</div>' : '');
+  }
+  function diningControls(root, update) {
+    root.querySelector('input[type="search"]').placeholder = "Search food and drink";
+    var field = document.createElement("div");
+    field.className = "bc-dining";
+    var options = Object.keys(DINING_LABELS);
+    function group(label, keys) {
+      return '<div role="group" aria-label="' + label + '"><span>' + label + '</span>' +
+        keys.map(function(k) {return '<button type="button" data-option="' + k + '" aria-pressed="false">' + DINING_LABELS[k] + '</button>';}).join("") + '</div>';
+    }
+    field.innerHTML = group("Meal", DINING_MEALS) + group("Options", options.slice(3)) +
+      '<p>Check kitchen hours and delivery to your address. Menu dates mark earlier prices.</p>';
+    var style = document.createElement("style");
+    style.textContent = "#bcl-food .bc-dining{margin:14px 0 12px;border-top:1px solid #ded9ca;border-bottom:1px solid #ded9ca;padding:14px 0 11px;font-family:Inter,Arial,sans-serif}\n#bcl-food .bc-dining>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n#bcl-food .bc-dining>div+div{margin-top:9px}\n#bcl-food .bc-dining span{width:72px;font-weight:600;font-size:14px;color:#173f36}\n#bcl-food .bc-dining button,#bcl-food .bc-menus a{border-radius:0!important;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;min-height:40px;border:1px solid #9dae9f;background:#fffdf8;color:#173f36;text-transform:none;letter-spacing:normal;cursor:pointer;font:500 14px/1.25 Inter,Arial,sans-serif;text-decoration:none}\n#bcl-food .bc-dining button:hover{background:#edf0e9;border-color:#173f36}\n#bcl-food .bc-dining button[aria-pressed=true],#bcl-food .bc-menus a:first-child{background:#173f36;color:#fffdf8;border-color:#173f36}\n#bcl-food .bc-dining button[aria-pressed=true]:before{content:'✓';margin-right:6px}\n#bcl-food .bc-menus a:hover{background:#2f6754;color:white}\n#bcl-food .bc-dining button:focus-visible,#bcl-food .bc-menus a:focus-visible{outline:3px solid #ad472b;outline-offset:3px}\n#bcl-food .bc-dining p,#bcl-food .bc-service{font:400 13px/1.5 Inter,Arial,sans-serif;color:#465c54;margin:10px 0 0}\n#bcl-food .bc-dining p{margin-left:79px}\n#bcl-food .bc-meals{font:600 13px/1.55 Inter,Arial,sans-serif;margin:9px 0 0;color:#2f6754}\n#bcl-food .bc-menus{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}\n#bcl-food .bc-service{margin:0 0 8px}\n#bcl-food .bcl-dir-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr))!important;gap:18px!important}\n#bcl-food .bcl-dir-card{min-width:0;overflow-wrap:anywhere}\n#bcl-food .bcl-dir-links{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:0}\n#bcl-food .bcl-dir-links a{font-size:14px;line-height:1.45}\n@media(max-width:680px){#bcl-food .bc-dining span{width:100%}#bcl-food .bc-dining p{margin-left:0}#bcl-food .bc-dining button,#bcl-food .bc-menus a{padding:9px 11px;min-height:44px}#bcl-food .bc-dining>div+div{margin-top:14px}}\n@media(max-width:680px){\n#bcl-food .bcl-controls{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px 10px!important;margin-bottom:8px!important}\n#bcl-food .bcl-controls input[type=search]{grid-column:1/-1;min-width:0!important}\n#bcl-food .bcl-controls select,#bcl-food .bcl-controls button.bcl-filter-reset{min-width:0!important;width:100%!important}\n#bcl-food .bcl-controls button.bcl-filter-reset{grid-column:2;grid-row:2}\n#bcl-food .bcl-controls label.bcl-checklabel{display:flex;font-size:13px;gap:4px}\n#bcl-food .bc-dining{margin:6px 0;padding:10px 0}\n#bcl-food .bc-dining>div{gap:6px}\n#bcl-food .bc-dining button{padding:8px 10px;font-size:13px}\n#bcl-food .bc-dining>div+div{margin-top:10px}\n#bcl-food .bc-dining p{margin-top:8px}\n}\n@media(max-width:360px){#bcl-food .bcl-controls label.bcl-checklabel{font-size:12px}#bcl-food .bc-dining button{padding:8px 7px}}\n";
+    field.appendChild(style);
+    root.querySelector(".bcl-controls").after(field);
+    var flags = [];
+    function set(keys) {
+      flags = [];
+      options.forEach(function(k) {
+        if (keys.indexOf(k) < 0 || (DINING_MEALS.indexOf(k) >= 0 && flags.length)) return;
+        flags.push(k);
+      });
+      field.querySelectorAll("button").forEach(function(btn) {
+        btn.setAttribute("aria-pressed", flags.indexOf(btn.dataset.option) >= 0 ? "true" : "false");
+      });
+    }
+    field.addEventListener("click", function(e) {
+      var btn = e.target.closest("button[data-option]");
+      if (!btn) return;
+      var k = btn.dataset.option, meal = DINING_MEALS.indexOf(k) >= 0;
+      var next = flags.filter(function(f) {return meal ? DINING_MEALS.indexOf(f) < 0 : f !== k;});
+      if (flags.indexOf(k) < 0) next.push(k);
+      set(next);
+      update(true);
+    });
+    return {
+      read:function(){set((new URLSearchParams(location.search).get("dining") || "").split(","));},
+      url:function(path) {
+        var url = new URL(path, "https://www.bouldercreeklocal.com");
+        if (flags.length) url.searchParams.set("dining",flags.join(","));
+        else url.searchParams.delete("dining");
+        return url.pathname + url.search + url.hash;
+      },
+      reset:function(){set([]);},
+      matches:function(l){return foodMatches(l,flags);},
+      active:function(){return flags.length > 0;}
+    };
+  }
+
   function listingCard(l, opts) {
     var h = '<div class="bcl-dir-card">';
     var tile = l.tile
@@ -1320,6 +1393,8 @@
       h += '<div class="bcl-dir-badge' + (badgeIsBoulderCreek(l) ? " is-bc" : "") + '">' + esc(badge) + "</div>";
     }
     h += "</div></div>";
+    var dining = opts && opts.food && l.dining;
+    if (dining) h += foodActions(l);
     if (l.description) h += '<div class="bcl-dir-desc">' + esc(l.description) + "</div>";
     if (l.address) h += '<div class="bcl-dir-meta">' + esc(l.address) + "</div>";
     else if (l.service_area) h += '<div class="bcl-dir-meta">Serves: ' + esc(l.service_area) + "</div>";
@@ -1333,11 +1408,11 @@
        useful than a search result, and the external Website link is nofollow in
        the server-rendered fallback, so this is the only followed link there.
        Keep in step with the same link in build_static_listings.py. */
-    if (l.article) links.push('<a href="' + esc(l.article) + '" aria-label="Read our write-up about ' + esc(l.name) + '">Read our write-up</a>');
+    if (l.article && !(dining && dining.menu && dining.menu.href === l.article + "#bcl-menu")) links.push('<a href="' + esc(l.article) + '" aria-label="Read our write-up about ' + esc(l.name) + '">Read our write-up</a>');
     if (l.phone) links.push('<a href="tel:' + esc(String(l.phone).replace(/[^0-9+]/g, "")) + '" aria-label="Call ' + esc(l.name) + ' at ' + esc(l.phone) + '">' + esc(fmtPhone(l.phone)) + "</a>");
     var dir = directionsUrl(l);
     if (dir) links.push('<a href="' + esc(dir) + '" target="_blank" rel="noopener" aria-label="Directions to ' + esc(l.name) + '">Directions</a>');
-    if (l.website) links.push('<a href="' + esc(l.website) + '" target="_blank" rel="noopener" aria-label="Website for ' + esc(l.name) + '">Website</a>');
+    if (l.website && !(dining && dining.menu && dining.menu.href === l.website)) links.push('<a href="' + esc(l.website) + '" target="_blank" rel="noopener" aria-label="Website for ' + esc(l.name) + '">Website</a>');
     /* Optional verified official records; keep the business website link. */
     if (Array.isArray(l.license_links)) l.license_links.forEach(function (record) {
       if (!record || typeof record.url !== "string" ||
@@ -1365,6 +1440,10 @@
     var byCat = {};
     rows.forEach(function (l) { (byCat[l.category] = byCat[l.category] || []).push(l); });
     var cats = orderedCategoryNames(Object.keys(byCat));
+    if (opts.food && cats.indexOf("Restaurant") > 0) {
+      cats.splice(cats.indexOf("Restaurant"),1);
+      cats.unshift("Restaurant");
+    }
     var lastGroup = null, out = "";
     /* A preview limit applies to the ordered result set, not independently to
        each category. That keeps every source record reachable through Load
@@ -1538,7 +1617,9 @@
       var moreBtn = moreWrap && moreWrap.querySelector("button");
       /* Search hits and shared filtered views use the same small URL state.
          Unknown categories safely fall back to All categories. */
+      var dining = dataFile === "food.json" && all.some(function(l){return l.dining;}) ? diningControls(root, render) : null;
       function applyUrlState() {
+        if (dining) dining.read();
         var state = listingFilterState(location.search);
         input.value = state.q;
         select.value = state.category;
@@ -1572,6 +1653,7 @@
           open: !!openBox.checked,
           local: !!bcBox.checked
         }, location);
+        if (dining) next = dining.url(next);
         if (next !== location.pathname + location.search + location.hash) {
           window.history.replaceState(window.history.state, "", next);
         }
@@ -1592,6 +1674,7 @@
         var base = all.filter(function (l) {
           /* Same predicate the badge uses, so the filter can never disagree
              with what the card says. Physically here, not "serves here". */
+          if (dining && !dining.matches(l)) return false;
           if (bcOnly && !badgeIsBoulderCreek(l)) return false;
           /* "unknown" survives on purpose: an unparseable hours line is not
              evidence that the place is shut. */
@@ -1622,7 +1705,7 @@
           var foodLink = root.id === "bcl-directory" && q.trim()
             ? ' <a class="bcl-food-fallback" href="/food">Search Food &amp; Drink</a>.'
             : '';
-          list.innerHTML = '<div class="bcl-unavailable">No listings match these filters.' + foodLink + ' <a href="/contact">Suggest a listing</a>.</div>';
+          list.innerHTML = '<div class="bcl-unavailable">No listings match these filters.' + (dining && dining.active() ? ' Try removing an option or resetting the filters.' : '') + foodLink + ' <a href="/contact">Suggest a listing</a>.</div>';
           if (foodLink) {
             var fallback = list.querySelector(".bcl-food-fallback");
             if (!foodListings) foodListings = fetchJSON(REPO + "/data/food.json");
@@ -1702,6 +1785,7 @@
         if (k === "group" || k === "category" || k === "all") activeGroup = "";
         if (k === "open" || k === "all") openBox.checked = false;
         if (k === "local" || k === "all") bcBox.checked = false;
+        if (dining && k === "all") dining.reset();
         if (batchSize) visibleLimit = batchSize;
         render(true);
         input.focus();
@@ -1715,6 +1799,7 @@
         activeGroup = "";
         openBox.checked = false;
         bcBox.checked = false;
+        if (dining) dining.reset();
         visibleLimit = batchSize;
         render(true);
         input.focus();
@@ -1759,7 +1844,7 @@
          in-page anchor. */
       (function () {
         var st = listingFilterState(location.search);
-        if (!(st.q || st.category || st.open || st.local)) return;
+        if (!(st.q || st.category || st.open || st.local || (dining && dining.active()))) return;
         if (location.hash || !count.getBoundingClientRect || !window.scrollTo) return;
         if ((window.pageYOffset || 0) > 40) return;
         var top = count.getBoundingClientRect().top + (window.pageYOffset || 0) - 16;
@@ -3180,7 +3265,7 @@ function initBclSectionJumps(doc) {
       var head = tool.querySelector(".bcl-tool-head");
       if (head) head.remove();
       [].slice.call(mount.parentNode.children).forEach(function (n) {
-        if (n !== mount) n.remove();
+        if (n !== mount && !(id === "bcl-food" && n.matches("details.seasonal, p.weekly-notice"))) n.remove();
       });
     });
     // /food only: drop the "Before you go" hero aside.
@@ -7632,4 +7717,61 @@ function initBclSectionJumps(doc) {
     module.exports.a2CalWords = a2CalWords;
     module.exports.a2ReadingSlug = a2ReadingSlug;
   }
+})();
+
+// Interactive sections in the local guides. The underlying lists also work without JS.
+(function () {
+  if (typeof document === "undefined" || !document.querySelector || !document.querySelector(".bcl-resource, [data-laundry-calculator]")) return;
+  var style = document.createElement("style");
+  style.textContent = ".bcl-resource{color:#1c302a;font:400 16px/1.55 Inter,Arial,sans-serif;scroll-margin-top:115px}.bcl-resource a{color:#205843;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.bcl-resource h2,.bcl-resource .explain :is(h3,h4),.bcl-resource .sub{font-family:\"Cormorant Garamond\",Georgia,serif;font-weight:600;letter-spacing:-.025em;line-height:1.06;color:#0d2c26;margin:0}.bcl-resource h2{font-size:clamp(2.35rem,5vw,3.65rem);max-width:17em}.bcl-resource p{margin:9px 0}.bcl-resource .stamp{color:#52665b;font-size:13px}.bcl-resource .intro{font-size:1.1em;line-height:1.53;margin:21px 0;max-width:72ch}.bcl-resource .advice,.bcl-resource .end{background:#f5f1e7;padding:15px 22px;font-size:.945em;margin:22px 0;border-left:3px solid #a14f39}.bcl-resource .end{border-color:#2f6754}.bcl-resource .sub{font-size:2em;margin:28px 0 16px}.bcl-resource .list{border-bottom:1px solid #bfcbbd}.bcl-resource .listing{border-top:1px solid #cbd3c9;display:grid;grid-template-columns:24% 1fr;gap:20px;padding:25px 0;break-inside:avoid}.bcl-resource .key{color:#8b412f;font-size:1.12em}.bcl-resource .key span{display:block;font-size:.8em;color:#415d53;margin:3px 0}.bcl-resource .explain :is(h3,h4){font-size:1.83em}.bcl-resource .where{color:#3c5b4e;font-size:.92em;font-weight:500;margin-top:4px}.bcl-resource .actions{display:flex;flex-wrap:wrap;gap:7px 24px;font-size:.9em;font-weight:600;margin-top:13px}.bcl-resource [hidden]{display:none!important}\n@media(max-width:680px){.bcl-resource .listing{display:block;padding:21px 0}.bcl-resource .key{display:flex;flex-wrap:wrap;gap:2px 13px;align-items:baseline;margin-bottom:8px;font-size:1em}.bcl-resource .key span{font-size:.9em;margin:0}.bcl-resource .advice,.bcl-resource .end{padding:14px 16px}.bcl-resource .intro{font-size:1em}.bcl-resource .explain :is(h3,h4){font-size:1.65em}}\n.bcl-resource .controls{display:flex;align-items:center;gap:7px;margin:27px 0 15px;flex-wrap:wrap}.bcl-resource .controls button{background:#fffdf8;color:#173f36;padding:10px 15px;border:1px solid #a0b6a8;font:500 14px Inter,sans-serif}.bcl-resource .controls button[aria-pressed=true],.bcl-resource .controls button:hover{background:#173f36;color:white;border-color:#173f36}.bcl-resource .status{font:12px \"IBM Plex Mono\",monospace;margin-left:auto;color:#52665b}\n@media(max-width:680px){.bcl-resource .controls button{font-size:13px;padding:10px}.bcl-resource .status{display:block;margin:4px 0;width:100%}}@media print{.bcl-resource .controls{display:none}.bcl-resource .listing[hidden]{display:grid!important}.bcl-resource .sub[hidden],.bcl-resource .list[hidden]{display:block!important}}\n\n.bcl-resource .listing{scroll-margin-top:15px}.bcl-resource .listing:focus{outline:none}.bcl-resource .explain{min-width:0}.bcl-resource .explain ul{padding-left:22px}.bcl-resource .explain a{text-decoration-thickness:1px}.laundry-calc{margin:18px 0 3px;padding:20px;background:#f5f1e7;border-top:3px solid #2f6754;color:#173f36;font:15px/1.46 Inter,sans-serif}.laundry-calc b{font-size:1.13em}.laundry-calc .fields{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;margin:14px 0}.laundry-calc label{font-weight:600;font-size:14px}.laundry-calc input,.laundry-calc select{font:16px Inter,sans-serif;width:100%;min-width:0;border:1px solid #95a99d;background:white;color:#173f36;margin-top:5px;height:43px;padding:6px;box-sizing:border-box}.laundry-calc output{display:block;font-weight:600;margin:12px 0 7px}.laundry-calc small{display:block;font-size:13px}.bcl-resource .list .key strong{line-height:1.3;display:inline-block}.bcl-resource .explain p{overflow-wrap:anywhere}\n.bcl-resource .advice .call-note{display:block;margin:3px 0 9px}.bcl-resource .advice .local-line{display:flex;align-items:center;justify-content:space-between;gap:0 12px;flex-wrap:wrap;padding:7px 0;border-top:1px solid #d6d1c5;line-height:1.45}.bcl-resource .local-line a{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.bcl-resource .advice:has(.local-line){break-inside:avoid;max-width:630px}.bcl-resource .advice .local-line:last-child{padding-bottom:0}@media(max-width:410px){.bcl-resource .advice .local-line{font-size:14px}}\n@media(max-width:580px){.laundry-calc .fields{grid-template-columns:1fr 1fr}.laundry-calc label:first-child{grid-column:1/-1}.laundry-calc{padding:14px}.laundry-calc label{font-size:13px}.bcl-resource .controls{gap:5px}.bcl-resource .controls button{padding:10px 9px}}\n.bcl-resource h2,.bcl-resource .explain h3{text-wrap:balance}\n@media print{.laundry-calc{display:none}.bcl-resource .listing{break-inside:avoid}}\n.bcl-resource .holiday-contacts{max-width:100%!important}.bcl-resource .holiday-contacts .local-line{padding:5px 0}.bcl-resource .date-check{font-size:.96em;margin-top:7px;padding-top:9px;border-top:1px solid #b6c2b5}.bcl-resource .date-check summary{font-weight:600;cursor:pointer;color:#205843}.bcl-resource .date-check p{margin:11px 0}.bcl-resource .date-check[open] summary{margin-bottom:12px}\n@media(min-width:760px){.bcl-resource .holiday-contacts{display:grid;grid-template-columns:1fr 1.1fr;column-gap:35px;align-content:start}.bcl-resource .holiday-contacts>strong{grid-column:1;grid-row:1}.bcl-resource .holiday-contacts .call-note{grid-column:1;grid-row:2/6}.bcl-resource .holiday-contacts .local-line{grid-column:2}.bcl-resource .holiday-contacts .local-line:first-of-type{border:0}.bcl-resource .date-check{grid-column:1/-1}}\n@media print{.bcl-resource .date-check::details-content{content-visibility:visible!important;display:block!important}.bcl-resource .holiday-contacts{display:block;break-inside:auto}}\n\n.seasonal,.weekly-notice{width:90%;max-width:980px;margin:0 auto;box-sizing:border-box}.seasonal{border-block:1px solid #c2cbbe}.seasonal>summary{font:600 16px/1.5 Inter,sans-serif;padding:16px 12px;background:#f5f1e7;cursor:pointer;color:#173f36}.seasonal>summary span{display:inline-block;font-size:13px;font-weight:400;margin-left:10px}.seasonal[open] .bcl-resource{padding-top:24px}.weekly-notice{font:14px/1.5 Inter,sans-serif;color:#43584f;padding:12px 0 20px}.seasonal .bcl-resource p.intro{max-width:72ch;padding:0;margin:21px 0;font-size:1.1em;line-height:1.53}.seasonal .bcl-resource h2{text-wrap:balance}@media(max-width:550px){.seasonal>summary span{display:block;margin-left:18px}.seasonal>summary{font-size:14px;padding:12px 5px}}";
+  document.head.appendChild(style);
+(function(){function mount(){
+document.querySelectorAll('.bcl-resource').forEach(a=>{
+ if(a.querySelector('.controls'))return;
+ const ui=document.createElement('div');
+ ui.className='controls';ui.setAttribute('role','group');ui.setAttribute('aria-label','Filter this guide');
+ const values=JSON.parse(a.dataset.filters);
+ ['All',...values].forEach(label=>{const button=document.createElement('button');button.type='button';button.dataset.filter=label;button.textContent=label;ui.appendChild(button)});
+ const status=document.createElement('span');status.className='status';status.setAttribute('aria-live','polite');ui.appendChild(status);
+ (a.querySelector('.advice')||a.querySelector('.intro')).after(ui);
+ const buttons=a.querySelectorAll('button[data-filter]');
+ function filter(button){
+  const term=button.dataset.filter;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  let count=0;
+  a.querySelectorAll('.listing').forEach(r=>{
+    const terms=r.dataset.tags.split(a.dataset.id==='food'?' ':'|');
+    r.hidden=term!=='All'&&!terms.includes(term);
+    if(!r.hidden)count++;
+  });
+  a.querySelectorAll('.list').forEach(list=>{
+    list.hidden=!list.querySelector('.listing:not([hidden])');
+    if(list.previousElementSibling.matches('.sub'))list.previousElementSibling.hidden=list.hidden;
+  });
+  a.querySelector('.status').textContent=count+(count===1?' result':' results');
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>filter(b)));
+ filter(buttons[0]);
+});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();})();
+
+(function(){
+const target=document.querySelector('#laundry-cost-boulder-creek .explain, [data-laundry-calculator]');
+if(!target||target.querySelector('.laundry-calc'))return;
+const box=document.createElement('div');
+box.className='laundry-calc';
+box.innerHTML='<b>Estimate one wash and dry</b><p>For a 45-pound dryer at The Mat. Split a larger load and count the total time across dryers.</p><div class="fields"><label>Washer<select aria-label="Washer size"><option value="700">20 lb · $7</option><option value="1200">40 lb · $12</option><option value="1600">60 lb · $16</option><option value="1900">80 lb · $19</option></select></label><label>Dryer minutes<input type="number" min="0" max="999" value="32" step="1"></label><label>QR scans<input type="number" min="0" max="99" value="0" step="1"></label></div><output aria-live="polite"></output><small>Use zero scans for the app or kiosk. Each dryer starts a new four-minute block. For two dryers, round each time up before adding.</small>';
+target.appendChild(box);
+const [size,minutes,scans]=box.querySelectorAll('select,input'),result=box.querySelector('output');
+const money=n=>'$'+(n/100).toFixed(2);
+function update(){
+ if([minutes,scans].some(x=>!x.value||!x.validity.valid)){result.textContent='Enter whole numbers from 0 to 999 minutes and 0 to 99 scans.';return;}
+ const w=Number(size.value),d=Math.ceil(Number(minutes.value)/4)*25,q=Number(scans.value)*25;
+ result.textContent=money(w+d+q)+' total · '+money(d)+' drying · '+money(q)+' QR fees';
+}
+box.addEventListener('input',update);box.addEventListener('change',update);update();
+})();
+
+if(document.querySelector("#holiday-dining"))(function(){function reveal(){if(location.hash==='#holiday-dining'){const el=document.querySelector('.seasonal');el.open=true;el.scrollIntoView()}}window.addEventListener('hashchange',reveal);reveal()})();
 })();

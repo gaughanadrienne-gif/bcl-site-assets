@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-21",
  "note": "Verified listings for Boulder Creek Local. Inclusion is not endorsement. Corrections: bouldercreeklocal.com/contact",
  "count": 26,
  "listings": [
@@ -17,7 +17,18 @@
    "lat": 37.1245156,
    "lon": -122.1217938,
    "tile": "bella-s-cafe.png",
-   "article": "/around-town/bellas-cafe-boulder-creek"
+   "article": "/around-town/bellas-cafe-boulder-creek",
+   "dining": {
+    "tags": [
+     "breakfast",
+     "lunch"
+    ],
+    "checked": "2026-12-21",
+    "menu": {
+     "label": "Breakfast board · Aug 2026",
+     "href": "/around-town/bellas-cafe-boulder-creek#bcl-menu"
+    }
+   }
   },
   {
    "name": "Big Basin Vineyards Estate Vineyard & Tasting Room",
@@ -47,7 +58,22 @@
    "hours_text": null,
    "service_area": "Local delivery and California distribution",
    "verified_at": "2026-09-25",
-   "tile": "butter-late-than-never-baking-co.png"
+   "tile": "butter-late-than-never-baking-co.png",
+   "dining": {
+    "tags": [
+     "delivery"
+    ],
+    "checked": "2026-12-21",
+    "note": "Order ahead. Delivery fees depend on your address.",
+    "shop": {
+     "label": "Shop online",
+     "href": "https://www.butterlatethannever.com/shop"
+    },
+    "action": {
+     "label": "Delivery area",
+     "href": "https://www.butterlatethannever.com/delivery-details"
+    }
+   }
   },
   {
    "name": "El Rey Leon",
@@ -64,7 +90,22 @@
    "lat": 37.121223,
    "lon": -122.120809,
    "tile": "el-rey-leon.png",
-   "article": "/around-town/el-rey-leon-boulder-creek"
+   "article": "/around-town/el-rey-leon-boulder-creek",
+   "dining": {
+    "tags": [
+     "lunch",
+     "dinner",
+     "takeout",
+     "outdoor",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "note": "Select pickup for the Boulder Creek truck.",
+    "menu": {
+     "label": "Menu & pickup",
+     "href": "https://fromtherestaurant.com/el-rey-leon/locations/"
+    }
+   }
   },
   {
    "name": "Jenna Sue's Cafe",
@@ -78,7 +119,19 @@
    "hours_text": "Monday to Friday 6:00 AM to 2:30 PM, Saturday and Sunday 7:00 AM to 2:30 PM",
    "verified_at": "2026-09-25",
    "tile": "jenna-sue-s-cafe.png",
-   "article": "/around-town/jenna-sues-cafe-boulder-creek"
+   "article": "/around-town/jenna-sues-cafe-boulder-creek",
+   "dining": {
+    "tags": [
+     "breakfast",
+     "lunch",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "menu": {
+     "label": "Sandwich menu",
+     "href": "https://jennasues.wordpress.com/sandwiches/"
+    }
+   }
   },
   {
    "name": "Joe's Bar",
@@ -91,7 +144,13 @@
    "website": "http://www.drinkatjoes.com/",
    "hours_text": "Daily 10:00 a.m.-2:00 a.m.",
    "service_area": "Boulder Creek",
-   "verified_at": "2026-09-25"
+   "verified_at": "2026-09-25",
+   "dining": {
+    "tags": [
+     "monday"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   {
    "name": "Johnnie's Super Market & Liquor",
@@ -107,7 +166,16 @@
    "verified_at": "2026-09-04",
    "lat": 37.125551,
    "lon": -122.122821,
-   "tile": "johnnie-s-super-market-liquor.png"
+   "tile": "johnnie-s-super-market-liquor.png",
+   "dining": {
+    "tags": [
+     "lunch",
+     "takeout",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "note": "Check sandwich counter hours with the store."
+   }
   },
   {
    "name": "Red Pearl Chinese Cuisine",
@@ -123,7 +191,20 @@
    "verified_at": "2026-09-25",
    "lat": 37.124614,
    "lon": -122.122248,
-   "tile": "red-pearl-chinese-cuisine.png"
+   "tile": "red-pearl-chinese-cuisine.png",
+   "dining": {
+    "tags": [
+     "lunch",
+     "dinner",
+     "takeout"
+    ],
+    "checked": "2026-12-21",
+    "note": "Online orders are for pickup.",
+    "menu": {
+     "label": "Menu & order",
+     "href": "https://order.redpearlonline.com/"
+    }
+   }
   },
   {
    "name": "Redwood Keg Liquor & Deli",
@@ -136,7 +217,15 @@
    "website": null,
    "hours_text": "Store daily 8:00 a.m.-9:00 p.m.; deli daily about 10:00 a.m.-3:00 p.m. Call to confirm deli hours.",
    "verified_at": "2026-09-25",
-   "tile": "redwood-keg-liquor-deli.jpg"
+   "tile": "redwood-keg-liquor-deli.jpg",
+   "dining": {
+    "tags": [
+     "lunch",
+     "takeout",
+     "monday"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   {
    "name": "River Dogs of Boulder Creek",
@@ -153,7 +242,20 @@
    "lat": 37.124132,
    "lon": -122.121676,
    "tile": "river-dogs-of-boulder-creek.png",
-   "article": "/around-town/river-dogs-boulder-creek"
+   "article": "/around-town/river-dogs-boulder-creek",
+   "dining": {
+    "tags": [
+     "lunch",
+     "outdoor",
+     "dogs"
+    ],
+    "checked": "2026-12-21",
+    "note": "Social dogs are welcome. Keep them away from the back of the cart.",
+    "menu": {
+     "label": "View menu",
+     "href": "https://riverdogsofbc.com/menu"
+    }
+   }
   },
   {
    "name": "Scopazzi's Restaurant & Lounge",
@@ -170,7 +272,26 @@
    "lat": 37.125146,
    "lon": -122.124363,
    "tile": "scopazzi-s-restaurant-lounge.png",
-   "article": "/around-town/scopazzis-boulder-creek"
+   "article": "/around-town/scopazzis-boulder-creek",
+   "dining": {
+    "tags": [
+     "breakfast",
+     "lunch",
+     "dinner",
+     "takeout",
+     "delivery"
+    ],
+    "checked": "2026-12-21",
+    "note": "Use the restaurant’s website to check Uber Eats. For takeout, call (831) 338-6441.",
+    "menu": {
+     "label": "View menu",
+     "href": "https://www.scopazzisbc.com/menu"
+    },
+    "action": {
+     "label": "Call for takeout",
+     "href": "tel:+18313386441"
+    }
+   }
   },
   {
    "name": "Tae's Edo Sushi Bar",
@@ -187,7 +308,24 @@
    "lat": 37.126114,
    "lon": -122.122613,
    "tile": "tae-s-edo-sushi-bar.jpg",
-   "article": "/around-town/taes-edo-sushi-boulder-creek"
+   "article": "/around-town/taes-edo-sushi-boulder-creek",
+   "dining": {
+    "tags": [
+     "lunch",
+     "dinner",
+     "takeout"
+    ],
+    "checked": "2026-12-21",
+    "note": "Lunch on Friday and Saturday only.",
+    "menu": {
+     "label": "View menu",
+     "href": "https://edosushibc.com/menu"
+    },
+    "action": {
+     "label": "Call for pickup",
+     "href": "tel:+18313382099"
+    }
+   }
   },
   {
    "name": "Taqueria Los Gallos",
@@ -203,7 +341,22 @@
    "lat": 37.1236572,
    "lon": -122.1214797,
    "tile": "taqueria-los-gallos.jpg",
-   "article": "/around-town/taqueria-los-gallos-boulder-creek"
+   "article": "/around-town/taqueria-los-gallos-boulder-creek",
+   "dining": {
+    "tags": [
+     "breakfast",
+     "lunch",
+     "dinner",
+     "delivery",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "note": "Choose the Central Avenue location in Uber Eats. Check your address first.",
+    "menu": {
+     "label": "Menu board · Aug 2026",
+     "href": "/around-town/taqueria-los-gallos-boulder-creek#bcl-menu"
+    }
+   }
   },
   {
    "name": "The Tree House Cafe",
@@ -219,7 +372,20 @@
    "lat": 37.1263137,
    "lon": -122.1221556,
    "tile": "the-tree-house-cafe.png",
-   "article": "/around-town/tree-house-cafe-boulder-creek"
+   "article": "/around-town/tree-house-cafe-boulder-creek",
+   "dining": {
+    "tags": [
+     "breakfast",
+     "lunch",
+     "takeout"
+    ],
+    "checked": "2026-12-21",
+    "note": "Call to check today’s hours.",
+    "menu": {
+     "label": "Menu · Aug 2026",
+     "href": "/around-town/tree-house-cafe-boulder-creek#bcl-menu"
+    }
+   }
   },
   {
    "name": "Wild Roots Market - Boulder Creek",
@@ -235,7 +401,20 @@
    "verified_at": "2026-09-25",
    "lat": 37.124756,
    "lon": -122.122518,
-   "tile": "wild-roots-market-boulder-creek.png"
+   "tile": "wild-roots-market-boulder-creek.png",
+   "dining": {
+    "tags": [
+     "lunch",
+     "takeout",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "note": "Check deli hours with the store.",
+    "menu": {
+     "label": "Deli menus",
+     "href": "https://wildrootsmarket.com/menus"
+    }
+   }
   },
   {
    "name": "Wildstone Bakery",
@@ -249,7 +428,16 @@
    "hours_text": "Downtown Santa Cruz Farmers Market Wednesdays 12:30-5:00 p.m.",
    "service_area": "Boulder Creek base; Santa Cruz and Ben Lomond farmers markets",
    "verified_at": "2026-09-25",
-   "tile": "wildstone-bakery.png"
+   "tile": "wildstone-bakery.png",
+   "dining": {
+    "tags": [],
+    "checked": "2026-12-21",
+    "note": "Market selection varies by week.",
+    "menu": {
+     "label": "Bakery menu",
+     "href": "https://www.wildstonebakery.com/"
+    }
+   }
   },
   {
    "name": "Corazon de Leon Mexican Restaurant",
@@ -264,7 +452,14 @@
    "verified_at": "2026-09-25",
    "hours_text": "Tuesday-Sunday 11:00 a.m.-9:00 p.m.; Monday closed.",
    "lat": 37.0873503,
-   "lon": -122.0890233
+   "lon": -122.0890233,
+   "dining": {
+    "tags": [
+     "lunch",
+     "dinner"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   {
    "name": "Henflings Tavern",
@@ -279,7 +474,20 @@
    "service_area": "Ben Lomond and the San Lorenzo Valley",
    "verified_at": "2026-09-25",
    "lat": 37.0897298,
-   "lon": -122.0889545
+   "lon": -122.0889545,
+   "dining": {
+    "tags": [
+     "dinner",
+     "outdoor",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "note": "Heated, covered patio. Check kitchen hours before heading out.",
+    "menu": {
+     "label": "View menu",
+     "href": "https://www.henflingsslv.com/menu"
+    }
+   }
   },
   {
    "name": "Felton Music Hall",
@@ -295,7 +503,16 @@
    "hours_text": null,
    "lat": 37.0526067,
    "lon": -122.0734274,
-   "tile": "felton-music-hall.png"
+   "tile": "felton-music-hall.png",
+   "dining": {
+    "tags": [],
+    "checked": "2026-12-21",
+    "note": "Check food service for your show.",
+    "menu": {
+     "label": "View menu",
+     "href": "https://feltonmusichall.com/menu"
+    }
+   }
   },
   {
    "name": "Dough and Dahlias",
@@ -365,7 +582,26 @@
    "verified_at": "2026-09-25",
    "lat": 37.107853,
    "lon": -122.109227,
-   "tile": null
+   "tile": null,
+   "dining": {
+    "tags": [
+     "breakfast",
+     "lunch",
+     "dinner",
+     "takeout",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "note": "Opens at 2 p.m. on Mondays and Tuesdays.",
+    "menu": {
+     "label": "View menu",
+     "href": "https://www.brookdalediner.net/menus?menu=dinner-menu"
+    },
+    "action": {
+     "label": "Call for takeout",
+     "href": "tel:+18316096126"
+    }
+   }
   },
   {
    "name": "Brookdale Bar & Lounge",
@@ -398,7 +634,22 @@
    "lat": null,
    "lon": null,
    "tile": null,
-   "article": "/around-town/pizza-in-boulder-creek"
+   "article": "/around-town/pizza-in-boulder-creek",
+   "dining": {
+    "tags": [
+     "lunch",
+     "dinner",
+     "takeout",
+     "delivery",
+     "monday"
+    ],
+    "checked": "2026-12-21",
+    "note": "Check delivery to your address before ordering.",
+    "menu": {
+     "label": "Menu & order",
+     "href": "https://ordering.roundtablepizza.com/Site/boulder-creek-central-ave"
+    }
+   }
   }
  ]
 }
