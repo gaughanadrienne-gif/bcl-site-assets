@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "note": "Verified listings for Boulder Creek Local. Inclusion is not endorsement. Corrections: bouldercreeklocal.com/contact",
- "count": 310,
+ "count": 315,
  "listings": [
   {
    "name": "Hennig Studios",
@@ -2845,14 +2845,15 @@
    "name": "Handyman Dan",
    "category": "Handyman & Property Maintenance",
    "subcategory": "Handyman and property maintenance",
-   "description": "Insured handyman (Dan Alger) with 30-plus years of plumbing- and HVAC-focused work, including fixtures, French drains, sump pumps, water heaters, furnace repair, and roof and gutter clearing. Owner-recommended; confirm details by phone.",
+   "description": "Dan Alger handles plumbing work as Dan’s Water Heaters. Insured handyman (Dan Alger) with 30-plus years of plumbing- and HVAC-focused work, including fixtures, French drains, sump pumps, water heaters, furnace repair, and roof and gutter clearing. Owner-recommended; confirm details by phone.",
    "locality": "Boulder Creek",
    "phone": "831-278-0516",
    "verified_at": "2026-07-17",
    "no_storefront": true,
    "address": null,
    "hours_text": null,
-   "tile": "handyman-dan.png"
+   "tile": "handyman-dan.png",
+   "license": "CSLB #1159799 (C-36 plumbing)"
   },
   {
    "name": "Greenman Gardening",
@@ -4696,6 +4697,81 @@
    "lat": null,
    "lon": null,
    "tile": null
+  },
+  {
+   "name": "SCM Mobile Mechanics",
+   "category": "Automotive",
+   "subcategory": "Mobile auto and tractor repair",
+   "description": "Mobile service for cars, trucks and tractors. Call or text with the make, model and the problem before arranging a visit.",
+   "address": null,
+   "locality": "Boulder Creek",
+   "phone": "831-252-9346",
+   "website": "https://scmmobilemechanics.com/",
+   "hours_text": null,
+   "service_area": "Boulder Creek and Santa Cruz County",
+   "verified_at": "2026-12-21",
+   "tile": null,
+   "no_storefront": true
+  },
+  {
+   "name": "Up Scale Music",
+   "category": "Education & Childcare",
+   "subcategory": "Piano lessons",
+   "description": "Nicki Kerns teaches piano in person and online. Ask about beginner lessons and available times.",
+   "address": null,
+   "locality": "San Lorenzo Valley",
+   "phone": "831-334-1215",
+   "website": "https://www.upscalemusic.org/lessons",
+   "hours_text": null,
+   "service_area": "Boulder Creek and online",
+   "verified_at": "2026-12-21",
+   "tile": null,
+   "no_storefront": true
+  },
+  {
+   "name": "Allard’s Septic Service",
+   "category": "Excavation, Grading & Paving",
+   "subcategory": "Septic pumping and sale inspections",
+   "description": "Septic pumping and sale inspections. Ask whether the estimate includes both services and how much hose the truck will need.",
+   "address": null,
+   "locality": "San Lorenzo Valley",
+   "phone": "831-338-7040",
+   "website": null,
+   "hours_text": null,
+   "service_area": "Boulder Creek area",
+   "verified_at": "2026-12-21",
+   "tile": null,
+   "no_storefront": true
+  },
+  {
+   "name": "VIB Coastal Septic Services",
+   "category": "Excavation, Grading & Paving",
+   "subcategory": "Septic pumping",
+   "description": "Felton septic company serving Boulder Creek. Call to schedule pumping and describe the truck access to your tank.",
+   "address": null,
+   "locality": "Felton",
+   "phone": "831-335-4500",
+   "website": "https://www.vibcoastalseptic.com/",
+   "hours_text": null,
+   "service_area": "Boulder Creek and Santa Cruz County",
+   "verified_at": "2026-12-21",
+   "tile": null,
+   "no_storefront": true
+  },
+  {
+   "name": "SLV Mobile Auto Repair",
+   "category": "Automotive",
+   "subcategory": "Mobile auto and diesel repair",
+   "description": "Mobile diagnostics and repairs for cars, diesel trucks and fleets. Call or text with your location and vehicle details.",
+   "address": null,
+   "locality": "San Lorenzo Valley",
+   "phone": "831-431-3227",
+   "website": "https://www.slvmobileautorepair.com/",
+   "hours_text": null,
+   "service_area": "San Lorenzo Valley and Santa Cruz County",
+   "verified_at": "2026-12-21",
+   "tile": null,
+   "no_storefront": true
   }
  ]
 }
