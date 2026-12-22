@@ -4775,6 +4775,7 @@
   },
   {
    "name": "Loch Dog Signs",
+   "ask_local": {"slug": "printing-scanning-boulder-creek", "question": "Where can I fax, print, scan or make copies in Boulder Creek?"},
    "category": "Errands & Essentials",
    "subcategory": "Printing and copying",
    "description": "Scanning, printing, copies and fax service by appointment. Call the office to arrange a time and confirm where to bring your documents.",
@@ -4789,6 +4790,7 @@
   },
   {
    "name": "Insight Eyecare",
+   "ask_local": {"slug": "eye-exams-boulder-creek", "question": "Where can I get an eye exam and glasses near Boulder Creek?"},
    "category": "Health & Wellness",
    "subcategory": "Optometry",
    "description": "Eye exams, glasses and contact lenses. Call the Scotts Valley office to check your vision plan or ask for the price of an exam.",
@@ -4803,6 +4805,7 @@
   },
   {
    "name": "Art Services by Steve & Mary Lanctot",
+   "ask_local": {"slug": "picture-framing-boulder-creek", "question": "Where can I get a picture framed near Boulder Creek?"},
    "category": "Arts & Culture",
    "subcategory": "Custom picture framing",
    "description": "Custom framing for prints, textiles and keepsakes. Call or text with the dimensions and ask about conservation framing or shadow boxes.",

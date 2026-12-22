@@ -168,7 +168,7 @@
     return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max || 100);
   }
 
-  var CSS_ID = "bcl-tools-css-v32";
+  var CSS_ID = "bcl-tools-css-v33";
   /* The header-injection CSS breaks BCL code blocks out of Squarespace's
      Fluid Engine grid with :has(.bcl-full) rules. Browsers without :has()
      (Firefox ESR 115 and older, Safari < 15.4, Chrome < 105) drop those
@@ -460,6 +460,7 @@
          home daycare it is the only action on the card. 12.8px text in a 15px
          box was measured on 2026-11-18; 44px matches the other controls. */
       ".bcl-dir-links{font-size:1rem;margin-top:2px;}",
+      ".bcl-dir-answer a{display:inline-block;margin-top:4px;padding:6px 0;color:#2e6b46 !important;font-size:.95rem;line-height:1.45;text-decoration:underline;text-underline-offset:3px;}",
       ".bcl-dir-links a{color:#2e6b46 !important;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px;padding:0 2px;}",
       ".bcl-dir-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid #cfd8d0;border-radius:999px;padding:2px 8px;margin-top:4px;color:#3d5a4b !important;white-space:nowrap;}",
       ".bcl-dir-badge.is-bc{border-color:#2e6b46;color:#2e6b46 !important;background:#eef4ef;}",
@@ -1435,6 +1436,10 @@
       links.push('<a href="' + esc(record.url) + '" target="_blank" rel="noopener" aria-label="Official ' + esc(record.label || "CSLB record") + ' for ' + esc(l.name) + '">' + esc(record.label || "CSLB record") + "</a>");
     });
     if (links.length) h += '<div class="bcl-dir-links">' + links.join(" · ") + "</div>";
+    var answer = l.ask_local;
+    if (answer && /^[a-z0-9-]+$/.test(answer.slug || "") && answer.question) {
+      h += '<div class="bcl-dir-answer"><a href="/ask-a-local/' + answer.slug + '">' + esc(answer.question) + '</a></div>';
+    }
     /* Collected on 51 listings and checked weekly against CSLB, but never
        shown until now. It is the strongest trust signal the directory holds. */
     if (l.license) h += '<div class="bcl-dir-licence">' + esc(l.license) + "</div>";
