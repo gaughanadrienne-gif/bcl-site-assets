@@ -7,6 +7,10 @@
   "lost-boulder-creek"
  ],
  "articles": {
+  "after-hours-car-drop-off-boulder-creek": {
+   "title": "Can I drop off my car for repairs after hours near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "after-major-storm-boulder-creek": {
    "title": "What to Do After a Major Storm",
    "reviewedAt": "2026-09-04",
@@ -24,6 +28,10 @@
    "reviewedAt": "2026-09-19",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/air-and-fire-boulder-creek.webp",
    "imageAlt": "Watercolor of a blue stepped storefront with a grey awning, red doorway and broad display windows."
+  },
+  "airport-rides-boulder-creek": {
+   "title": "How do I get from Boulder Creek to San Jose airport for an early flight?",
+   "reviewedAt": "2026-12-21"
   },
   "annual-events-boulder-creek": {
    "title": "Boulder Creek's Year: The Big Annual Events",
@@ -387,6 +395,10 @@
    "title": "Who offers dog grooming near Boulder Creek?",
    "reviewedAt": "2026-12-21"
   },
+  "donate-furniture-boulder-creek": {
+   "title": "Where can I donate clothes, furniture and housewares near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "downtown-boulder-creek-guide": {
    "title": "Downtown Boulder Creek in an Afternoon",
    "reviewedAt": "2026-09-04",
@@ -421,6 +433,10 @@
    "headerImage": "brand/article-reading-headers/el-rey-leon-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor illustration of an outdoor food stand with pale canopies, picnic tables and a red fence in front of a low brown gabled building and tall trees."
   },
+  "electronics-recycling-boulder-creek": {
+   "title": "Where can I recycle an old TV or computer near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "elevated-wellness-massage-boulder-creek": {
    "title": "Elevated Wellness Massage: Therapeutic Bodywork on Forest Street",
    "reviewedAt": "2026-09-04",
@@ -448,6 +464,10 @@
    "reviewedAt": "2026-09-25",
    "headerImage": "brand/article-reading-headers/every-home-service-boulder-creek-20260910.webp",
    "imageAlt": "Home-service tools by the porch of a redwood mountain home, a ladder, a toolbox and a coiled hose."
+  },
+  "eye-exams-boulder-creek": {
+   "title": "Where can I get an eye exam and glasses near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "fallen-tree-removal-boulder-creek": {
    "title": "Who can remove a fallen tree in Boulder Creek?",
@@ -517,6 +537,10 @@
   },
   "furnace-heat-pump-repair-boulder-creek": {
    "title": "Who can fix my furnace or heat pump in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
+  "furniture-delivery-boulder-creek": {
+   "title": "How do I get a couch home to Boulder Creek without a truck?",
    "reviewedAt": "2026-12-21"
   },
   "gardeners-yard-help-boulder-creek": {
@@ -723,6 +747,10 @@
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/late-summer-wildfire-checklist-boulder-creek.webp",
    "imageAlt": "Cleared defensible space and stacked cut brush around a mountain home in hazy late-summer light."
   },
+  "laundry-cost-boulder-creek": {
+   "title": "How much does laundry cost at The Mat in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "lille-aeske-arthouse-boulder-creek": {
    "title": "Lille Aeske Arthouse: The Gallery and Listening Room on Highway 9",
    "reviewedAt": "2026-09-13",
@@ -735,8 +763,16 @@
    "headerImage": "brand/article-reading-headers/lone-wolf-kenpo-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor illustration of the red Lone Wolf Kenpo hall with three upper windows, a white balcony and curved entrance canopy in Boulder Creek."
   },
+  "lost-wallet-boulder-creek": {
+   "title": "Who do I call about a lost or found wallet in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "low-cost-pet-vaccinations-boulder-creek": {
    "title": "Where can I get low-cost shots for my dog or cat near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
+  "lumber-delivery-boulder-creek": {
+   "title": "Can I get lumber delivered up a narrow road in Boulder Creek?",
    "reviewedAt": "2026-12-21"
   },
   "mary-pickford-boulder-creek": {
@@ -744,6 +780,10 @@
    "reviewedAt": "2026-08-17",
    "headerImage": "brand/article-reading-headers/mary-pickford-boulder-creek-20260910.webp",
    "imageAlt": "A 1917 silent film shoot in a redwood grove, a woman in period dress seen from behind by the camera."
+  },
+  "mattress-appliance-disposal-boulder-creek": {
+   "title": "Where can I take an old mattress or fridge near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "messy-play-kits-boulder-creek": {
    "title": "Messy Play Parties: from mail-order kits to celebrations with slime, tie-dye and more",
@@ -761,6 +801,10 @@
    "title": "Miss Brooke's Class: music for toddlers, company for parents",
    "headerImage": "brand/article-reading-headers/miss-brookes-class-boulder-creek.webp",
    "imageAlt": "Watercolor of a seated teacher and a circle of young children in a redwood grove."
+  },
+  "missing-package-boulder-creek": {
+   "title": "My package says delivered. Where do I start in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "mobile-mechanics-boulder-creek": {
    "title": "Which mechanics will come to my driveway in Boulder Creek?",
@@ -838,6 +882,10 @@
    "title": "Who can tune my piano in Boulder Creek?",
    "reviewedAt": "2026-12-21"
   },
+  "picture-framing-boulder-creek": {
+   "title": "Where can I get a picture framed near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "pizza-in-boulder-creek": {
    "title": "Pizza in Boulder Creek: Round Table Is Open on Central Avenue",
    "reviewedAt": "2026-09-22",
@@ -862,8 +910,16 @@
    "headerImage": "brand/article-reading-headers/preschools-boulder-creek-20260910.webp",
    "imageAlt": "Tiny chairs and a painting easel on a sunny cottage porch, paper lanterns and redwood shade beyond."
   },
+  "printing-scanning-boulder-creek": {
+   "title": "Where can I fax, print, scan or make copies in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
   "propane-refill-boulder-creek": {
    "title": "Where can I refill or exchange a propane tank in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
+  },
+  "public-wifi-boulder-creek": {
+   "title": "Where can I work if my internet goes out in Boulder Creek?",
    "reviewedAt": "2026-12-21"
   },
   "realtors-boulder-creek": {
@@ -877,6 +933,10 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/red-pearl-boulder-creek.webp",
    "imageAlt": "Watercolor of a restaurant storefront with cream lower walls, red entrance trim and a weathered wooden upper facade."
+  },
+  "report-illegal-dumping-boulder-creek": {
+   "title": "How do I report illegal dumping in Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "riding-the-flume-boulder-creek": {
    "title": "Riding the Flume: The Most Dangerous Fun Boulder Creek Ever Invented",
@@ -1086,6 +1146,10 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/the-mat-laundromat-boulder-creek.webp",
    "imageAlt": "Watercolor of a low grey commercial building with a glass entrance, broad windows and an empty parking area."
+  },
+  "tool-rentals-boulder-creek": {
+   "title": "Where can I rent tools and equipment near Boulder Creek?",
+   "reviewedAt": "2026-12-21"
   },
   "town-of-lorenzo-boulder-creek": {
    "title": "Lorenzo: The Town Boulder Creek Swallowed",
