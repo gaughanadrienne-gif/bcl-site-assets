@@ -7056,7 +7056,7 @@ function initBclSectionJumps(doc) {
     ].join("\n");
   }
 
-  var A2_ACRONYMS = ["NWS", "AQI", "USGS", "CSLB", "PG&E", "SLV", "SLVWD", "SLVUSD", "CZU", "CAL FIRE", "BCVFD", "NOAA", "CHP", "RSVP", "YMCA", "LLC", "ADA", "DMV", "FAQ", "PDF", "ACIS", "UV", "EV", "ID", "US AQI", "PM2.5", "SCCO", "CA", "KSCO", "II", "III"];
+  var A2_ACRONYMS = ["NWS", "AQI", "USGS", "USPS", "THEMAT", "CSLB", "PG&E", "SLV", "SLVWD", "SLVUSD", "CZU", "CAL FIRE", "BCVFD", "NOAA", "CHP", "RSVP", "YMCA", "LLC", "ADA", "DMV", "FAQ", "PDF", "ACIS", "UV", "EV", "ID", "US AQI", "PM2.5", "SCCO", "CA", "KSCO", "II", "III"];
   var A2_PLACES = ["Boulder Creek", "Santa Cruz", "San Lorenzo", "Ben Lomond", "Felton", "Brookdale", "Big Basin", "Scotts Valley", "Bear Creek", "Zayante", "Lompico", "Los Gatos", "Highway", "California", "Park Hall", "Around Town", "Mountain Status", "On This Day", "Boulder Creek Local"];
   var A2_CAL = ["January", "February", "March", "April", "June", "July", "August", "September", "October", "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Mon", "Tue", "Tues", "Wed", "Thu", "Thur", "Thurs", "Fri", "Sat", "Sun"];
 
