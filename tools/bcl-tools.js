@@ -900,6 +900,7 @@
 
   function toolResetUrl(kind, loc) {
     var owned = kind === "jobs" ? ["q", "extended", "tab"] : ["q"];
+    if (kind === "events") owned.push("eventDate");
     var base = loc && loc.href ? loc.href : String(loc || "");
     var url = new URL(base, "https://www.bouldercreeklocal.com/");
     owned.forEach(function (key) { url.searchParams.delete(key); });
@@ -4626,6 +4627,38 @@ function initBclSectionJumps(doc) {
       var searchState = toolSearchState(location.search);
       if (searchState.q) input.value = searchState.q;
 
+      // Only honor a date that still belongs to this title in the live feed.
+      var linkedDate = "";
+      try { linkedDate = new URLSearchParams(location.search).get("eventDate") || ""; }
+      catch (ignore) { /* keep the title-only view */ }
+      if (searchState.q && /^\d{4}-\d{2}-\d{2}$/.test(linkedDate) &&
+          linkedDate >= eventTodayKey() && all.some(function (event) {
+            return String(event.title || "").trim() === searchState.q &&
+              String(event.start || "").slice(0, 10) === linkedDate;
+          })) {
+        fromInput.value = toInput.value = linkedDate;
+        morePanel.hidden = false;
+        moreToggle.setAttribute("aria-expanded", "true");
+        moreToggle.textContent = "Fewer filters";
+        function releaseDate() {
+          var loc = new URL(location.href);
+          loc.searchParams.delete("eventDate");
+          if (input.value !== searchState.q) loc.searchParams.delete("q");
+          history.replaceState(null, "", loc.pathname + loc.search + loc.hash);
+          linkedDate = "";
+        }
+        input.addEventListener("input", function () {
+          if (!linkedDate) return;
+          fromInput.value = toInput.value = "";
+          releaseDate();
+        });
+        [clearBtn, fromInput, toInput].concat(rangeBtns).forEach(function (field) {
+          field.addEventListener(field === fromInput || field === toInput ? "change" : "click", function () {
+            if (linkedDate) releaseDate();
+          });
+        });
+      }
+
       /* Typing a date is an explicit request, so it takes over from the chips
          and the chips clear themselves rather than silently fighting it. */
       function activeRange() {
@@ -6513,7 +6546,7 @@ function initBclSectionJumps(doc) {
 
   /* Tool records keep stable board routes in the static index. Add a reader's
      query at render time, then restore it before each board's first render. */
-  function toolSearchHref(record) {
+  function toolSearchHref(record, activeRecords) {
     var r = record || {};
     var paths = { event: "/events", job: "/jobs", rental: "/rentals" };
     var path = paths[r.t];
@@ -6523,6 +6556,12 @@ function initBclSectionJumps(doc) {
     /* All qualifying jobs share one local board, including local-employer
        remote roles. A search hit can include the extended geography tier. */
     var extra = r.t === "job" ? "&extended=1" : "";
+    // Preserve the chosen date only for repeated events with distinct dates.
+    var stamp = r.t === "event" && /^(\d{4}-\d{2}-\d{2})\b/.exec(r.s || "");
+    if (stamp && (activeRecords || []).some(function (other) {
+      return other && other.t === "event" && other.n === r.n &&
+        /^\d{4}-\d{2}-\d{2}\b/.test(other.s || "") && other.s.slice(0, 10) !== stamp[1];
+    })) extra = "&eventDate=" + stamp[1];
     return path + "?q=" + encodeURIComponent(name) + extra;
   }
 
@@ -6763,7 +6802,7 @@ function initBclSectionJumps(doc) {
       groupHits(list).forEach(function (g) {
         html += '<p class="bcl-search-group">' + esc(g.label) + "</p>";
         g.items.forEach(function (r) {
-          html += '<a class="bcl-search-hit" href="' + esc(toolSearchHref(r)) + '"><strong>' + esc(r.n) + "</strong>" +
+          html += '<a class="bcl-search-hit" href="' + esc(toolSearchHref(r, records)) + '"><strong>' + esc(r.n) + "</strong>" +
             (r.s ? "<span>" + esc(r.s) + "</span>" : "") + "</a>";
         });
       });
