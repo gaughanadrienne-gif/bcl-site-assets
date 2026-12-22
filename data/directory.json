@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-22",
  "note": "Verified listings for Boulder Creek Local. Inclusion is not endorsement. Corrections: bouldercreeklocal.com/contact",
- "count": 315,
+ "count": 318,
  "listings": [
   {
    "name": "Hennig Studios",
@@ -4772,6 +4772,48 @@
    "verified_at": "2026-12-21",
    "tile": null,
    "no_storefront": true
+  },
+  {
+   "name": "Loch Dog Signs",
+   "category": "Errands & Essentials",
+   "subcategory": "Printing and copying",
+   "description": "Scanning, printing, copies and fax service by appointment. Call the office to arrange a time and confirm where to bring your documents.",
+   "address": null,
+   "locality": "Boulder Creek",
+   "phone": "831-338-2315",
+   "website": "https://www.lochdog.com/",
+   "hours_text": null,
+   "service_area": null,
+   "verified_at": "2026-12-22",
+   "tile": null
+  },
+  {
+   "name": "Insight Eyecare",
+   "category": "Health & Wellness",
+   "subcategory": "Optometry",
+   "description": "Eye exams, glasses and contact lenses. Call the Scotts Valley office to check your vision plan or ask for the price of an exam.",
+   "address": "255 D Mount Hermon Road",
+   "locality": "Scotts Valley",
+   "phone": "831-438-5526",
+   "website": "https://insighteyecareoptometry.com/services/",
+   "hours_text": null,
+   "service_area": null,
+   "verified_at": "2026-12-22",
+   "tile": null
+  },
+  {
+   "name": "Art Services by Steve & Mary Lanctot",
+   "category": "Arts & Culture",
+   "subcategory": "Custom picture framing",
+   "description": "Custom framing for prints, textiles and keepsakes. Call or text with the dimensions and ask about conservation framing or shadow boxes.",
+   "address": "6222 Highway 9",
+   "locality": "Felton",
+   "phone": "831-338-3232",
+   "website": "https://artservicesbystevelanctot.com/",
+   "hours_text": null,
+   "service_area": null,
+   "verified_at": "2026-12-22",
+   "tile": null
   }
  ]
 }
