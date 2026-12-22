@@ -2761,6 +2761,26 @@
       "url": "https://www.mountainartcenter.org/gift-of-art-2026/",
       "description": "Shop handmade gifts from local artists.",
       "category": "Music & Arts"
+    },
+    {
+      "title": "Last Chance Holiday Market",
+      "start": "2026-12-24T09:00",
+      "end": "2026-12-24T12:00",
+      "location": "BCRPD Recreation Hall, 13333 Middleton Ave, Boulder Creek",
+      "url": "https://www.bouldercreekreindeerrun.com/last-chance-holiday-market",
+      "description": "Shop handmade gifts and hear the Quail Hollow Drifters.",
+      "category": "Market",
+      "notice": "Handmade gifts and live music. Food and drinks available for purchase."
+    },
+    {
+      "title": "New Year's Eve at Joe's Bar",
+      "start": "2026-12-31T21:00",
+      "end": null,
+      "location": "Joe's Bar, 13118 Highway 9, Boulder Creek",
+      "url": "http://www.drinkatjoes.com/",
+      "description": "Love Creek and the Sticky Monkey Boys play at Joe's.",
+      "category": "Music & Arts",
+      "notice": "21 and over. Love Creek and the Sticky Monkey Boys. Call 831-338-9417 for the cover charge."
     }
   ]
 }
