@@ -205,6 +205,18 @@ def classify_job(title, employer="", source_category="", description=""):
             if _matches(kw, employer_hay):
                 return category
 
+    # Second Harvest describes its network of partner agencies in each
+    # posting. These roles have no IT duties. Keep stronger title, source
+    # category and employer rules above this description fallback.
+    if not source_category and employer_hay.strip() == "second harvest food bank santa cruz county":
+        role = _hay(title).strip()
+        if role == "finance manager":
+            return OFFICE_ADMIN
+        if role == "food rescue manager":
+            return FOOD_HOSPITALITY
+        if role == "case specialist":
+            return OTHER
+
     desc_hay = _hay(description)
     for category, keywords in ORDERED_RULES:
         for kw in keywords:
