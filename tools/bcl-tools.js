@@ -1576,11 +1576,36 @@
       listingWords(l.category) === q;
   }
 
+  /* Keep the native question when a cached directory feed predates the link.
+     Match both the listing and its website. Never copy contact details or HTML. */
+  function nativeDirectoryAnswers(root) {
+    var answers = new Map();
+    if (!root.querySelectorAll) return answers;
+    root.querySelectorAll('.bcl-sr-fallback li a[href^="/ask-a-local/"]').forEach(function (link) {
+      var row = link.closest("li");
+      var site = row && row.querySelector("strong a[href]");
+      var match = /^\/ask-a-local\/([a-z0-9-]+)$/.exec(link.getAttribute("href"));
+      var question = link.textContent.trim();
+      if (site && match && question) {
+        answers.set(site.textContent.trim(), { website: site.getAttribute("href"), slug: match[1], question: question });
+      }
+    });
+    return answers;
+  }
+
   function initListings(root, dataFile, label, opts) {
+    var questions = dataFile === "directory.json" && nativeDirectoryAnswers(root);
     opts = opts || {};
     root.innerHTML = '<div class="bcl-count">Loading ' + esc(label) + "…</div>";
     fetchJSON(REPO + "/data/" + dataFile).then(function (data) {
       var all = data.listings || [];
+      if (questions && questions.size) {
+        all = all.map(function (row) {
+          var answer = questions.get(row.name);
+          if (row.ask_local || !answer || answer.website !== row.website) return row;
+          return Object.assign({}, row, { ask_local: { slug: answer.slug, question: answer.question } });
+        });
+      }
       var cats = [];
       all.forEach(function (l) { if (cats.indexOf(l.category) < 0) cats.push(l.category); });
 
