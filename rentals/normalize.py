@@ -47,12 +47,28 @@ def _num(value):
 
 
 def _rental_scope(raw):
-    text = (sanitize_text(raw.get("headline", "")) + " " + sanitize_text(raw.get("property_type", ""))
-            + " " + sanitize_text(raw.get("description", ""))).lower()
-    if re.search(r"\broom\b", text):
-        return "private-room"
-    if re.search(r"\bshared\b", text):
-        return "shared"
+    # A living room, room to breathe and shared laundry are not rental offers.
+    def clean(key):
+        return " ".join(sanitize_text(raw.get(key, "")).lower().split())
+
+    for text in (clean("headline"), clean("property_type"), clean("description")):
+        if text in {"room", "private room", "room rental"}:
+            return "private-room"
+        if text == "shared":
+            return "shared"
+        if re.search(r"\b(?:entire|whole) (?:house|home|unit|apartment)\b", text):
+            return "entire"
+        if re.search(r"\bshared (?:bed)?room\b", text):
+            return "shared"
+        if re.search(r"^room(?:\s*[-:|]|\s+w(?:ith|/)\s+|\s+in\b)", text):
+            return "private-room"
+        space = re.sub(r"\b(?:living|laundry|bonus|dining|family|storage|guest) room\b",
+                       "amenity", text)
+        if re.search(r"\b(?:private (?:bed)?room|(?:bed)?room (?:for rent|to rent|"
+                     r"available|in (?:a )?shared (?:home|house|apartment)))\b", space):
+            return "private-room"
+        if re.search(r"\bshared (?:home|house|apartment|housing|living space)\b", text):
+            return "shared"
     return "entire"
 
 

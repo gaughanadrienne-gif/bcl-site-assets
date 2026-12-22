@@ -141,3 +141,32 @@ def test_description_summary_scrubs_phone_and_email():
     )
     assert "555-1234" not in rental["description_summary"]
     assert "me@x.com" not in rental["description_summary"]
+
+
+def test_rental_scope_whole_unit_descriptions():
+    for detail in ("Two-bedroom home with living room, laundry room and bonus room.",
+                   "Studio apartment with room to breathe.",
+                   "One bedroom with shared laundry and shared driveway.",
+                   "Room for a table in the dining room."):
+        rental = normalize_rental(_raw(description=detail), SOURCE, TODAY)
+        assert rental["rental_scope"] == "entire", detail
+
+
+def test_rental_scope_explicit_offers():
+    for description, expected in [
+        ("Room for rent in Boulder Creek", "private-room"),
+        ("Private room in a shared house", "private-room"),
+        ("Bedroom available in an apartment", "private-room"),
+        ("Shared bedroom for rent", "shared"),
+        ("Shared apartment", "shared"),
+        ("Entire apartment, not a private room", "entire"),
+        ("Private   bedroom for rent", "private-room"),
+        ("Room in a house", "private-room"),
+        ("Room in a 3 bedroom house", "private-room"),
+        ("Room for rent in a shared home", "private-room"),
+        ("Room w/ private bath", "private-room"),
+        ("Room - utilities included", "private-room"),
+        ("living room available for guests", "entire"),
+    ]:
+        rental = normalize_rental(_raw(description=description), SOURCE, TODAY)
+        assert rental["rental_scope"] == expected, description
