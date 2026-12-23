@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "count": 4,
  "rentals": [
   {
@@ -34,7 +34,7 @@
    "source": "Scotts Valley Property Management",
    "property_manager": "Scotts Valley Property Management",
    "first_seen_at": "2026-11-12",
-   "last_verified_at": "2026-12-22",
+   "last_verified_at": "2026-12-23",
    "verification_status": "verified",
    "freshness_label": ""
   },
@@ -70,7 +70,7 @@
    "source": "Scotts Valley Property Management",
    "property_manager": "Scotts Valley Property Management",
    "first_seen_at": "2026-11-25",
-   "last_verified_at": "2026-12-22",
+   "last_verified_at": "2026-12-23",
    "verification_status": "verified",
    "freshness_label": ""
   },
@@ -106,7 +106,7 @@
    "source": "Utopia Management",
    "property_manager": "Utopia Management",
    "first_seen_at": "2026-09-16",
-   "last_verified_at": "2026-12-22",
+   "last_verified_at": "2026-12-23",
    "verification_status": "verified",
    "freshness_label": ""
   },
@@ -142,7 +142,7 @@
    "source": "Anderson Christie Real Estate",
    "property_manager": "Anderson Christie Real Estate",
    "first_seen_at": "2026-10-26",
-   "last_verified_at": "2026-12-22",
+   "last_verified_at": "2026-12-23",
    "verification_status": "verified",
    "freshness_label": ""
   }
