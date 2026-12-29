@@ -1,10 +1,27 @@
 {
  "asOf": "2026-09-25",
  "withheldSlugs": [
+  "boulder-creek-antiques-macs-place",
   "boulder-creek-facts",
   "boulder-creek-murals",
+  "boulder-creek-pharmacy",
+  "boulder-creek-veterinary-clinic",
+  "bowzer-baths-boulder-creek",
+  "creekside-wellness-boulder-creek",
+  "elevated-wellness-massage-boulder-creek",
+  "ginias-gems-boulder-creek",
+  "herrick-games-hobbies-boulder-creek",
   "historic-downtown-boulder-creek-walk",
-  "lost-boulder-creek"
+  "joes-bar-boulder-creek",
+  "lone-wolf-kenpo-boulder-creek",
+  "lost-boulder-creek",
+  "mountain-sangha-boulder-creek",
+  "scarborough-building-supply-boulder-creek",
+  "scarborough-home-garden-boulder-creek",
+  "springygirl-boulder-creek",
+  "swag-boulder-creek",
+  "the-mat-laundromat-boulder-creek",
+  "treetop-pilates-boulder-creek"
  ],
  "articles": {
   "after-hours-car-drop-off-boulder-creek": {
@@ -133,12 +150,6 @@
    "headerImage": "brand/article-reading-headers/boulder-creek-4th-of-july-parade-gemini-20260911.webp",
    "imageAlt": "Watercolor illustration of a Boulder Creek street with patriotic bunting and anonymous parade visitors, based on a photographed streetscape; an illustrative scene rather than a record of a specific parade year."
   },
-  "boulder-creek-antiques-macs-place": {
-   "title": "Boulder Creek Antiques at Mac's Place: The Booths on Highway 9",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/boulder-creek-antiques-macs-place-20260911.webp",
-   "imageAlt": "Watercolor of a weathered wooden commercial facade with a long covered sidewalk and glazed storefront."
-  },
   "boulder-creek-emergency-contacts": {
    "title": "Boulder Creek Emergency Contacts: The One-Page List",
    "reviewedAt": "2026-09-04",
@@ -217,12 +228,6 @@
    "headerImage": "brand/article-reading-headers/boulder-creek-notable-disasters-history-20260910.webp",
    "imageAlt": "The San Lorenzo River swollen with runoff, rising toward a small redwood-town bridge in grey rain."
   },
-  "boulder-creek-pharmacy": {
-   "title": "Boulder Creek Pharmacy: The Independent That Delivers",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/boulder-creek-pharmacy-20260911.webp",
-   "imageAlt": "Watercolor of a pale storefront with a long inset fascia, broad windows and red, white and blue bunting."
-  },
   "boulder-creek-power-outage-plan": {
    "title": "Power Outage Plan for Mountain Households",
    "reviewedAt": "2026-09-04",
@@ -259,12 +264,6 @@
    "headerImage": "brand/article-reading-headers/boulder-creek-utilities-guide-20260910.webp",
    "imageAlt": "An electric and gas meter on the wood-sided wall of a redwood mountain home, ferns growing nearby."
   },
-  "boulder-creek-veterinary-clinic": {
-   "title": "Boulder Creek Veterinary Clinic: Forty Years of Caring for the Town's Animals",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/boulder-creek-veterinary-clinic.webp",
-   "imageAlt": "Watercolor illustration of a low red veterinary clinic building with continuous wooden siding, a grey shingle roof, a pale entrance door and two blank signboards beside trees."
-  },
   "boulder-creek-weekend-itinerary": {
    "title": "A Boulder Creek Weekend: The Locally Supportive Itinerary",
    "reviewedAt": "2026-09-04",
@@ -276,12 +275,6 @@
    "reviewedAt": "2026-08-12",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/boulder-creek-winter-storm-checklist.webp",
    "imageAlt": "Steady winter rain and drifting fog in a redwood forest, wet sword ferns on a needle-strewn floor."
-  },
-  "bowzer-baths-boulder-creek": {
-   "title": "Bowzer Baths: Dog Grooming on Highway 9 Since 1998",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/bowzer-baths-boulder-creek-20260911.webp",
-   "imageAlt": "Watercolor of a narrow turquoise storefront with a dark doorway and broad window beside a coral-red shop."
   },
   "brookdale-lodge-brookdale": {
    "title": "Bringing Brookdale Lodge Back, One Room at a Time",
@@ -357,12 +350,6 @@
    "headerImage": "brand/article-reading-headers/cost-of-living-boulder-creek-20260910.webp",
    "imageAlt": "A cluster of rural mailboxes on weathered posts by a gravel driveway, propane tank and meter nearby."
   },
-  "creekside-wellness-boulder-creek": {
-   "title": "Creekside Wellness: A Licensed Dispensary on Highway 9",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/creekside-wellness-boulder-creek.webp",
-   "imageAlt": "Watercolor of a small connected storefront row with striped awning, teal trim and a blue shopfront."
-  },
   "cruzaware-setup-guide": {
    "title": "How to Set Up CruzAware Alerts (and What They Cover)",
    "reviewedAt": "2026-07-03",
@@ -436,12 +423,6 @@
   "electronics-recycling-boulder-creek": {
    "title": "Where can I recycle an old TV or computer near Boulder Creek?",
    "reviewedAt": "2026-12-21"
-  },
-  "elevated-wellness-massage-boulder-creek": {
-   "title": "Elevated Wellness Massage: Therapeutic Bodywork on Forest Street",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/elevated-wellness-massage-boulder-creek.webp",
-   "imageAlt": "Watercolor of a red shared building with a white door under a red awning and a white balcony railing."
   },
   "essential-shops-boulder-creek": {
    "title": "The Essential Shops: What You Can Buy in Town",
@@ -559,12 +540,6 @@
    "title": "Who can service my generator in Boulder Creek?",
    "reviewedAt": "2026-12-21"
   },
-  "ginias-gems-boulder-creek": {
-   "title": "Ginia's Gems: Handmade Jewelry on Highway 9",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/ginias-gems-boulder-creek-20260911.webp",
-   "imageAlt": "Watercolor of a tall pale gabled shop with two upper windows and a covered ground-floor porch."
-  },
   "good-vibes-boulder-creek": {
    "title": "Good Vibes: The Boutique on Central Avenue",
    "reviewedAt": "2026-09-04",
@@ -606,12 +581,6 @@
    "reviewedAt": "2026-07-21",
    "headerImage": "brand/article-reading-headers/healthcare-near-boulder-creek-20260910.webp",
    "imageAlt": "A small-town medical clinic set among redwoods, a care symbol suggested above the entrance."
-  },
-  "herrick-games-hobbies-boulder-creek": {
-   "title": "Herrick Games and Hobbies: The Painting Masterclasses on Pine Street",
-   "reviewedAt": "2026-08-17",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/herrick-games-hobbies-boulder-creek.webp",
-   "imageAlt": "Watercolor of a low tan building with a narrow entrance, broad divided window and shrubs along the facade."
   },
   "highway-9-construction-boulder-creek": {
    "title": "What Is All the Construction on Highway 9?",
@@ -699,12 +668,6 @@
    "headerImage": "brand/article-reading-headers/jenna-sues-cafe-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor of a grey two-story building with twin outside staircases, an upper balcony and brick cafe terrace."
   },
-  "joes-bar-boulder-creek": {
-   "title": "Joe's Bar: Live Music, Karaoke, and Pool on Highway 9",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/joes-bar-boulder-creek-20260911.webp",
-   "imageAlt": "Watercolor of a weathered wooden bar frontage with red porch posts, a shallow shingle roof and a sidewalk bench."
-  },
   "kbcz-boulder-creek-radio": {
    "title": "KBCZ 89.3 FM: The Radio Station in Downtown Boulder Creek",
    "reviewedAt": "2026-09-04",
@@ -756,12 +719,6 @@
    "reviewedAt": "2026-09-13",
    "headerImage": "brand/article-reading-headers/lille-aeske-arthouse-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor illustration of the cream Lille Aeske gallery frontage with golden window curtains, beside coral-red and teal storefronts in Boulder Creek."
-  },
-  "lone-wolf-kenpo-boulder-creek": {
-   "title": "Lone Wolf Kenpo Academy: Karate, Kickboxing, and Tai Chi on Highway 9",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/lone-wolf-kenpo-boulder-creek-20260911.webp",
-   "imageAlt": "Watercolor illustration of the red Lone Wolf Kenpo hall with three upper windows, a white balcony and curved entrance canopy in Boulder Creek."
   },
   "lost-wallet-boulder-creek": {
    "title": "Who do I call about a lost or found wallet in Boulder Creek?",
@@ -825,12 +782,6 @@
    "reviewedAt": "2026-08-12",
    "headerImage": "brand/article-reading-headers/mountain-home-maintenance-calendar-20260910.webp",
    "imageAlt": "Garden tools leaning by the porch of a mountain home with a cleared roof edge and defensible space."
-  },
-  "mountain-sangha-boulder-creek": {
-   "title": "Mountain Sangha: Hot Yoga, Pilates, and Breathwork on Highway 9",
-   "reviewedAt": "2026-09-25",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/mountain-sangha-boulder-creek.webp",
-   "imageAlt": "Watercolor of a long red shared building with two roof dormers, white windows and an outside staircase."
   },
   "movies-filmed-in-boulder-creek": {
    "title": "Every Movie, Short Film and Music Video Filmed in Boulder Creek",
@@ -1000,18 +951,6 @@
    "headerImage": "brand/article-reading-headers/sawmill-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor of a low blue restaurant with a white-trimmed porch and shrubs beneath tall trees."
   },
-  "scarborough-building-supply-boulder-creek": {
-   "title": "Scarborough Building Supply: The Lumber Yard in Town",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/scarborough-building-supply-boulder-creek.webp",
-   "imageAlt": "Watercolor of a stone-faced lumber store with orange wood fascia beside an open lumber yard."
-  },
-  "scarborough-home-garden-boulder-creek": {
-   "title": "Scarborough Home & Garden: The Hardware Store Open Seven Days",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/scarborough-home-garden-boulder-creek.webp",
-   "imageAlt": "Watercolor illustration of Scarborough Home & Garden with a tile roof, porch and three red diamond accents in Boulder Creek."
-  },
   "schools-daycare-preschool-slv": {
    "title": "Schools, Preschools, and Daycare in the San Lorenzo Valley",
    "reviewedAt": "2026-09-04",
@@ -1091,12 +1030,6 @@
    "headerImage": "brand/article-reading-headers/spotlight-supernatural-beauty-20260911.webp",
    "imageAlt": "Watercolor of a low red-brick salon frontage with curtained windows, a dark door and brick planters."
   },
-  "springygirl-boulder-creek": {
-   "title": "Springygirl: The Secondhand Boutique on Central Avenue",
-   "reviewedAt": "2026-08-17",
-   "headerImage": "brand/article-reading-headers/springygirl-boulder-creek-20260911.webp",
-   "imageAlt": "Watercolor of a grey gabled boutique with a white scalloped awning, display windows and a sidewalk bench."
-  },
   "stump-grinding-boulder-creek": {
    "title": "Who can grind down a tree stump in Boulder Creek?",
    "reviewedAt": "2026-12-21"
@@ -1112,12 +1045,6 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "brand/article-reading-headers/summer-camps-san-lorenzo-valley-20260910.webp",
    "imageAlt": "Rustic cabins and a lodge among tall redwoods, kids at camp activities around a central fire ring."
-  },
-  "swag-boulder-creek": {
-   "title": "SWAG: The Eclectic Collective on Highway 9",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/swag-boulder-creek-20260911.webp",
-   "imageAlt": "Watercolor of a narrow pale two-story shop with green window trim and a central ground-floor doorway."
   },
   "swimming-boulder-creek-san-lorenzo-river": {
    "title": "Where to Swim Near Boulder Creek",
@@ -1140,12 +1067,6 @@
    "reviewedAt": "2026-08-05",
    "headerImage": "brand/article-reading-headers/taqueria-los-gallos-boulder-creek-20260911.webp",
    "imageAlt": "Watercolor of a blue corner restaurant with yellow window trim beside a pale adjoining facade."
-  },
-  "the-mat-laundromat-boulder-creek": {
-   "title": "The Mat: Boulder Creek's Laundromat, Renovated and App-Run",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/the-mat-laundromat-boulder-creek.webp",
-   "imageAlt": "Watercolor of a low grey commercial building with a glass entrance, broad windows and an empty parking area."
   },
   "tool-rentals-boulder-creek": {
    "title": "Where can I rent tools and equipment near Boulder Creek?",
@@ -1176,12 +1097,6 @@
    "reviewedAt": "2026-09-04",
    "headerImage": "https://cdn.jsdelivr.net/gh/gaughanadrienne-gif/bcl-site-assets@ebb957ed5b8d06021238a92e570ceeccb5aa5c7b/brand/studio-repaints-20261007/article-reading-headers/tree-services-boulder-creek.webp",
    "imageAlt": "Climbing ropes and neatly stacked log rounds in a redwood grove during a day of tree work."
-  },
-  "treetop-pilates-boulder-creek": {
-   "title": "Treetop Pilates: The Classical Studio in Boulder Creek",
-   "reviewedAt": "2026-09-04",
-   "headerImage": "brand/article-reading-headers/treetop-pilates-boulder-creek-20260911.webp",
-   "imageAlt": "Watercolor of a timber-sided building with a central dormer, covered porch and planted stone-edged garden."
   },
   "twenty-years-of-rain-san-lorenzo-valley": {
    "title": "What Twenty Years of Rain Looks Like in the San Lorenzo Valley",
