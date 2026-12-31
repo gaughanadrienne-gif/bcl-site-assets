@@ -20,21 +20,83 @@ from rain import refresh_river as rv  # noqa: E402
 
 
 def dv(pairs):
-    """Build a USGS daily-values payload from [(iso_date, value_or_None)]."""
-    return {"value": {"timeSeries": [{"values": [{"value": [
-        {"dateTime": d + "T00:00:00.000", "value": ("" if v is None else str(v))}
-        for d, v in pairs]}]}]}}
+    return [{"time": day, "value": value, "parameter_code": "00060",
+             "statistic_id": "00003", "unit_of_measure": "ft^3/s",
+             "monitoring_location_id": rv.LOCATION} for day, value in pairs]
 
 
 def iv(discharge=None, gage=None, when="2026-08-27T08:30:00.000-07:00"):
-    ts = []
-    if discharge is not None:
-        ts.append({"variable": {"variableCode": [{"value": "00060"}]},
-                   "values": [{"value": [{"dateTime": when, "value": str(discharge)}]}]})
-    if gage is not None:
-        ts.append({"variable": {"variableCode": [{"value": "00065"}]},
-                   "values": [{"value": [{"dateTime": when, "value": str(gage)}]}]})
-    return {"value": {"timeSeries": ts}}
+    return [{"time": when, "value": value, "parameter_code": code,
+             "statistic_id": "00011", "unit_of_measure": unit,
+             "monitoring_location_id": rv.LOCATION, "approval_status": "Provisional"}
+            for code, unit, value in [("00060", "ft^3/s", discharge), ("00065", "ft", gage)]
+            if value is not None]
+
+
+def page(rows, following=None):
+    return {"type": "FeatureCollection", "numberReturned": len(rows),
+            "features": [{"properties": row} for row in rows],
+            "links": [{"rel": "next", "href": following}] if following else []}
+
+
+class WaterDataApi(unittest.TestCase):
+    def test_follows_cursor_and_orders_by_day(self):
+        cursor = rv.API + "daily/items?cursor=two"
+        pages = iter([page(dv([("2026-12-30", "4350")]), cursor),
+                      page(dv([("2026-12-28", None)]))])
+        requested = []
+
+        def fetch(url):
+            requested.append(url)
+            return next(pages)
+
+        rows = rv.parse_daily(rv.fetch_daily(fetch), date(2026, 12, 31))
+        self.assertEqual(rows, [(date(2026, 12, 28), None), (date(2026, 12, 30), 4350)])
+        self.assertIn("monitoring_location_id=USGS-11160500", requested[0])
+        self.assertEqual(requested[1], cursor)
+
+    def test_rejects_bad_page_count_location_cursor_loop_and_external_cursor(self):
+        sample = dv([("2026-12-30", "4350")])
+        for bad in (dict(page(sample), numberReturned=2),
+                    page([dict(sample[0], monitoring_location_id="USGS-OTHER")]),
+                    page(sample, rv.API + "daily/items?cursor=loop"),
+                    page(sample, "https://example.org/daily/items")):
+            with self.subTest(page=bad), self.assertRaises(ValueError):
+                rv.fetch_daily(lambda url: bad)
+
+    def test_rejects_duplicates_and_wrong_daily_units(self):
+        row = dv([("2026-12-30", "4350")])[0]
+        for rows in [[row, row], [dict(row, unit_of_measure="ft")],
+                     [dict(row, statistic_id="00001")]]:
+            with self.assertRaises(ValueError):
+                rv.parse_daily(rows, date(2026, 12, 31))
+
+    def test_rejects_truncated_or_stale_history(self):
+        for pairs in [[], [("2026-12-30", 3)], [("1936-10-01", 3), ("2026-12-30", None)],
+                      [("1936-10-01", 3), ("2026-12-30", 3)]]:
+            with self.assertRaises(ValueError):
+                rv.refresh(date(2026, 12, 31), lambda url: page(dv(pairs)))
+
+    def test_distinct_sensor_times_and_no_elevation_substitution(self):
+        flow, stage = iv(1100, 8.0, "2026-12-31T23:15:00+00:00")
+        stage["time"] = "2026-12-31T23:00:00+00:00"
+        elevation = dict(stage, parameter_code="63160", value="238.06")
+        reading = rv.parse_live([flow, stage, elevation])
+        self.assertEqual(reading["gage_height_ft"], 8.0)
+        self.assertEqual(reading["discharge_cfs_status"], "Provisional")
+        self.assertEqual(reading["discharge_cfs_observed"], "2026-12-31T15:15:00-08:00")
+        self.assertEqual(reading["gage_height_ft_observed"], "2026-12-31T15:00:00-08:00")
+        self.assertIsNone(reading["observed"])
+        self.assertIsNone(rv.parse_live([elevation])["gage_height_ft"])
+
+    def test_nonfinite_values_and_ambiguous_times(self):
+        self.assertIsNone(rv.parse_live(iv("NaN", "Infinity"))["observed"])
+        with self.assertRaises(ValueError):
+            rv.parse_live(iv(1, 2, "2026-12-31T12:00:00"))
+
+    def test_partial_year_is_never_reportable(self):
+        self.assertEqual(rv.reportable_years(rv.aggregate([(date(2025, 9, 30), 5.0)]),
+                                             date(2026, 10, 1)), {})
 
 
 class WaterYear(unittest.TestCase):
@@ -116,7 +178,7 @@ class Live(unittest.TestCase):
         self.assertEqual(out["gage_height_ft"], 3.15)
 
     def test_missing_live_feed_does_not_raise(self):
-        out = rv.parse_live({"value": {"timeSeries": []}})
+        out = rv.parse_live([])
         self.assertIsNone(out["discharge_cfs"])
 
 

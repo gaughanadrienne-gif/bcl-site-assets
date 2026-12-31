@@ -358,3 +358,31 @@ def test_pending_day_vs_actual_gaps(values, expected, through, inches, monkeypat
     assert payload["excluded"][-1]["missing"] == len(expected)
     if values == ["0.68", "M"]:
         assert current["storms"][0]["incomplete"]
+
+
+def test_leap_water_year_needs_september_30():
+    days = parse_daily(_full_year(2024), date(2024, 9, 29))
+    assert len(days) == 365
+    assert reportable_years(aggregate(days)) == {}
+
+
+@pytest.mark.parametrize("value", ["-1", "NaN", "Infinity"])
+def test_corrupt_amounts_never_reach_the_chart(value):
+    with pytest.raises(RainDataError, match="invalid daily"):
+        build_payload(daily_rows([("2026-12-31", value)]), [], date(2026, 12, 31), "")
+
+
+def test_duplicate_dates_do_not_count_twice():
+    rows = daily_rows([("2026-12-31", "1.14")]) * 2
+    with pytest.raises(RainDataError, match="duplicate daily"):
+        build_payload(rows, [], date(2026, 12, 31), "")
+
+
+def test_refresh_rejects_wrong_station_and_absent_dates():
+    from rain.refresh_rain import checked_refresh
+    today = date(1937, 1, 3)
+    rows = daily_rows([("1937-01-01", "1"), ("1937-01-03", "0")])
+    with pytest.raises(RainDataError, match="station"):
+        checked_refresh(rows, {"sids": ["other 6"]}, [], today, "")
+    with pytest.raises(RainDataError, match="missing or duplicate"):
+        checked_refresh(rows, {"sids": ["USC00040673 6"]}, [], today, "")

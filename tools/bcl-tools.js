@@ -360,6 +360,7 @@
       /* Mountain Status cards use align-items:start and a uniform cream surface scoped to #bcl-status. Class suffix selectors otherwise produce inconsistent surfaces. */
       /* Equal-width columns and grid-auto-rows:1fr keep snapshot cards uniform. A trailing empty grid cell is intentional. */
       ".bcl-status-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0;}.bcl-status-shortcuts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;box-sizing:border-box;border:1.5px solid #173f36;border-radius:8px;color:#173f36!important;background:#fffdf8;font-weight:600;text-decoration:none!important;}.bcl-status-shortcuts a:first-child{background:#173f36!important;color:#fffdf8!important;}.bcl-status-shortcuts a.bcl-sc-911{border-color:#8f4f45;color:#8f4f45!important;}.bcl-status-shortcuts a:focus-visible,.bcl-rain-chart:focus-visible{outline:3px solid #173f36;outline-offset:3px;}",
+      "#bcl-mountain-status .bcl-verdict.is-alert a[href]{color:#fffdf8!important;text-decoration:underline!important;}#bcl-mountain-status .bcl-verdict p{font-size:1rem!important;line-height:1.45!important;}#bcl-mountain-status .bcl-verdict.is-neutral{background:#fffdf8;}#bcl-status .bcl-refresh{min-height:44px;margin:0 0 14px;cursor:pointer;}#bcl-status .bcl-refresh:disabled{opacity:.8;cursor:progress;}",
       ".bcl-verdict{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;margin:0 0 16px;border-radius:10px;border:1px solid #b9d1bf;background:#eef4ee;color:#173f36;}.bcl-verdict-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600;line-height:1.1;margin:0 0 4px;}.bcl-verdict p{margin:2px 0 0;color:#1c2a26!important;}.bcl-verdict-mark{flex:0 0 40px;height:40px;border-radius:50%;background:#2e6b46;color:#fffdf8;display:flex;align-items:center;justify-content:center;font-weight:700;}.bcl-verdict.is-alert{background:#8f4f45!important;border-color:#8f4f45;color:#fffdf8;}.bcl-verdict.is-alert p,.bcl-verdict.is-alert .bcl-verdict-title{color:#fffdf8!important;}.bcl-verdict.is-alert a{color:#fffdf8!important;font-weight:600;}.bcl-verdict.is-alert .bcl-verdict-mark{background:#fffdf8;color:#8f4f45;}.bcl-verdict.is-unknown{background:#f5f1e7;border-color:#ddd5c3;color:#1c2a26;}.bcl-verdict.is-unknown .bcl-verdict-mark{background:#626c66;}#bcl-status .bcl-card[data-kind]::before{content:attr(data-kind);display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#626c66;margin:0 0 6px;}.bcl-forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}",
       ".bcl-active-filters{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px;}.bcl-active-filters:empty{display:none;}.bcl-active-tag,.bcl-active-clear{min-height:36px;padding:4px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;}.bcl-active-tag{border:1px solid #b9d1bf;background:#eef4ee;color:#173f36;}.bcl-active-clear{border:0;background:transparent;color:#2e6b46;text-decoration:underline;font-weight:600;}.bcl-active-tag:focus-visible,.bcl-active-clear:focus-visible{outline:3px solid #173f36;outline-offset:2px;}",
       ".bcl-res-superseded{display:none!important;}.bcl-res-redesign{padding:18px 0 0;}.bcl-res-help{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 20px;background:#fbeee9;border:1px solid #e3b7a9;border-radius:10px;}.bcl-res-help-k{margin:0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8f4f45!important;}.bcl-res-help-row{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 auto;}.bcl-res-help-row a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid #8f4f45;border-radius:6px;color:#8f4f45!important;font-weight:600;text-decoration:none!important;background:#fffdf8;}.bcl-res-help-row a.is-911{background:#8f4f45!important;color:#fffdf8!important;}.bcl-res-help-status{font-weight:600;color:#2e6b46!important;}.bcl-res-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:10px 0 8px;}.bcl-res-group{padding:20px;border:1px solid #ddd5c3;border-radius:12px;background:#fffdf8;}.bcl-res-group-k{margin:0 0 4px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8f4f45!important;}.bcl-res-group h2{font-size:1.55rem!important;line-height:1.1!important;margin:0 0 10px!important;}.bcl-res-group ul{list-style:none;margin:0;padding:0;}.bcl-res-group li{margin:0;padding:7px 0;border-top:1px solid #ede7da;}.bcl-res-group a{color:#2e6b46!important;}@media (max-width:640px){.bcl-res-help-row a{flex:1 1 44%;justify-content:center;}}",
@@ -4271,11 +4272,11 @@ function initBclSectionJumps(doc) {
     if (!afterSec || !afterSec.parentNode) return;
     if (document.getElementById("bcl-home-rain")) return;
 
-    fetchJSON(REPO + "/data/" + RAIN.file).then(function (payload) {
+    loadRainRecord().then(function (payload) {
       var s = rainSeasonSummary(payload);
       // Both numbers must be real; the percentage is the comparison that gives
       // the total meaning, so half a card is not worth shipping.
-      if (!s || s.toDate == null || s.pctOfNormal == null) return;
+      if (!s || s.toDate == null || s.pctOfNormal == null || s.wy !== rainWaterYear(rainPacificDay())) return;
       if (document.getElementById("bcl-home-rain")) return;
 
       var note = rainRankText(s.drier, s.years, s.floor);
@@ -4283,7 +4284,7 @@ function initBclSectionJumps(doc) {
       sec.id = "bcl-home-rain";
       sec.className = "bcl-section";
       sec.innerHTML = '<div class="bcl-wrap"><a class="bcl-raincard" href="/rain">' +
-        '<span class="bcl-raincard-lab">Rainfall, water year ' + esc(String(s.wy || "")) + '</span>' +
+        '<span class="bcl-raincard-lab">Rain since October 1, water year ' + esc(String(s.wy || "")) + '</span>' +
         '<span class="bcl-raincard-val">' + esc(rainInches(s.toDate) + (s.floor ? " or more" : "")) + '</span>' +
         /* "of typical" carries no "by this date" because rainRankText already
            ends with it, and the two together read as a stutter. */
@@ -4291,7 +4292,7 @@ function initBclSectionJumps(doc) {
            meaning with the baseline (this year is 106% of the 1940-2023 median
            but only ~97% of the 1991-2020 normal), so the baseline has to be on
            the card or the headline claim is unfalsifiable. */
-        '<span class="bcl-raincard-note">' + esc(s.pctOfNormal + "% of the long-record median") +
+        '<span class="bcl-raincard-note">' + esc("Ben Lomond No. 4 through " + rainLongDate(s.through) + ". " + s.pctOfNormal + "% of the long-record median") +
         (note ? esc(", " + note) : esc(" by this date")) + '.</span>' +
         '<span class="bcl-raincard-go">See the rain tracker &rarr;</span>' +
         "</a></div>";
@@ -4933,17 +4934,40 @@ function initBclSectionJumps(doc) {
     if (t) t.textContent = text;
   }
 
+  // Bound both the response and JSON body. A stalled source must not strand a panel.
+  function statusJSON(url) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 9000);
+    return fetch(url, { cache: "no-store", signal: controller.signal }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  function recentSource(ms, minutes, now) {
+    var age = (now == null ? Date.now() : +now) - ms;
+    return Number.isFinite(ms) && age >= -300000 && age <= minutes * 60000;
+  }
+
+  function checkedAir(d, now) {
+    var c = d.current || {};
+    var at = Date.parse(c.time + "Z") - d.utc_offset_seconds * 1000;
+    if (!Number.isFinite(c.us_aqi) || c.us_aqi < 0 || !Number.isFinite(d.utc_offset_seconds) ||
+        !recentSource(at, 120, now)) throw new Error("Missing or old air estimate");
+    return { aqi: c.us_aqi, at: new Date(at).toISOString() };
+  }
+
   function fillAQI(el) {
-    fetchJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + NWS_POINT.lat + "&longitude=" + NWS_POINT.lon + "&current=us_aqi,pm2_5&timezone=America%2FLos_Angeles")
+    return statusJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + NWS_POINT.lat + "&longitude=" + NWS_POINT.lon + "&current=us_aqi,pm2_5&timezone=America%2FLos_Angeles")
       .then(function (d) {
         var c = d.current || {};
-        var cat = aqiCategory(c.us_aqi);
+        var air = checkedAir(d), cat = aqiCategory(air.aqi);
         if (cat === null) throw new Error("no aqi");
-        statusRowSet(el, "air", c.us_aqi <= 50 ? "ok" : c.us_aqi <= 150 ? "watch" : "bad", cat + " (AQI " + Math.round(c.us_aqi) + ")");
+        statusRowSet(el, "air", c.us_aqi <= 50 ? "ok" : c.us_aqi <= 150 ? "watch" : "bad", cat + " (modeled AQI " + Math.round(c.us_aqi) + ")");
         el.innerHTML =
           '<div class="bcl-name">Air quality: ' + esc(cat) + "</div>" +
-          '<div class="bcl-sub">US AQI ' + Math.round(c.us_aqi) + (c.pm2_5 != null ? " · PM2.5 " + Math.round(c.pm2_5) + ' <span style="text-transform:none">µg/m³</span>' : "") + "</div>" +
-          '<p>Modeled estimate for Boulder Creek from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, using <a href="https://confluence.ecmwf.int/spaces/CKB/pages/202173092/CAMS+Regional+European+air+quality+analysis+and+forecast+data+documentation" target="_blank" rel="noopener">Copernicus Atmosphere Monitoring Service (CAMS)</a> data. During smoke events, confirm with the <a href="https://fire.airnow.gov/" target="_blank" rel="noopener">AirNow Fire and Smoke Map</a>, which uses ground monitors.</p>' + statusRetrievedHTML();
+          '<div class="bcl-sub">US AQI ' + Math.round(c.us_aqi) + (Number.isFinite(c.pm2_5) && c.pm2_5 >= 0 ? " · PM2.5 " + Math.round(c.pm2_5) + ' <span style="text-transform:none">µg/m³</span>' : "") + "</div>" +
+          '<p>Model time ' + esc(riverTimeText(air.at)) + '. Modeled estimate for Boulder Creek from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, using <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Copernicus Atmosphere Monitoring Service (CAMS)</a> data. During smoke events, confirm with the <a href="https://fire.airnow.gov/" target="_blank" rel="noopener">AirNow Fire and Smoke Map</a>, which uses ground monitors.</p>' + statusRetrievedHTML();
       })
       .catch(function () {
         statusRowSet(el, "air", "unknown", "Not loading. Check AirNow.");
@@ -5037,13 +5061,27 @@ function initBclSectionJumps(doc) {
     });
   }
 
+  function checkedRoads(d, now) {
+    if (!d || !Array.isArray(d.data) || !d.data.length) throw new Error("Empty district feed");
+    var oldest = Infinity;
+    d.data.forEach(function (r) {
+      var l = r.lcs || {}, b = (l.location || {}).begin || {}, c = l.closure || {};
+      var at = Number((l.recordTimestamp || {}).recordEpoch) * 1000;
+      if (!b.beginCounty || !b.beginRoute || !recentSource(at, 30, now) ||
+          ["true", "false"].indexOf((c.code1097 || {}).isCode1097) < 0 ||
+          ["true", "false"].indexOf((c.code1098 || {}).isCode1098) < 0) {
+        throw new Error("Incomplete or old Caltrans records");
+      }
+      oldest = Math.min(at, oldest);
+    });
+    return new Date(oldest).toISOString();
+  }
+
   function fillCaltrans(el) {
     var ROUTES = { "SR-9": 1, "SR-236": 1, "SR-35": 1, "SR-17": 1, "SR-1": 1 };
-    return fetchJSON("https://cwwp2.dot.ca.gov/data/d5/lcs/lcsStatusD05.json")
+    return statusJSON("https://cwwp2.dot.ca.gov/data/d5/lcs/lcsStatusD05.json")
       .then(function (d) {
-        /* Only "no rows in a feed we actually parsed" may render an all-clear.
-           Any other shape has to fall through to the unavailable message. */
-        if (!d || !Array.isArray(d.data)) throw new Error("unexpected feed shape");
+        var issued = checkedRoads(d);
         var rows = d.data.map(function (r) { return r.lcs; }).filter(function (l) {
           if (!l) return false;
           var b = (l.location || {}).begin || {};
@@ -5057,14 +5095,14 @@ function initBclSectionJumps(doc) {
         var total = rows.length;
         var on9 = rows.filter(function (l) { return ((l.location || {}).begin || {}).beginRoute === "SR-9"; });
         var full9 = on9.filter(function (l) { return /full/i.test(String((l.closure || {}).typeOfClosure || "")); }).length;
-        statusRowSet(el, "hwy9", full9 ? "bad" : on9.length ? "watch" : "ok",
-          !on9.length ? "No Caltrans work reported" :
-          on9.length + (on9.length === 1 ? " work zone, " : " work zones, ") +
-          (full9 ? full9 + (full9 === 1 ? " full closure" : " full closures") : "no full closures"));
+        statusRowSet(el, "hwy9", full9 ? "bad" : on9.length ? "watch" : "info",
+          !on9.length ? "No lane work listed. Check current restrictions." :
+          on9.length + (on9.length === 1 ? " work zone" : " work zones") +
+          (full9 ? ", " + full9 + (full9 === 1 ? " full closure" : " full closures") : " in the lane closure feed"));
         rows = rows.slice(0, 6);
         var h = "";
         if (total) {
-          h = '<div class="bcl-name">Caltrans closures on state highways: ' + total + "</div>";
+          h = '<div class="bcl-name">Caltrans lane closure reports: ' + total + "</div>";
           rows.forEach(function (l) {
             var b = l.location.begin, c = l.closure;
             /* estimatedDelay is bare minutes as a string; it also arrives as
@@ -5080,35 +5118,22 @@ function initBclSectionJumps(doc) {
             h += '<div class="bcl-meta">Showing ' + rows.length + " of " + total + ". See QuickMap for the rest.</div>";
           }
         } else {
-          h = '<div class="bcl-name">No active Caltrans closures reported</div><div class="bcl-meta">Highways 1, 9, 17, 35, and 236 in Santa Cruz County, per the Caltrans lane closure feed.</div>';
+          h = '<div class="bcl-name">No matching work in the Caltrans lane closure feed</div><div class="bcl-meta">Highways 1, 9, 17, 35, and 236 in Santa Cruz County, per the Caltrans lane closure feed.</div>';
         }
+        h += '<p>Caltrans records from ' + esc(riverTimeText(issued)) + '. Work zones do not establish whether a road is passable. <a href="https://roads.dot.ca.gov/?roadnumber=9">Check Highway 9 restrictions</a>.</p>';
         h += '<p>Highways 1, 9, 17, 35, and 236 in Santa Cruz County. Highway 9 and 236 closures appear first. County roads like Bear Creek and Jamison Creek are not in this feed. Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">QuickMap</a> and the <a href="https://experience.arcgis.com/experience/09f637a4d84946edbb5aab283766c9de/" target="_blank" rel="noopener">county road dashboard</a> before you drive.</p>';
         el.innerHTML = h + statusRetrievedHTML();
         return total;
       })
       .catch(function () {
-        statusRowSet(el, "hwy9", "unknown", "Caltrans feed not loading. Check QuickMap.");
-        el.innerHTML = '<div class="bcl-name">Road closures: feed unavailable</div><p>That is not an all-clear. Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> and the <a href="https://experience.arcgis.com/experience/09f637a4d84946edbb5aab283766c9de/" target="_blank" rel="noopener">county road dashboard</a>.</p>';
+        statusRowSet(el, "hwy9", "unknown", "Unverified. Check QuickMap.");
+        el.innerHTML = '<div class="bcl-name">Road reports unavailable or out of date</div><p>That is not an all-clear. Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> and the <a href="https://experience.arcgis.com/experience/09f637a4d84946edbb5aab283766c9de/" target="_blank" rel="noopener">county road dashboard</a>.</p>';
         return null;
       });
   }
 
-  /* ---------- San Lorenzo River gauge ----------
-     USGS 11160500, SAN LORENZO R A BIG TREES CA, is the nearest real-time
-     gauge upstream of Santa Cruz and downstream of Boulder Creek (Felton, at
-     Henry Cowell). Verified 2026-07-29 against the USGS instantaneous-values
-     API: it currently reports both gage height (00065) and discharge (00060),
-     and both services send Access-Control-Allow-Origin, so the page fetches
-     them directly like the air and roads cards.
-
-     The card publishes numbers and nothing else. It does not say whether the
-     river is high, safe, or normal, and it never converts a reading into a
-     condition. The NWS flood categories come from the National Water
-     Prediction Service record for forecast point BTEC1, which carries USGS id
-     11160500, so they are quoted with attribution rather than invented; if
-     that call fails the thresholds are simply absent. A failed reading is
-     stated as unavailable, which is not an all-clear. */
-
+  /* Big Trees is downstream of Boulder Creek. Keep height and flow times
+     separate and never interpret stage as a safety verdict. */
   var RIVER = {
     site: "11160500",
     name: "San Lorenzo River at Big Trees",
@@ -5120,28 +5145,30 @@ function initBclSectionJumps(doc) {
   var RIVER_CATEGORY_ORDER = ["action", "minor", "moderate", "major"];
   var RIVER_CATEGORY_LABELS = { action: "Action", minor: "Minor flood", moderate: "Moderate flood", major: "Major flood" };
 
-  function riverReading(json) {
-    var series = ((json || {}).value || {}).timeSeries || [];
-    var out = { stage: null, flow: null, at: "", provisional: false };
-    series.forEach(function (s) {
-      var code = (((s.variable || {}).variableCode || [])[0] || {}).value;
-      var v = (((s.values || [])[0] || {}).value || [])[0];
-      if (!v || v.value == null) return;
-      var n = parseFloat(v.value);
-      if (!isFinite(n) || n <= -999998) return;
-      if (code === "00065") out.stage = n;
-      else if (code === "00060") out.flow = n;
-      else return;
-      if (v.dateTime) out.at = v.dateTime;
-      if ((v.qualifiers || []).indexOf("P") >= 0) out.provisional = true;
+  function riverReading(json, now) {
+    var out = { stage: null, flow: null, provisional: false };
+    if (!json || !Array.isArray(json.features)) return null;
+    json.features.forEach(function (f) {
+      var p = f.properties || {};
+      var key = p.parameter_code === "00065" ? "stage" : p.parameter_code === "00060" ? "flow" : "";
+      if (!key || p.monitoring_location_id !== "USGS-" + RIVER.site || p.statistic_id !== "00011" ||
+          p.unit_of_measure !== (key === "stage" ? "ft" : "ft^3/s") ||
+          !/^-?\d+(?:\.\d+)?$/.test(String(p.value)) || !Number.isFinite(+p.value) ||
+          +p.value < 0 || !recentSource(Date.parse(p.time), 1440, now)) return;
+      if (out[key] != null && Date.parse(out[key + "At"]) >= Date.parse(p.time)) return;
+      out[key] = +p.value;
+      out[key + "At"] = p.time;
+      if (p.approval_status === "Provisional") out.provisional = true;
     });
     return (out.stage == null && out.flow == null) ? null : out;
   }
 
   function riverFloodCategories(json) {
-    var cats = (((json || {}).flood || {}).categories) || {};
+    if (!json || json.usgsId !== RIVER.site || json.lid !== RIVER.lid ||
+        !json.flood || json.flood.stageUnits !== "ft") return [];
+    var cats = json.flood.categories || {};
     return RIVER_CATEGORY_ORDER.filter(function (k) {
-      return cats[k] && typeof cats[k].stage === "number";
+      return cats[k] && Number.isFinite(cats[k].stage) && cats[k].stage > 0;
     }).map(function (k) {
       return { key: k, label: RIVER_CATEGORY_LABELS[k] || k, stage: cats[k].stage };
     });
@@ -5149,14 +5176,14 @@ function initBclSectionJumps(doc) {
 
   function riverTimeText(iso) {
     var d = new Date(iso);
-    return isNaN(d.getTime()) ? "" : apClock(d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
+    return isNaN(d.getTime()) ? "" : apClock(d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }));
   }
 
   /* A gauge that stops reporting does not error, it just keeps serving its last
      observation, so the card has to say how old the number is. On 2026-08-18 the
      latest reading was from Aug 16 and nothing on the page said so. The gauge
-     normally reports every 15 to 30 minutes; anything past a day is flagged. */
-  var RIVER_STALE_HOURS = 24;
+     normally reports every 15 to 30 minutes; flag readings after two hours and omit them after a day. */
+  var RIVER_STALE_HOURS = 2;
 
   function riverAge(iso, nowOpt) {
     var d = new Date(iso);
@@ -5189,7 +5216,13 @@ function initBclSectionJumps(doc) {
     if (reading.stage != null) h += "<div><b>Gage height</b><span>" + reading.stage.toFixed(2) + " ft</span></div>";
     if (reading.flow != null) h += "<div><b>Streamflow</b><span>" + Math.round(reading.flow) + " cfs</span></div>";
     h += "</div>";
-    h += riverAgeHTML(reading.at, nowOpt);
+    if (reading.stageAt && reading.flowAt && reading.stageAt !== reading.flowAt) {
+      h += "<b>Gage height</b>" + riverAgeHTML(reading.stageAt, nowOpt) +
+        "<b>Streamflow</b>" + riverAgeHTML(reading.flowAt, nowOpt);
+    } else h += riverAgeHTML(reading.stageAt || reading.flowAt, nowOpt);
+    if (reading.stage == null || reading.flow == null) {
+      h += '<p>' + (reading.stage == null ? "Gage height" : "Streamflow") + ' unavailable.</p>';
+    }
     h += '<div class="bcl-meta">USGS gauge ' + esc(RIVER.site) +
       (reading.provisional ? ". Provisional data, subject to revision." : ".") + "</div>";
     if (cats && cats.length) {
@@ -5204,16 +5237,25 @@ function initBclSectionJumps(doc) {
 
   function fillRiver(el) {
     if (!el) return;
-    var iv = "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=" + RIVER.site + "&parameterCd=00060,00065";
-    Promise.all([
-      fetchJSON(iv),
-      /* thresholds are a bonus, never a blocker */
-      fetchJSON("https://api.water.noaa.gov/nwps/v1/gauges/" + RIVER.lid).catch(function () { return null; })
-    ]).then(function (res) {
-      var reading = riverReading(res[0]);
+    var iv = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=USGS-" + RIVER.site + "&f=json";
+    var cats = [], reading, retrieved;
+    function paint() {
+      if (!reading) return;
+      var stale = [reading.stageAt, reading.flowAt].some(function (t) { return t && riverAge(t).stale; });
+      var label = reading.stage != null ? reading.stage.toFixed(2) + " ft" : Math.round(reading.flow) + " cfs";
+      statusRowSet(el, "river", stale ? "unknown" : "info", stale ? "Older reading. Check USGS." :
+        label + " at Big Trees, " + riverTimeText(reading.stageAt || reading.flowAt));
+      el.innerHTML = riverCardHTML(reading, cats) + statusRetrievedHTML(retrieved);
+    }
+    var thresholds = statusJSON("https://api.water.noaa.gov/nwps/v1/gauges/" + RIVER.lid).then(function (d) {
+      cats = riverFloodCategories(d);
+      paint();
+    }).catch(function () { /* Thresholds are optional. */ });
+    var gauge = statusJSON(iv).then(function (d) {
+      reading = riverReading(d);
       if (!reading) throw new Error("no reading");
-      statusRowSet(el, "river", "info", [reading.stage != null ? reading.stage.toFixed(1) + " ft" : "", reading.flow != null ? Math.round(reading.flow) + " cubic ft/sec" : ""].filter(Boolean).join(", ") + " at Big Trees");
-      el.innerHTML = riverCardHTML(reading, riverFloodCategories(res[1])) + statusRetrievedHTML();
+      retrieved = new Date();
+      paint();
     }).catch(function () {
       statusRowSet(el, "river", "unknown", "Gauge not loading. Check USGS.");
       el.innerHTML = '<div class="bcl-name">River gauge: unavailable</div>' +
@@ -5221,6 +5263,7 @@ function initBclSectionJumps(doc) {
         'Check the <a href="' + RIVER.usgs + '" target="_blank" rel="noopener">USGS gauge page</a> and the ' +
         '<a href="' + RIVER.nws + '" target="_blank" rel="noopener">NWS river forecast</a>.</p>';
     });
+    return Promise.all([thresholds, gauge]);
   }
 
   function rightNowStatic() {
@@ -5369,25 +5412,39 @@ function initBclSectionJumps(doc) {
      means). alerts: NWS event names, or null when NWS could not be checked.
      roads: count of active Caltrans closures, or null when the feed failed. */
   function statusVerdictHTML(alerts, roads) {
-    var roadLine = roads == null ? "Caltrans closures could not be checked; see QuickMap."
-      : roads === 0 ? "No active Caltrans closures on nearby state highways."
-      : roads + " active Caltrans closure" + (roads === 1 ? "" : "s") + " on nearby state highways, listed below.";
+    var roadLine = roads === undefined ? "Checking the Caltrans lane closure feed." : roads == null ? "Caltrans closures could not be checked; see QuickMap."
+      : roads === 0 ? "No matching lane work listed. Check current road restrictions."
+      : roads + " Caltrans lane closure report" + (roads === 1 ? "" : "s") + " on nearby state highways. Check restrictions before driving.";
     if (alerts == null) {
       return '<div class="bcl-verdict is-unknown" role="status"><div class="bcl-verdict-mark" aria-hidden="true">?</div><div>' +
         '<div class="bcl-verdict-title">Weather alerts could not be checked.</div>' +
-        '<p>That is not an all-clear. Check <a href="https://www.cruzaware.org/">CruzAware</a> and <a href="https://www.weather.gov/mtr/">weather.gov</a>. ' + esc(roadLine) + '</p>' +
+        '<p>That is not an all-clear. Check <a href="https://www.cruzaware.org/">CruzAware</a> and <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222">weather.gov</a>. ' + esc(roadLine) + '</p>' +
         '</div></div>';
     }
     if (alerts.length) {
       return '<div class="bcl-verdict is-alert" role="alert"><div class="bcl-verdict-mark" aria-hidden="true">!</div><div>' +
         '<div class="bcl-verdict-title">' + (alerts.length === 1 ? "Weather alert in effect: " : alerts.length + " weather alerts in effect: ") + esc(alerts.join(", ")) + '</div>' +
-        '<p>Details are below and at <a href="https://www.weather.gov/mtr/">weather.gov</a>. Evacuation orders come from <a href="https://www.cruzaware.org/">CruzAware</a>. ' + esc(roadLine) + '</p>' +
+        '<p>See <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222">local NWS details</a> and <a href="https://www.cruzaware.org/">CruzAware alerts</a>. ' + esc(roadLine) + '</p>' +
         '</div></div>';
     }
-    return '<div class="bcl-verdict" role="status"><div class="bcl-verdict-mark" aria-hidden="true">&#10003;</div><div>' +
-      '<div class="bcl-verdict-title">No weather alerts for Boulder Creek right now.</div>' +
+    return '<div class="bcl-verdict is-neutral" role="status"><div class="bcl-verdict-mark" aria-hidden="true">i</div><div>' +
+      '<div class="bcl-verdict-title">NWS lists no active alerts for the downtown Boulder Creek point.</div>' +
       '<p>' + esc(roadLine) + ' Power and county roads are not tracked here; use the buttons below.</p>' +
       '</div></div>';
+  }
+
+  function checkedAlerts(d, now) {
+    var time = now == null ? Date.now() : +now;
+    if (!d || d.type !== "FeatureCollection" || !Array.isArray(d.features) ||
+        !recentSource(Date.parse(d.updated), 30, time)) throw new Error("Unverified NWS feed");
+    d.features.forEach(function (a) {
+      var p = a.properties || {};
+      if (typeof p.event !== "string" || !p.event.trim() || p.status !== "Actual" || !["Alert", "Update"].includes(p.messageType) ||
+          !(Date.parse(p.expires) > time) || (p.ends && !(Date.parse(p.ends) > time))) {
+        throw new Error("Unverified alert");
+      }
+    });
+    return d.features;
   }
 
   function initStatus(root) {
@@ -5405,7 +5462,7 @@ function initBclSectionJumps(doc) {
       '<div class="bcl-status-grid">' +
       '<div class="bcl-card bcl-aqi" id="bcl-st-air" data-kind="Air · modeled estimate"><div class="bcl-count">Checking air quality…</div></div>' +
       '<div class="bcl-card bcl-roads" id="bcl-st-roads" data-kind="Roads · Caltrans closures"><div class="bcl-count">Checking Caltrans closures…</div></div>' +
-      '<div class="bcl-card bcl-river" id="bcl-st-river" data-kind="River · current reading"><div class="bcl-count">Checking the river gauge…</div></div>' +
+      '<div class="bcl-card bcl-river" id="bcl-st-river" data-kind="River · USGS gauge"><div class="bcl-count">Checking the river gauge…</div></div>' +
       rightNowStatic() +
       "</div>" +
       '<p class="bcl-note">Each available panel shows when it was retrieved. An unavailable panel is not an all-clear.</p>' +
@@ -5416,51 +5473,85 @@ function initBclSectionJumps(doc) {
     collapseStatusGuide();
     initStatusShortcuts(root);
 
-    fillAQI(root.querySelector(".bcl-aqi"));
-    var roadsDone = fillCaltrans(root.querySelector(".bcl-roads"));
-    fillRiver(root.querySelector(".bcl-river"));
-
     var nwsRoot = root.querySelector(".bcl-nws");
-    var pt = "https://api.weather.gov/points/" + NWS_POINT.lat + "," + NWS_POINT.lon;
+    nwsRoot.innerHTML = '<div class="bcl-nws-alerts">Checking NWS alerts…</div><div class="bcl-nws-forecast">Checking the forecast…</div>';
+    var details = nwsRoot.querySelector(".bcl-nws-alerts");
+    var forecast = nwsRoot.querySelector(".bcl-nws-forecast");
+    var point = NWS_POINT.lat + "," + NWS_POINT.lon;
+    var link = '<a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222">NWS alerts and forecast for Boulder Creek</a>';
+    var host = root.closest("#bcl-mountain-status") || root;
+    var heading = host.querySelector("h1");
+    var verdict = root.querySelector(".bcl-verdict");
+    if (heading) heading.insertAdjacentElement("afterend", verdict);
+    var last = 0;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "bcl-btn bcl-refresh";
+    root.querySelector(".bcl-strows").insertAdjacentElement("afterend", button);
 
-    var verdictEl = root.querySelector(".bcl-verdict");
-    var alertNames = null;
-    Promise.all([
-      fetchJSON("https://api.weather.gov/alerts/active?point=" + NWS_POINT.lat + "," + NWS_POINT.lon),
-      fetchJSON(pt).then(function (p) { return fetchJSON(p.properties.forecast); })
-    ]).then(function (res) {
-      if (!res[0] || !Array.isArray(res[0].features) || !res[1] || !res[1].properties || !Array.isArray(res[1].properties.periods) || !res[1].properties.periods.length) throw new Error('Incomplete NWS response');
-      var alerts = res[0].features;
-      alertNames = alerts.map(function (a) { return String((a.properties || {}).event || "Weather alert"); });
-      var p0 = res[1].properties.periods[0] || {};
-      statusRowSet(nwsRoot, "weather", alerts.length ? "bad" : "ok",
-        alerts.length ? alertNames.join(", ") : "No alerts. " + (p0.name ? p0.name.charAt(0) + p0.name.slice(1).toLowerCase() + ": " : "") + (p0.shortForecast ? p0.shortForecast.charAt(0) + p0.shortForecast.slice(1).toLowerCase() : "") + (p0.temperature != null ? ", " + p0.temperature + "°" : ""));
-      var periods = res[1].properties.periods.slice(0, 4);
-      var h = "";
-      if (alerts.length) {
-        h += alerts.map(function (a) {
-          var p = a.properties || {};
-          return '<div class="bcl-alert"><strong>' + esc(p.event || "Weather alert") + "</strong>: " + esc(p.headline || "") +
-            ' <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Details at weather.gov</a></div>';
-        }).join("");
-      } else {
-        h += '<div class="bcl-count">No active NWS alerts for this point · checked ' + esc(apClock(new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))) + "</div>";
+    // Keep the previous, timestamped snapshot visible while rechecking.
+    // Alert availability never depends on the forecast or highway feeds.
+    function refresh() {
+      if (!root.isConnected || button.disabled) return;
+      last = Date.now();
+      button.disabled = true;
+      button.textContent = "Checking sources…";
+      var names, roads, checked;
+      function banner() {
+        var el = host.querySelector(".bcl-verdict");
+        if (el && names !== undefined) el.outerHTML = statusVerdictHTML(names, roads);
       }
-      if (periods.length) {
-        h += '<h3>Forecast (NWS)</h3><div class="bcl-forecast-grid">' + periods.map(function (p) {
-          return '<div class="bcl-card"><div class="bcl-name">' + esc(p.name) + "</div><p>" + esc(p.detailedForecast || p.shortForecast || "") + "</p></div>";
-        }).join("") + "</div>";
-      }
-      h += '<div class="bcl-note">Source: <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">National Weather Service</a>, retrieved when you loaded this page. If anything here looks stale, trust the official page.</div>';
-      nwsRoot.innerHTML = h + statusRetrievedHTML();
-    }).catch(function () {
-      statusRowSet(nwsRoot, "weather", "unknown", "NWS not loading. Check weather.gov.");
-      unavailable(nwsRoot, "Live weather data", "Use the official sources below.");
-    }).then(function () {
-      return Promise.resolve(roadsDone).catch(function () { return null; });
-    }).then(function (roads) {
-      if (verdictEl && verdictEl.parentNode) verdictEl.outerHTML = statusVerdictHTML(alertNames, roads == null ? null : roads);
-    });
+      var roadCheck = fillCaltrans(root.querySelector(".bcl-roads")).then(function (n) {
+        roads = n;
+        banner();
+      });
+      var alertCheck = statusJSON("https://api.weather.gov/alerts/active?point=" + point).then(function (d) {
+        var alerts = checkedAlerts(d);
+        names = alerts.map(function (a) { return a.properties.event; });
+        checked = new Date();
+        statusRowSet(nwsRoot, "weather", names.length ? "bad" : "info",
+          (names.length ? names.join(", ") : "No NWS alerts listed for this point") + " · " + riverTimeText(checked));
+        details.innerHTML = alerts.map(function (a) {
+          var p = a.properties;
+          return '<div class="bcl-alert"><strong>' + esc(p.event) + '</strong> ' + esc(p.headline || "") + '</div>';
+        }).join("") + '<p>' + link + '</p>' + statusRetrievedHTML(checked);
+        banner();
+      }).catch(function () {
+        names = null;
+        statusRowSet(nwsRoot, "weather", "unknown", "Alerts unverified. Check NWS.");
+        details.innerHTML = '<p>Alerts unavailable or out of date. Check ' + link + '.</p>';
+        banner();
+      });
+      var forecastCheck = statusJSON("https://api.weather.gov/points/" + point).then(function (p) {
+        if (!/^https:\/\/api\.weather\.gov\/gridpoints\/MTR\//.test(p.properties.forecast)) throw new Error("Unexpected NWS grid");
+        return statusJSON(p.properties.forecast);
+      }).then(function (d) {
+        var p = d.properties, periods = p.periods.slice(0, 4);
+        if (!recentSource(Date.parse(p.updateTime), 720) || !periods.length ||
+            !(Date.parse(periods[0].endTime) > Date.now())) throw new Error("Old forecast");
+        forecast.innerHTML = '<h3>Forecast (NWS)</h3><div class="bcl-forecast-grid">' +
+          periods.map(function (v) {
+            if (!v.name || !(v.detailedForecast || v.shortForecast)) throw new Error("Incomplete forecast");
+            return '<div class="bcl-card"><div class="bcl-name">' + esc(v.name) + "</div><p>" +
+              esc(v.detailedForecast || v.shortForecast) + "</p></div>";
+          }).join("") + "</div><p>Forecast updated " + esc(riverTimeText(p.updateTime)) + ".</p>" + statusRetrievedHTML();
+      }).catch(function () { forecast.innerHTML = '<p>Forecast unavailable or out of date. Check ' + link + '.</p>'; });
+      Promise.allSettled([alertCheck, roadCheck, forecastCheck, fillAQI(root.querySelector(".bcl-aqi")),
+        fillRiver(root.querySelector(".bcl-river"))]).then(function () {
+        button.textContent = "Refresh conditions";
+        button.disabled = false;
+      });
+    }
+    button.addEventListener("click", refresh);
+    function resume() {
+      if (!root.isConnected) {
+        clearInterval(timer);
+        document.removeEventListener("visibilitychange", resume);
+      } else if (!document.hidden && Date.now() - last >= 300000) refresh();
+    }
+    var timer = setInterval(resume, 30000);
+    document.addEventListener("visibilitychange", resume);
+    refresh();
   }
 
   /* ---------- SLV rain and water year tracker ----------
@@ -5496,7 +5587,7 @@ function initBclSectionJumps(doc) {
     file: "rain.json",
     article: "/around-town/twenty-years-of-rain-san-lorenzo-valley",
     status: "/mountain-status",
-    nws: "https://www.weather.gov/mtr/",
+    nws: "https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222",
     acis: "https://www.rcc-acis.org/",
     hue: "#2a7d55",
     surface: "#fffdf8",
@@ -5570,6 +5661,57 @@ function initBclSectionJumps(doc) {
   /* What the reader is told about how current the record is. Two separate
      clocks, because they fail separately: the station can stop reporting while
      the file rebuilds fine, and the file can go stale while the station reports. */
+  function checkedRain(d, today) {
+    var c = (d || {}).current || {};
+    var through = c.through;
+    if (!d || !d.station || d.station.id !== "USC00040673" || !d.band || !d.totals ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(through) || !Number.isFinite(Date.parse(through)) ||
+        new Date(through).toISOString().slice(0, 10) !== through || (today && through > today) ||
+        !Number.isFinite(c.to_date) || c.to_date < 0 || rainWaterYear(through) !== c.wy ||
+        !Array.isArray(c.cumulative) || c.day_index !== rainWaterYearDay(through) ||
+        c.cumulative[c.day_index - 1] !== c.to_date || !Array.isArray(d.band.p50) ||
+        d.band.p50.length !== 365 || d.band.p50[c.day_index - 1] !== c.normal_to_date || !Array.isArray(c.gaps) ||
+        c.missing_days !== c.gaps.length || !Number.isFinite(Date.parse(d.generated_at)) ||
+        !d.updated || d.updated < through || (today && d.updated > today)) throw new Error("Invalid rain record");
+    return d;
+  }
+
+  function loadRainRecord() {
+    var today = rainPacificDay();
+    function read(url) {
+      return statusJSON(url).then(function (d) { return checkedRain(d, today); });
+    }
+    var origin = "https://raw.githubusercontent.com/gaughanadrienne-gif/bcl-site-assets/main/data/" + RAIN.file;
+    return read(REPO + "/data/" + RAIN.file).then(function (d) {
+      if (!today || d.updated === today) return d;
+      return read(origin).then(function (fresh) {
+        return fresh.current.through >= d.current.through &&
+          Date.parse(fresh.generated_at) > Date.parse(d.generated_at) ? fresh : d;
+      }).catch(function () { return d; });
+    }, function () { return read(origin); });
+  }
+
+  // Show a newer daily observation separately. Only the checked daily/monthly
+  // build can change the totals, storm boundaries, rankings and chart.
+  function newerDaily(d, day) {
+    if (!d || !d.meta || d.meta.uid !== 2629 || !Array.isArray(d.data) || d.data.length !== 1) return "";
+    var row = d.data[0];
+    if (!Array.isArray(row) || row[0] !== day) return "";
+    if (row[1] === "T") return "a trace of rain";
+    return /^\d+(?:\.\d{1,2})?$/.test(String(row[1])) ? rainInches(+row[1]) : "";
+  }
+
+  function showDaily(root, current, today) {
+    if (!today || today <= current.through || rainWaterYear(today) !== current.wy) return;
+    statusJSON("https://data.rcc-acis.org/StnData?sid=USC00040673&sdate=" + today +
+      "&edate=" + today + "&elems=pcpn&output=json").then(function (d) {
+      var amount = newerDaily(d, today);
+      var box = root.querySelector(".bcl-rain-daily");
+      if (amount && box) box.textContent = "Ben Lomond No. 4 reported " + amount + " for " + rainLongDate(today) +
+        ". The charts and totals through " + rainLongDate(current.through) + " exclude this newer reading.";
+    }).catch(function () { /* Keep the dated history and its delay notice. */ });
+  }
+
   function rainFreshness(payload, today) {
     var current = (payload || {}).current || {};
     var obsAge = current.through ? dayAge(current.through, today) : null;
@@ -5588,7 +5730,7 @@ function initBclSectionJumps(doc) {
     var station = (payload || {}).station || {};
     var h = '<div class="bcl-count">';
     if (f.through) {
-      h += "LAST READING AT THE GAUGE " + esc(rainLongDate(f.through).toUpperCase());
+      h += "GAUGE READINGS INCLUDED THROUGH " + esc(rainLongDate(f.through).toUpperCase());
       if (f.knownToday && f.observationAge != null) {
         h += " · " + esc(rainAgeWords(f.observationAge).toUpperCase());
       }
@@ -5599,6 +5741,10 @@ function initBclSectionJumps(doc) {
       h += " · RECORD REBUILT " + esc(rainLongDate(payload.updated).toUpperCase());
     }
     h += "</div>";
+    if (f.through && today && f.through < today) {
+      h += '<p class="bcl-note bcl-rain-daily" role="status">This daily record excludes rain after ' +
+        esc(rainLongDate(f.through)) + '. New readings can arrive after the daily update.</p>';
+    }
     if (f.behind || !f.through) {
       h += '<div class="bcl-note"><strong>The gauge record is behind.</strong> ' +
         "Ben Lomond No. 4 is a once-a-day cooperative gauge and its readings reach NOAA on a delay, " +
@@ -5623,7 +5769,8 @@ function initBclSectionJumps(doc) {
     var gaps = (current || {}).gaps || [];
     var n = (current || {}).missing_days || 0;
     if (!n) {
-      return "Every day of this water year has a reading, so the season total is a complete total.";
+      if (current.accumulated_days) return "Multi-day totals are included. Rainfall on individual days may be unknown.";
+      return "No missing daily readings through " + rainLongDate(current.through) + ".";
     }
     var wet = (current || {}).wet_season_gaps || 0;
     var s = n === 1 ? "One day" : n + " days";
@@ -5632,7 +5779,7 @@ function initBclSectionJumps(doc) {
       "the true figure is at least that much.";
     if (wet === 0) {
       note += " All of the gaps fall outside the wet half of the year, October through March, " +
-        "which is when nearly all of the valley's rain arrives, so the undercount is small.";
+        "which is when nearly all of the valley's rain arrives, but the amount missed is unknown.";
     } else {
       note += " " + (wet === 1 ? "One gap falls" : wet + " of the gaps fall") +
         " inside the wet season, October through March, when a single missed day can cost inches.";
@@ -5816,9 +5963,10 @@ function initBclSectionJumps(doc) {
          hover script. Native <title> works for mouse users and is exposed to
          assistive tech; the month table below carries the same numbers. */
       var seasonEnd = Math.min(m.end, series.length);
-      var tip = m.label + ": season total " +
+      var partial = seasonEnd >= m.start && seasonEnd < m.end;
+      var tip = (partial ? "Through " + rainLongDate(current.through) : m.label) + ": season total " +
         (seasonEnd >= m.start && series.length >= m.start ? rainInches(series[seasonEnd - 1]) : "no reading yet") +
-        ", median " + rainInches(p50[m.end - 1]) + " by the end of the month";
+        ", median " + rainInches(p50[(partial ? seasonEnd : m.end) - 1]) + (partial ? " through the same date" : " by the end of the month");
       p.push('<rect x="' + X(m.start).toFixed(1) + '" y="' + T + '" width="' + (X(m.end) - X(m.start) || 1).toFixed(1) +
         '" height="' + PH + '" fill="transparent"><title>' + esc(tip) + "</title></rect>");
     });
@@ -5854,18 +6002,19 @@ function initBclSectionJumps(doc) {
     var rows = rainMonthStarts().map(function (m) {
       var haveStart = series.length >= m.start;
       var end = Math.min(m.end, series.length);
+      var partial = haveStart && end < m.end;
       var before = m.start > 1 ? (series.length >= m.start - 1 ? series[m.start - 2] : null) : 0;
       var monthTotal = (haveStart && before != null) ? Math.round((series[end - 1] - before) * 100) / 100 : null;
-      return "<tr><th scope=\"row\">" + esc(m.label) + "</th><td>" +
+      return "<tr><th scope=\"row\">" + esc(partial ? "Through " + rainLongDate(current.through) : m.label) + "</th><td>" +
         (monthTotal == null ? "no reading yet" : esc(rainInches(monthTotal))) + "</td><td>" +
         (haveStart ? esc(rainInches(series[end - 1])) : "no reading yet") + "</td><td>" +
-        esc(rainInches(p50[m.end - 1])) + "</td></tr>";
+        esc(rainInches(p50[(haveStart ? end : m.end) - 1])) + "</td></tr>";
     }).join("");
     return '<details class="bcl-rain-details"><summary>Month by month, as a table</summary>' +
       '<table class="bcl-rain-table"><caption>Water year ' + esc(current.wy || "") +
       ' at the Ben Lomond No. 4 gauge, against the median of the reportable years.</caption><thead><tr>' +
       "<th scope=\"col\">Month</th><th scope=\"col\">Rain that month</th>" +
-      "<th scope=\"col\">Season total by month end</th><th scope=\"col\">Typical season total by month end</th>" +
+      "<th scope=\"col\">Season total</th><th scope=\"col\">Median to the same date</th>" +
       "</tr></thead><tbody>" + rows + "</tbody></table></details>";
   }
 
@@ -6067,8 +6216,11 @@ function initBclSectionJumps(doc) {
       rows.map(function (s) {
         var when = s.start === s.end ? rainLongDate(s.start)
           : rainLongDate(s.start) + " to " + rainLongDate(s.end);
-        return "<tr><th scope=\"row\">" + esc(when) + (s.incomplete
-          ? ' <span class="bcl-rain-flag">gap alongside, total incomplete</span>' : "") +
+        var atEdge = s.end === current.through;
+        var marker = s.incomplete && (!atEdge || current.missing_days)
+          ? "gap alongside, total incomplete" : atEdge ? "may continue after this reading" : "";
+        return "<tr><th scope=\"row\">" + esc(when) + (marker
+          ? ' <span class="bcl-rain-flag">' + marker + '</span>' : "") +
           "</th><td>" + esc(s.days) + "</td><td>" + esc(Number(s.inches).toFixed(2)) +
           "</td><td>" + esc(Number(s.wettest_day).toFixed(2)) + "</td></tr>";
       }).join("") + "</tbody></table>";
@@ -6142,13 +6294,13 @@ function initBclSectionJumps(doc) {
   function rainHeroHTML() {
     return '<header class="bcl-rain-hero"><p class="bcl-kicker">San Lorenzo Valley rain tracker</p>' +
       "<h1>How much rain has the valley actually had?</h1>" +
-      '<p class="bcl-hero-lede">Season-to-date rainfall at the valley&rsquo;s longest gauge, drawn against the ' +
-      "record behind it. Water year totals, storm totals, and the wettest and driest years on record.</p></header>";
+      '<p class="bcl-hero-lede">Daily rain at Ben Lomond No. 4, about five miles down the valley from Boulder Creek. Compare this season with the ' +
+      "historical median, past water years and individual storms.</p></header>";
   }
 
   function initRain(root) {
     root.innerHTML = '<div class="bcl-count">Loading the rainfall record…</div>';
-    fetchJSON(REPO + "/data/" + RAIN.file).then(function (payload) {
+    loadRainRecord().then(function (payload) {
       if (!payload || !payload.current || !payload.band || !payload.totals) {
         throw new Error("unexpected shape");
       }
@@ -6173,6 +6325,7 @@ function initBclSectionJumps(doc) {
         '<section class="bcl-rain-sec">' + rainMethodHTML(payload) + "</section>" +
         '<div class="bcl-note">One rain gauge\'s history. Not a forecast or an alert. For roads, air and official alerts, use <a href="' + RAIN.status + '">Mountain Status</a>.</div>';
 
+      showDaily(root, payload.current, today);
       root.querySelector("#bcl-rain-season").innerHTML = rainSeasonChart(payload);
       initShare();
       initBclSectionJumps();
@@ -6271,13 +6424,13 @@ function initBclSectionJumps(doc) {
         var words = sentence((now || p0).shortForecast);
         var trail = p0 ? (p0.isDaytime ? "high " : "low ") + esc(String(p0.temperature)) : "";
         setTile(wx, esc(String(temp)) + "°", esc(words) + (words && trail ? ", " : "") + trail || "Weather");
-      }).catch(function () { setTile(wx, '<a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Forecast</a>', "Weather"); });
+      }).catch(function () { setTile(wx, '<a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222" target="_blank" rel="noopener">Forecast</a>', "Weather"); });
 
     /* Active NWS alerts for the Boulder Creek point. An empty list is an explicit
        "none active as of <time>", and a failed fetch is never rendered as all-clear. */
-    fetchJSON("https://api.weather.gov/alerts/active?point=" + NWS_POINT.lat + "," + NWS_POINT.lon)
+    statusJSON("https://api.weather.gov/alerts/active?point=" + NWS_POINT.lat + "," + NWS_POINT.lon)
       .then(function (d) {
-        var feats = d.features || [];
+        var feats = checkedAlerts(d);
         if (!feats.length) {
           setTile(alt, "None", "Weather alerts");
           alt.title = "No active National Weather Service alerts for Boulder Creek, checked " + apClock(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }));
@@ -6288,17 +6441,17 @@ function initBclSectionJumps(doc) {
         al.innerHTML = feats.slice(0, 3).map(function (a) {
           var p = a.properties || {};
           return '<div class="bcl-alert"><strong>' + esc(p.event || "Weather alert") + "</strong> " + esc(p.headline || "") +
-            ' <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Details at weather.gov</a></div>';
+            ' <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222" target="_blank" rel="noopener">Details at weather.gov</a></div>';
         }).join("");
       })
       .catch(function () {
         /* never an all-clear when the check failed */
-        setTile(alt, "Unknown", 'Not loading. <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">Check weather.gov</a>');
+        setTile(alt, "Unknown", 'Not loading. <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222" target="_blank" rel="noopener">Check weather.gov</a>');
       });
 
-    fetchJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + NWS_POINT.lat + "&longitude=" + NWS_POINT.lon + "&current=us_aqi&timezone=America%2FLos_Angeles")
+    statusJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + NWS_POINT.lat + "&longitude=" + NWS_POINT.lon + "&current=us_aqi&timezone=America%2FLos_Angeles")
       .then(function (d) {
-        var v = (d.current || {}).us_aqi;
+        var v = checkedAir(d).aqi;
         var cat = aqiCategory(v);
         if (cat === null) throw new Error("no aqi");
         setTile(air, esc(cat), "Air quality, AQI " + Math.round(v), v > 100 ? "alert" : "");
@@ -7582,26 +7735,9 @@ function initBclSectionJumps(doc) {
       if (hrefs.indexOf(h) >= 0) card.classList.add("bcl-batch-hidden");
     });
   }
-  function cHomeRain() {
-    var card = document.querySelector("#bcl-home-rain .bcl-raincard");
-    if (!card || card.getAttribute("data-c")) return;
-    var lab = card.querySelector(".bcl-raincard-lab"), note = card.querySelector(".bcl-raincard-note");
-    if (lab) lab.textContent = "Rain since October 1, Ben Lomond gauge";
-    if (note) {
-      var t = note.textContent || "";
-      var pct = /(\d+)% of the long-record median/.exec(t);
-      var rank = /wetter than (\d+) of (\d+) years/.exec(t);
-      var gap = /Incomplete observations/i.test(t);
-      var out = pct ? pct[1] + "% of the usual amount for this point in the season." : "";
-      if (rank) out += " Wetter than " + rank[1] + " of the last " + rank[2] + " years so far.";
-      if (gap) out += " The gauge missed some days, so the real total is likely a little higher.";
-      if (out) note.textContent = out.trim();
-    }
-    card.setAttribute("data-c", "1");
-  }
   function initBatchCHome() {
     if (!document.getElementById("bcl-home")) return;
-    var run = function () { cHomeOrder(); cHomeDedupe(); cHomeRain(); };
+    var run = function () { cHomeOrder(); cHomeDedupe(); };
     run();
     [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(run, ms); });
     var home = document.getElementById("bcl-home");
@@ -7610,7 +7746,7 @@ function initBclSectionJumps(doc) {
       new MutationObserver(function () {
         if (busy) return;
         busy = true;
-        setTimeout(function () { busy = false; cHomeOrder(); cHomeDedupe(); cHomeRain(); }, 50);
+        setTimeout(function () { busy = false; cHomeOrder(); cHomeDedupe(); }, 50);
       }).observe(home, { childList: true });
       var pets = document.getElementById("bcl-missing-pets");
       if (pets) new MutationObserver(function () { cHomeOrder(); }).observe(pets, { attributes: true, attributeFilter: ["class"], childList: true });
@@ -7782,7 +7918,7 @@ function initBclSectionJumps(doc) {
     else boot();
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { fmtPhone: fmtPhone, fmtHours: fmtHours, clockWords: clockWords, sortCaltrans: sortCaltrans, caltransSchedule: caltransSchedule, statusRetrievedHTML: statusRetrievedHTML, fillAQI: fillAQI, fillCaltrans: fillCaltrans, fillRiver: fillRiver, monthYear: monthYear, updatedSuffix: updatedSuffix, todayKey: todayKey, dayAge: dayAge, parseHours: parseHours, isOpenAt: isOpenAt, listingOpenState: listingOpenState, openNowHoliday: openNowHoliday, hoursWindow: hoursWindow, pacificClock: pacificClock, listingCard: listingCard, jobHourlyEquivalent: jobHourlyEquivalent, jobDateKey: jobDateKey, jobPostedWithin: jobPostedWithin, jobEmployers: jobEmployers, PAY_BANDS: PAY_BANDS, icsForEvent: icsForEvent, icsFileName: icsFileName, eventInRange: eventInRange, eventMatchesQuery: eventMatchesQuery, eventCard: eventCard, evIsOngoing: evIsOngoing, evThroughChip: evThroughChip, riverReading: riverReading, riverFloodCategories: riverFloodCategories, riverCardHTML: riverCardHTML, riverAge: riverAge, riverAgeHTML: riverAgeHTML, RIVER_STALE_HOURS: RIVER_STALE_HOURS, caltransCardKey: caltransCardKey, dedupeCaltrans: dedupeCaltrans, statusVerdictHTML: statusVerdictHTML, articleDateFromLD: articleDateFromLD, articleDateText: articleDateText, articleCheckedText: articleCheckedText, downloadNameFromHref: downloadNameFromHref, track: track, trackText: trackText, isDateLike: isDateLike, setHeaderMenuA11y: setHeaderMenuA11y, headerMenuFocusables: headerMenuFocusables, containHeaderMenuTab: containHeaderMenuTab, articleMenuJumpLabel: articleMenuJumpLabel, RIVER: RIVER, RAIN: RAIN, RAIN_WY_DAYS: RAIN_WY_DAYS, rainMonthStarts: rainMonthStarts, rainWaterYear: rainWaterYear, rainWaterYearDay: rainWaterYearDay, rainPacificDay: rainPacificDay, rainFreshness: rainFreshness, rainFreshnessHTML: rainFreshnessHTML, rainGapNote: rainGapNote, rainSeasonSummary: rainSeasonSummary, rainRankText: rainRankText, rainSkewNote: rainSkewNote, rainStatsHTML: rainStatsHTML, rainNiceMax: rainNiceMax, rainSeasonChart: rainSeasonChart, rainSeasonLegendHTML: rainSeasonLegendHTML, rainMonthTable: rainMonthTable, rainTotalsChart: rainTotalsChart, rainYearLookup: rainYearLookup, rainOrdinal: rainOrdinal, rainLookupMessage: rainLookupMessage, rainExtremesHTML: rainExtremesHTML, rainStormsHTML: rainStormsHTML, rainControlsHTML: rainControlsHTML, rainMethodHTML: rainMethodHTML, rainHeroHTML: rainHeroHTML, rentalResourcesHTML: rentalResourcesHTML, RENTAL_RESOURCES: RENTAL_RESOURCES, rainLongDate: rainLongDate, rainAgeWords: rainAgeWords, rainInches: rainInches, isLocal: isLocal, localityRank: localityRank, arrangeListings: arrangeListings, listingBadge: listingBadge, badgeIsBoulderCreek: badgeIsBoulderCreek, servesBoulderCreek: servesBoulderCreek, showsServesBoulderCreek: showsServesBoulderCreek, directionsUrl: directionsUrl, SLV_LOCALITIES: SLV_LOCALITIES, orderedCategoryNames: orderedCategoryNames, groupLabelOf: groupLabelOf, buildDirectoryHTML: buildDirectoryHTML, buildCategoryOptions: buildCategoryOptions, buildGroupChips: buildGroupChips, groupBucketOf: groupBucketOf, orderedGroupNames: orderedGroupNames, buildCategoryStrip: buildCategoryStrip, categoryDescriptionFor: categoryDescriptionFor, categoryPathOf: categoryPathOf, CAP_EXEMPT: CAP_EXEMPT, jobTab: jobTab, filterJobs: filterJobs, jobSalaryText: jobSalaryText, jobCard: jobCard, jobAreaLabel: jobAreaLabel, JOB_VALLEY_TOWNS: JOB_VALLEY_TOWNS, jobPostedLine: jobPostedLine, JOB_DATE_MAX_AGE_DAYS: JOB_DATE_MAX_AGE_DAYS, filterRentals: filterRentals, rentalCard: rentalCard, articleSlugFromPath: articleSlugFromPath, ARTICLE_META_FILE: ARTICLE_META_FILE, pageHeadingForPath: pageHeadingForPath, nextEvents: nextEvents, homeBoardEvents: homeBoardEvents, evHasEnded: evHasEnded, homeJobs: homeJobs, homeRentals: homeRentals, homeEventRow: homeEventRow, homeJobRow: homeJobRow, homeRentalRow: homeRentalRow, spotlightWeekStart: spotlightWeekStart, spotlightWeeksApart: spotlightWeeksApart, SPOTLIGHT_MAX_AGE_DAYS: SPOTLIGHT_MAX_AGE_DAYS, spotlightRowIsUsable: spotlightRowIsUsable, spotlightPick: spotlightPick, spotlightItemIsUsable: spotlightItemIsUsable, spotlightCardHTML: spotlightCardHTML, initHomeSpotlight: initHomeSpotlight, residentsGroupsHTML: residentsGroupsHTML, residentsHelpHTML: residentsHelpHTML, RES_GROUPS: RES_GROUPS, homeDailyOrder: homeDailyOrder, SPOTLIGHT_FILE: SPOTLIGHT_FILE, SPOTLIGHT_WEEK_DOW: SPOTLIGHT_WEEK_DOW, pickRelatedArticles: pickRelatedArticles, articleCardHTML: articleCardHTML, searchTerms: searchTerms, scoreRecord: scoreRecord, searchRecords: searchRecords, groupHits: groupHits, toolSearchHref: toolSearchHref, toolSearchState: toolSearchState, toolSearchEmptyMessage: toolSearchEmptyMessage, claimToolRoot: claimToolRoot, SEARCH_ORDER: SEARCH_ORDER, shareCleanTitle: shareCleanTitle, shareCanonicalUrl: shareCanonicalUrl, shareLinks: shareLinks, shareBarHTML: shareBarHTML, initShare: initShare };
+    module.exports = { fmtPhone: fmtPhone, fmtHours: fmtHours, clockWords: clockWords, sortCaltrans: sortCaltrans, caltransSchedule: caltransSchedule, statusRetrievedHTML: statusRetrievedHTML, fillAQI: fillAQI, fillCaltrans: fillCaltrans, fillRiver: fillRiver, monthYear: monthYear, updatedSuffix: updatedSuffix, todayKey: todayKey, dayAge: dayAge, parseHours: parseHours, isOpenAt: isOpenAt, listingOpenState: listingOpenState, openNowHoliday: openNowHoliday, hoursWindow: hoursWindow, pacificClock: pacificClock, listingCard: listingCard, jobHourlyEquivalent: jobHourlyEquivalent, jobDateKey: jobDateKey, jobPostedWithin: jobPostedWithin, jobEmployers: jobEmployers, PAY_BANDS: PAY_BANDS, icsForEvent: icsForEvent, icsFileName: icsFileName, eventInRange: eventInRange, eventMatchesQuery: eventMatchesQuery, eventCard: eventCard, evIsOngoing: evIsOngoing, evThroughChip: evThroughChip, riverReading: riverReading, riverFloodCategories: riverFloodCategories, riverCardHTML: riverCardHTML, riverAge: riverAge, riverAgeHTML: riverAgeHTML, RIVER_STALE_HOURS: RIVER_STALE_HOURS, caltransCardKey: caltransCardKey, dedupeCaltrans: dedupeCaltrans, checkedRoads: checkedRoads, checkedAlerts: checkedAlerts, checkedAir: checkedAir, checkedRain: checkedRain, newerDaily: newerDaily, statusVerdictHTML: statusVerdictHTML, articleDateFromLD: articleDateFromLD, articleDateText: articleDateText, articleCheckedText: articleCheckedText, downloadNameFromHref: downloadNameFromHref, track: track, trackText: trackText, isDateLike: isDateLike, setHeaderMenuA11y: setHeaderMenuA11y, headerMenuFocusables: headerMenuFocusables, containHeaderMenuTab: containHeaderMenuTab, articleMenuJumpLabel: articleMenuJumpLabel, RIVER: RIVER, RAIN: RAIN, RAIN_WY_DAYS: RAIN_WY_DAYS, rainMonthStarts: rainMonthStarts, rainWaterYear: rainWaterYear, rainWaterYearDay: rainWaterYearDay, rainPacificDay: rainPacificDay, rainFreshness: rainFreshness, rainFreshnessHTML: rainFreshnessHTML, rainGapNote: rainGapNote, rainSeasonSummary: rainSeasonSummary, rainRankText: rainRankText, rainSkewNote: rainSkewNote, rainStatsHTML: rainStatsHTML, rainNiceMax: rainNiceMax, rainSeasonChart: rainSeasonChart, rainSeasonLegendHTML: rainSeasonLegendHTML, rainMonthTable: rainMonthTable, rainTotalsChart: rainTotalsChart, rainYearLookup: rainYearLookup, rainOrdinal: rainOrdinal, rainLookupMessage: rainLookupMessage, rainExtremesHTML: rainExtremesHTML, rainStormsHTML: rainStormsHTML, rainControlsHTML: rainControlsHTML, rainMethodHTML: rainMethodHTML, rainHeroHTML: rainHeroHTML, rentalResourcesHTML: rentalResourcesHTML, RENTAL_RESOURCES: RENTAL_RESOURCES, rainLongDate: rainLongDate, rainAgeWords: rainAgeWords, rainInches: rainInches, isLocal: isLocal, localityRank: localityRank, arrangeListings: arrangeListings, listingBadge: listingBadge, badgeIsBoulderCreek: badgeIsBoulderCreek, servesBoulderCreek: servesBoulderCreek, showsServesBoulderCreek: showsServesBoulderCreek, directionsUrl: directionsUrl, SLV_LOCALITIES: SLV_LOCALITIES, orderedCategoryNames: orderedCategoryNames, groupLabelOf: groupLabelOf, buildDirectoryHTML: buildDirectoryHTML, buildCategoryOptions: buildCategoryOptions, buildGroupChips: buildGroupChips, groupBucketOf: groupBucketOf, orderedGroupNames: orderedGroupNames, buildCategoryStrip: buildCategoryStrip, categoryDescriptionFor: categoryDescriptionFor, categoryPathOf: categoryPathOf, CAP_EXEMPT: CAP_EXEMPT, jobTab: jobTab, filterJobs: filterJobs, jobSalaryText: jobSalaryText, jobCard: jobCard, jobAreaLabel: jobAreaLabel, JOB_VALLEY_TOWNS: JOB_VALLEY_TOWNS, jobPostedLine: jobPostedLine, JOB_DATE_MAX_AGE_DAYS: JOB_DATE_MAX_AGE_DAYS, filterRentals: filterRentals, rentalCard: rentalCard, articleSlugFromPath: articleSlugFromPath, ARTICLE_META_FILE: ARTICLE_META_FILE, pageHeadingForPath: pageHeadingForPath, nextEvents: nextEvents, homeBoardEvents: homeBoardEvents, evHasEnded: evHasEnded, homeJobs: homeJobs, homeRentals: homeRentals, homeEventRow: homeEventRow, homeJobRow: homeJobRow, homeRentalRow: homeRentalRow, spotlightWeekStart: spotlightWeekStart, spotlightWeeksApart: spotlightWeeksApart, SPOTLIGHT_MAX_AGE_DAYS: SPOTLIGHT_MAX_AGE_DAYS, spotlightRowIsUsable: spotlightRowIsUsable, spotlightPick: spotlightPick, spotlightItemIsUsable: spotlightItemIsUsable, spotlightCardHTML: spotlightCardHTML, initHomeSpotlight: initHomeSpotlight, residentsGroupsHTML: residentsGroupsHTML, residentsHelpHTML: residentsHelpHTML, RES_GROUPS: RES_GROUPS, homeDailyOrder: homeDailyOrder, SPOTLIGHT_FILE: SPOTLIGHT_FILE, SPOTLIGHT_WEEK_DOW: SPOTLIGHT_WEEK_DOW, pickRelatedArticles: pickRelatedArticles, articleCardHTML: articleCardHTML, searchTerms: searchTerms, scoreRecord: scoreRecord, searchRecords: searchRecords, groupHits: groupHits, toolSearchHref: toolSearchHref, toolSearchState: toolSearchState, toolSearchEmptyMessage: toolSearchEmptyMessage, claimToolRoot: claimToolRoot, SEARCH_ORDER: SEARCH_ORDER, shareCleanTitle: shareCleanTitle, shareCanonicalUrl: shareCanonicalUrl, shareLinks: shareLinks, shareBarHTML: shareBarHTML, initShare: initShare };
     module.exports.openResidentsTarget = openResidentsTarget;
     module.exports.fetchJSON = fetchJSON;
     module.exports.isWithdrawnHangout = isWithdrawnHangout;

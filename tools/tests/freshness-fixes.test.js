@@ -105,7 +105,7 @@ test("a reading with no timestamp says its age is unknown rather than nothing", 
 
 test("the whole river card carries the age", () => {
   const html = T.riverCardHTML(
-    { stage: 1.42, flow: 12, at: "2026-08-16T09:00:00-07:00", provisional: true },
+    { stage: 1.42, flow: 12, flowAt: "2026-08-16T09:00:00-07:00", stageAt: "2026-08-16T09:00:00-07:00", provisional: true },
     [],
     new Date("2026-08-18T09:00:00-07:00")
   );

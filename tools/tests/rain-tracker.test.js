@@ -91,13 +91,13 @@ test("a gauge that has stopped reporting is called behind, not dry", () => {
 });
 test("the reading date and its age are both printed", () => {
   const html = t.rainFreshnessHTML(FAKE, "2026-07-30");
-  assert.ok(html.indexOf("LAST READING AT THE GAUGE JUL 29, 2026") >= 0);
+  assert.ok(html.indexOf("GAUGE READINGS INCLUDED THROUGH JUL 29, 2026") >= 0);
   assert.ok(html.indexOf("YESTERDAY") >= 0);
   assert.ok(html.indexOf("RECORD REBUILT JUL 29, 2026") >= 0);
 });
 test("when the browser cannot resolve Pacific time the age is omitted, not guessed", () => {
   const html = t.rainFreshnessHTML(FAKE, null);
-  assert.ok(html.indexOf("LAST READING AT THE GAUGE JUL 29, 2026") >= 0);
+  assert.ok(html.indexOf("GAUGE READINGS INCLUDED THROUGH JUL 29, 2026") >= 0);
   assert.equal(html.indexOf("DAYS AGO"), -1);
   assert.equal(html.indexOf("undefined"), -1);
 });
@@ -123,9 +123,9 @@ test("summer gaps and wet-season gaps are described differently", () => {
   assert.ok(note.indexOf("One gap falls") >= 0);
   assert.ok(note.indexOf("a single missed day can cost inches") >= 0);
 });
-test("a complete year is allowed to say so", () => {
+test("completion is scoped to the last included date", () => {
   const clean = Object.assign({}, FAKE.current, { gaps: [], missing_days: 0, wet_season_gaps: 0 });
-  assert.ok(t.rainGapNote(clean).indexOf("complete total") >= 0);
+  assert.ok(t.rainGapNote(clean).indexOf("No missing daily readings through Jul 29, 2026") >= 0);
 });
 test("an accumulated reading is disclosed rather than hidden", () => {
   const acc = Object.assign({}, FAKE.current, { accumulated_days: 1 });

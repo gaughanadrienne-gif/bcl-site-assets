@@ -28,6 +28,7 @@ touches the network.
 """
 
 import json
+import math
 import os
 import sys
 import urllib.request
@@ -187,6 +188,10 @@ def aggregate(days):
     return years
 
 
+def year_days(wy):
+    return (date(wy, 10, 1) - date(wy - 1, 10, 1)).days
+
+
 def reportable_years(years, max_missing=MAX_MISSING_DAYS):
     """Water years complete enough to report: a full year of dates, few gaps.
 
@@ -194,7 +199,7 @@ def reportable_years(years, max_missing=MAX_MISSING_DAYS):
     total is not yet a year's rainfall.
     """
     return {wy: y for wy, y in years.items()
-            if y["missing"] <= max_missing and y["dates"] >= 365}
+            if y["missing"] <= max_missing and y["dates"] == year_days(wy)}
 
 
 def monthly_water_year_totals(monthly, today):
@@ -337,7 +342,13 @@ def build_payload(daily_rows, monthly_rows, today, generated_at):
     days = parse_daily(daily_rows, today)
     if not days:
         raise RainDataError("no daily rows parsed")
+    if any(v is not None and (not math.isfinite(v) or v < 0) for _, v, _ in days):
+        raise RainDataError("invalid daily precipitation")
+    if len({day for day, _, _ in days}) != len(days):
+        raise RainDataError("duplicate daily precipitation date")
     monthly = parse_monthly(monthly_rows, today)
+    if any(not math.isfinite(v) or v < 0 for v in monthly.values()):
+        raise RainDataError("invalid monthly precipitation")
 
     years = aggregate(days)
     reportable = reportable_years(years)
@@ -386,7 +397,7 @@ def build_payload(daily_rows, monthly_rows, today, generated_at):
     normal = band["p50"][day_index - 1] if day_index else None
 
     excluded = [{"wy": y["wy"], "missing": y["missing"], "inches": round(y["total"], 2),
-                 "accumulated": y["accumulated"], "partial": y["dates"] < 365}
+                 "accumulated": y["accumulated"], "partial": y["dates"] < year_days(y["wy"])}
                 for y in sorted(years.values(), key=lambda y: y["wy"])
                 if y["wy"] not in reportable]
 
@@ -473,11 +484,26 @@ def fetch_monthly(post=acis_post, end=None):  # pragma: no cover - network
     return payload.get("data", [])
 
 
+def checked_refresh(daily_rows, meta, monthly_rows, today, generated_at):
+    """ACIS emits explicit missing cells. An absent row is a broken calendar."""
+    if not any(s.split()[0] == STATION for s in meta.get("sids", []) if s):
+        raise RainDataError("unexpected rain station")
+    days = parse_daily(daily_rows, today)
+    if (not days or days[0][0].isoformat() != RECORD_START or days[-1][0] != today or
+            any((b[0] - a[0]).days != 1 for a, b in zip(days, days[1:]))):
+        raise RainDataError("missing or duplicate ACIS dates")
+    payload = build_payload(daily_rows, monthly_rows, today, generated_at)
+    current = payload["current"]
+    if not current["through"] or current["wy"] in payload["method"]["monthly_unchecked_years"]:
+        raise RainDataError("current water year lacks a reading or monthly comparison")
+    return payload
+
+
 def main():  # pragma: no cover - network
     today = pacific_today()
     daily_rows, meta = fetch_daily()
     monthly_rows = fetch_monthly()
-    payload = build_payload(daily_rows, monthly_rows, today, pacific_now_iso())
+    payload = checked_refresh(daily_rows, meta, monthly_rows, today, pacific_now_iso())
     if meta.get("name"):
         payload["station"]["acis_name"] = meta["name"]
     out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

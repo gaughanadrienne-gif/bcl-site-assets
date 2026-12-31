@@ -115,13 +115,13 @@ test('rain method distinguishes uncovered years and older coverage metadata', ()
 test('AQI output credits both providers and retains model and ground-monitor caveats', async () => {
   const saved = global.fetch;
   try {
-    global.fetch = async () => ({ok:true,json:async () => ({current:{us_aqi:21,pm2_5:4}})});
+    global.fetch = async () => ({ok:true,json:async () => ({utc_offset_seconds:0,current:{time:new Date().toISOString().slice(0,16),us_aqi:21,pm2_5:4}})});
     const el = {innerHTML:''};
     t.fillAQI(el);
     await new Promise(resolve => setImmediate(resolve));
     assert.match(el.innerHTML, /Open-Meteo/);
     assert.match(el.innerHTML, /Copernicus Atmosphere Monitoring Service \(CAMS\)/);
-    assert.match(el.innerHTML, /https:\/\/confluence\.ecmwf\.int/);
+    assert.match(el.innerHTML, /https:\/\/open-meteo\.com\/en\/docs\/air-quality-api/);
     assert.match(el.innerHTML, /Modeled estimate/);
     assert.match(el.innerHTML, /fire\.airnow\.gov/);
     assert.match(el.innerHTML, /ground monitors/);

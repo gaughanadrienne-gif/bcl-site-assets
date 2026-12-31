@@ -3,11 +3,11 @@ const assert = require("node:assert");
 const t = require("../bcl-tools.js");
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
-test("no NWS alerts: green banner states only what was checked", () => {
+test("no NWS alerts: point-specific banner states only what was checked", () => {
   const h = t.statusVerdictHTML([], 0);
   assert.ok(!/is-alert|is-unknown/.test(h));
-  assert.match(text(h), /No weather alerts for Boulder Creek right now/);
-  assert.match(text(h), /No active Caltrans closures/);
+  assert.match(text(h), /NWS lists no active alerts for the downtown Boulder Creek point/);
+  assert.match(text(h), /No matching lane work listed/);
   assert.match(text(h), /Power and county roads are not tracked here/);
   // Design refresh Batch B: the one 911 line on this page is the Call 911 button.
   assert.doesNotMatch(text(h), /call 911/i);
@@ -15,8 +15,8 @@ test("no NWS alerts: green banner states only what was checked", () => {
 });
 
 test("closure count is pluralized and reported, never hidden", () => {
-  assert.match(text(t.statusVerdictHTML([], 1)), /1 active Caltrans closure on/);
-  assert.match(text(t.statusVerdictHTML([], 3)), /3 active Caltrans closures on/);
+  assert.match(text(t.statusVerdictHTML([], 1)), /1 Caltrans lane closure report on/);
+  assert.match(text(t.statusVerdictHTML([], 3)), /3 Caltrans lane closure reports on/);
 });
 
 test("active alerts: alert banner names every event and escapes it", () => {
