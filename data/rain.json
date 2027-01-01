@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31",
- "generated_at": "2026-12-31T15:49:45-08:00",
+ "updated": "2027-01-01",
+ "generated_at": "2027-01-01T05:50:07-08:00",
  "station": {
   "id": "USC00040673",
   "name": "Ben Lomond No. 4",
@@ -2331,7 +2331,7 @@
     "days": 3,
     "inches": 8.62,
     "wettest_day": 5.4,
-    "incomplete": false
+    "incomplete": true
    },
    {
     "start": "2026-12-25",
