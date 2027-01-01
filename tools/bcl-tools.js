@@ -822,6 +822,77 @@
     });
   }
 
+  // A purge can be throttled even when the API says "finished". Big Basin
+  // identifies the pre-review snapshots. If the origin is also unavailable,
+  // leave native stories intact and omit only affected stale rows.
+  var YEAR_END_REVIEW = new Set([
+    "after-school-care-boulder-creek",
+    "auto-services-boulder-creek",
+    "bakeries-boulder-creek",
+    "becks-shoes-boulder-creek",
+    "big-basin-evacuation-czu-fire",
+    "big-basin-rebuilding-plan-approved",
+    "boulder-creek-emergency-contacts",
+    "boulder-creek-farmers-market",
+    "boulder-creek-golf-country-club",
+    "boulder-creek-holiday-events",
+    "boulder-creek-ioof-hall",
+    "boulder-creek-library",
+    "boulder-creek-power-outage-plan",
+    "boulder-creek-stocking-stuffers-2026",
+    "boulder-creek-tree-work-questions",
+    "boulder-creek-utilities-guide",
+    "boulder-creek-winter-storm-checklist",
+    "childcare-boulder-creek",
+    "christmas-tree-farms-near-boulder-creek",
+    "churches-boulder-creek",
+    "coffee-boulder-creek",
+    "cruzaware-setup-guide",
+    "earthquakes-santa-cruz-mountains",
+    "el-nino-winter-boulder-creek",
+    "fire-insurance-santa-cruz-mountains",
+    "first-friday-boulder-creek",
+    "fitness-boulder-creek",
+    "food-delivery-boulder-creek",
+    "good-vibes-boulder-creek",
+    "halloween-downtown-boulder-creek",
+    "health-services-boulder-creek",
+    "highway-9-construction-boulder-creek",
+    "hiking-boulder-creek",
+    "infant-care-boulder-creek",
+    "is-big-basin-open",
+    "kbcz-boulder-creek-radio",
+    "kitten-kornher-rescue-boulder-creek",
+    "last-train-boulder-creek",
+    "late-summer-wildfire-checklist-boulder-creek",
+    "lille-aeske-arthouse-boulder-creek",
+    "miller-property-boulder-creek",
+    "miss-brookes-class-boulder-creek",
+    "money-taxes-boulder-creek",
+    "notary-shipping-post-office-boulder-creek",
+    "pet-boarding-sitting-boulder-creek",
+    "pizza-in-boulder-creek",
+    "preschools-boulder-creek",
+    "realtors-boulder-creek",
+    "red-pearl-boulder-creek",
+    "riding-the-flume-boulder-creek",
+    "river-dogs-boulder-creek",
+    "sawmill-boulder-creek",
+    "scopazzis-boulder-creek",
+    "shop-local-holiday-gift-guide-boulder-creek",
+    "spa-services-boulder-creek",
+    "spotlight-sirius-k9-training",
+    "stumptown-supply-boulder-creek",
+    "summer-camps-san-lorenzo-valley",
+    "town-of-lorenzo-boulder-creek",
+    "tree-house-cafe-boulder-creek",
+    "twenty-years-of-rain-san-lorenzo-valley",
+    "viscosity-art-glass-boulder-creek",
+    "what-are-the-sirens-for-boulder-creek",
+    "what-jobs-near-boulder-creek-pay",
+    "wild-lilith-boulder-creek"
+  ]);
+
   function omitStaleRows(file, data) {
     if (file === "events.json" && Array.isArray(data.events)) {
       var kept = data.events.filter(function (e) {
@@ -833,7 +904,11 @@
       if (kept.length !== data.events.length) return Object.assign({}, data, { events: kept });
     }
     if (file === "search-index.json" && Array.isArray(data.records)) {
+      var oldReview = data.records.some(function (r) {
+        return r.u === "/around-town/is-big-basin-open" && r.n === "Is Big Basin Open? What's Accessible in 2026";
+      });
       var records = data.records.filter(function (r) {
+        if (oldReview && r.u && r.u.indexOf("/around-town/") === 0 && YEAR_END_REVIEW.has(r.u.slice(13))) return false;
         return !(r.u === "/around-town/boulder-creek-holiday-events" && /Checked December 9/.test(r.s)) &&
           !(r.n === "Holiday Cookie Exchange Fundraiser" && /2026-12-20.*25 recipe copies/.test(r.s));
       });
@@ -844,8 +919,13 @@
       var health = data.articles["health-services-boulder-creek"];
       var oldGuide = guide && guide.reviewedAt === "2026-12-09";
       var oldLink = health && /bouldercreekdental[.]com/i.test(health.html);
-      if (oldGuide || oldLink) {
+      var basin = data.articles["is-big-basin-open"];
+      var preReview = basin && basin.reviewedAt === "2026-07-18";
+      if (oldGuide || oldLink || preReview) {
         var articles = Object.assign({}, data.articles);
+        if (preReview) YEAR_END_REVIEW.forEach(function (slug) {
+          if (articles[slug] && !(articles[slug].reviewedAt >= "2026-12-31")) delete articles[slug];
+        });
         if (oldGuide) delete articles["boulder-creek-holiday-events"];
         if (oldLink) delete articles["health-services-boulder-creek"];
         return Object.assign({}, data, { articles: articles });
