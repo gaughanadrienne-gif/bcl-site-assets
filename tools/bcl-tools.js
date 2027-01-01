@@ -360,7 +360,7 @@
       /* Mountain Status cards use align-items:start and a uniform cream surface scoped to #bcl-status. Class suffix selectors otherwise produce inconsistent surfaces. */
       /* Equal-width columns and grid-auto-rows:1fr keep snapshot cards uniform. A trailing empty grid cell is intentional. */
       ".bcl-status-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0;}.bcl-status-shortcuts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;box-sizing:border-box;border:1.5px solid #173f36;border-radius:8px;color:#173f36!important;background:#fffdf8;font-weight:600;text-decoration:none!important;}.bcl-status-shortcuts a:first-child{background:#173f36!important;color:#fffdf8!important;}.bcl-status-shortcuts a.bcl-sc-911{border-color:#8f4f45;color:#8f4f45!important;}.bcl-status-shortcuts a:focus-visible,.bcl-rain-chart:focus-visible{outline:3px solid #173f36;outline-offset:3px;}",
-      "#bcl-mountain-status .bcl-verdict.is-alert a[href]{color:#fffdf8!important;text-decoration:underline!important;}#bcl-mountain-status .bcl-verdict p{font-size:1rem!important;line-height:1.45!important;}#bcl-mountain-status .bcl-verdict.is-neutral{background:#fffdf8;}#bcl-status .bcl-refresh{min-height:44px;margin:0 0 14px;cursor:pointer;}#bcl-status .bcl-refresh:disabled{opacity:.8;cursor:progress;}",
+      "#bcl-mountain-status .bcl-verdict.is-alert a[href]{color:#fffdf8!important;text-decoration:underline!important;}#bcl-mountain-status .bcl-verdict p{font-size:1rem!important;line-height:1.45!important;}#bcl-mountain-status .bcl-verdict.is-neutral{background:#fffdf8;}.bcl-refresh{min-height:44px;margin:0 0 14px;cursor:pointer;}.bcl-refresh:disabled{opacity:.8;cursor:progress;}",
       ".bcl-verdict{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;margin:0 0 16px;border-radius:10px;border:1px solid #b9d1bf;background:#eef4ee;color:#173f36;}.bcl-verdict-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600;line-height:1.1;margin:0 0 4px;}.bcl-verdict p{margin:2px 0 0;color:#1c2a26!important;}.bcl-verdict-mark{flex:0 0 40px;height:40px;border-radius:50%;background:#2e6b46;color:#fffdf8;display:flex;align-items:center;justify-content:center;font-weight:700;}.bcl-verdict.is-alert{background:#8f4f45!important;border-color:#8f4f45;color:#fffdf8;}.bcl-verdict.is-alert p,.bcl-verdict.is-alert .bcl-verdict-title{color:#fffdf8!important;}.bcl-verdict.is-alert a{color:#fffdf8!important;font-weight:600;}.bcl-verdict.is-alert .bcl-verdict-mark{background:#fffdf8;color:#8f4f45;}.bcl-verdict.is-unknown{background:#f5f1e7;border-color:#ddd5c3;color:#1c2a26;}.bcl-verdict.is-unknown .bcl-verdict-mark{background:#626c66;}#bcl-status .bcl-card[data-kind]::before{content:attr(data-kind);display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#626c66;margin:0 0 6px;}.bcl-forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}",
       ".bcl-active-filters{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px;}.bcl-active-filters:empty{display:none;}.bcl-active-tag,.bcl-active-clear{min-height:36px;padding:4px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;}.bcl-active-tag{border:1px solid #b9d1bf;background:#eef4ee;color:#173f36;}.bcl-active-clear{border:0;background:transparent;color:#2e6b46;text-decoration:underline;font-weight:600;}.bcl-active-tag:focus-visible,.bcl-active-clear:focus-visible{outline:3px solid #173f36;outline-offset:2px;}",
       ".bcl-res-superseded{display:none!important;}.bcl-res-redesign{padding:18px 0 0;}.bcl-res-help{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 20px;background:#fbeee9;border:1px solid #e3b7a9;border-radius:10px;}.bcl-res-help-k{margin:0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8f4f45!important;}.bcl-res-help-row{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 auto;}.bcl-res-help-row a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid #8f4f45;border-radius:6px;color:#8f4f45!important;font-weight:600;text-decoration:none!important;background:#fffdf8;}.bcl-res-help-row a.is-911{background:#8f4f45!important;color:#fffdf8!important;}.bcl-res-help-status{font-weight:600;color:#2e6b46!important;}.bcl-res-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:10px 0 8px;}.bcl-res-group{padding:20px;border:1px solid #ddd5c3;border-radius:12px;background:#fffdf8;}.bcl-res-group-k{margin:0 0 4px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8f4f45!important;}.bcl-res-group h2{font-size:1.55rem!important;line-height:1.1!important;margin:0 0 10px!important;}.bcl-res-group ul{list-style:none;margin:0;padding:0;}.bcl-res-group li{margin:0;padding:7px 0;border-top:1px solid #ede7da;}.bcl-res-group a{color:#2e6b46!important;}@media (max-width:640px){.bcl-res-help-row a{flex:1 1 44%;justify-content:center;}}",
@@ -710,7 +710,7 @@
       ".bcl-menu__group[open]>.bcl-menu__summary:after{transform:rotate(-135deg);top:calc(50% - 2px);}",
       ".bcl-menu__panel{padding:0 0 18px 19px;}.bcl-menu__panel>*:first-child{margin-top:0;}.bcl-menu__panel>*:last-child{margin-bottom:0;}",
       "@media (max-width:600px){.bcl-article-title{font-size:clamp(2.25rem,10vw,2.75rem)!important;margin-bottom:22px!important;}.bcl-article-layout>h2,.bcl-article-body>h2{font-size:1.875rem!important;margin-top:40px!important;margin-bottom:14px!important;}.bcl-article-layout>blockquote.bcl-interview-quote,.bcl-article-body>blockquote.bcl-interview-quote{font-size:1.25rem;padding:16px!important;}.bcl-article-layout>.bcl-menu,.bcl-article-body>.bcl-menu{padding:20px 16px!important;}.bcl-menu__title,.bcl-menu-h{font-size:25px!important;}.bcl-menu-price{text-align:left;}.bcl-menu__summary{flex-wrap:wrap;}.bcl-menu__summary-meta{flex:1 0 calc(100% - 19px);margin:-4px 0 0 19px;}.bcl-menu__panel{padding-left:19px;}}",
-      ".bcl-article-body table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:1.5em 0;}",
+      ".blog-item-content table,.bcl-article-body table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:1.5em 0;}",
       ".bcl-article-body th,.bcl-article-body td{border:1px solid #e3ddcf;padding:9px 12px;text-align:left;}",
       ".bcl-article-reviewed{font-family:'IBM Plex Mono',monospace;font-size:.7rem !important;letter-spacing:.06em;text-transform:uppercase;color:#626c66;border-top:1px solid #e3ddcf;padding-top:14px;margin-top:36px;}",
       ".bcl-draft-state{max-width:760px;margin:18px auto 42px;background:#f5f1e7;border:1px solid #e3ddcf;padding:18px 20px;font-family:Inter,Arial,sans-serif;color:#4f5e57;}",
@@ -731,6 +731,10 @@
       ".bcl-rain-gap{max-width:80ch;}",
       ".bcl-rain-src{font-size:.82rem;color:#626c66 !important;max-width:80ch;margin:6px 0 0;line-height:1.5;}",
       ".bcl-rain-src a{color:#2e6b46 !important;}",
+      ".bcl-recent-rain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:12px 16px;margin:18px 0;background:#f2f6f1;border-left:3px solid #2a7d55;color:#1c2a26;font-size:1rem;line-height:1.4;text-align:left;}",
+      ".bcl-recent-rain a{display:inline-flex;align-items:center;min-height:44px;color:#205338 !important;text-decoration:underline !important;text-underline-offset:3px;font-weight:600;}",
+      ".bcl-recent-rain span{flex-basis:100%;font-size:.9rem;color:#46594e;}",
+      "@media(max-width:600px){.bcl-recent-rain{gap:2px 0;}.bcl-recent-rain strong,.bcl-recent-rain a{flex-basis:100%;}}",
       ".bcl-rain-chart{margin:6px 0 4px;overflow-x:auto;}",
       /* Below about 760px the chart would shrink its axis text to 7px, so it
          scrolls inside its own container instead. The page body never scrolls
@@ -1461,6 +1465,10 @@
     var byCat = {};
     rows.forEach(function (l) { (byCat[l.category] = byCat[l.category] || []).push(l); });
     var cats = orderedCategoryNames(Object.keys(byCat));
+    if (opts.localFirst) {
+      var inTown = function (cat) { return byCat[cat].some(badgeIsBoulderCreek); };
+      cats.sort(function (a, b) { return Number(inTown(b)) - Number(inTown(a)); });
+    }
     if (opts.food && cats.indexOf("Restaurant") > 0) {
       cats.splice(cats.indexOf("Restaurant"),1);
       cats.unshift("Restaurant");
@@ -1802,7 +1810,7 @@
           if (moreWrap) moreWrap.hidden = true;
           return;
         }
-        list.innerHTML = buildDirectoryHTML(rows, { food: dataFile === "food.json", cap: q ? 0 : 6, limit: batchSize ? visibleLimit : 0, openNow: openNow, now: now });
+        list.innerHTML = buildDirectoryHTML(rows, { localFirst: dataFile === "directory.json", food: dataFile === "food.json", cap: q ? 0 : 6, limit: batchSize ? visibleLimit : 0, openNow: openNow, now: now });
         if (moreWrap) {
           var left = rows.length - shown;
           moreWrap.hidden = left <= 0;
@@ -1977,6 +1985,8 @@
   function jobSalaryText(job) {
     if (!job.salary_disclosed) return "Pay not listed";
     var text = job.salary_text || "";
+    var annual = /^(\d{4,7})\s*-\s*(\d{4,7}) Annually$/i.exec(text);
+    if (annual && job.salary_period === "year") return "$" + Number(annual[1]).toLocaleString("en-US") + " to $" + Number(annual[2]).toLocaleString("en-US") + " annually";
     // Explicit reviewed units stay visible without annualizing or discarding qualifiers.
     if (job.salary_period === "teaching_unit_semester" &&
         (!/teaching unit/i.test(text) || !/semester/i.test(text))) {
@@ -2259,6 +2269,30 @@
       });
       syncEmployers();
       render();
+      // Refresh only at a cutoff or Pacific midnight. Returning tabs can miss timers.
+      var deadlineTimer;
+      function refreshJobs() {
+        if (root.isConnected === false) return;
+        render();
+        scheduleJobs();
+      }
+      function scheduleJobs() {
+        clearTimeout(deadlineTimer);
+        if (root.isConnected === false) return;
+        var now = new Date(), clock = pacificClock(now);
+        var nextDay = clock && new Date(Date.UTC(clock.year, clock.month - 1, clock.date + 1));
+        var midnight = nextDay && pacificEventInstant({
+          y: nextDay.getUTCFullYear(), mo: nextDay.getUTCMonth() + 1, d: nextDay.getUTCDate(), h: 0
+        });
+        var next = midnight ? midnight.getTime() : now.getTime() + 60000;
+        all.forEach(function (job) {
+          var cutoff = jobCutoff(job.application_deadline);
+          if (cutoff && cutoff > now) next = Math.min(next, cutoff.getTime());
+        });
+        deadlineTimer = setTimeout(refreshJobs, Math.max(10, next - Date.now()));
+      }
+      scheduleJobs();
+      onToolReturn(root, refreshJobs);
     }).catch(function () {
       unavailable(root, "The jobs board", 'You can still <a href="/contact">send an update</a>.');
     });
@@ -2303,7 +2337,7 @@
 
   function rentalCard(rental, todayOpt) {
     var h = '<div class="bcl-rental-card">';
-    h += '<div class="bcl-name">' + esc(rental.headline) + "</div>";
+    h += '<div class="bcl-name">' + esc((rental.headline || "").replace(/^0+\s+/, "")) + "</div>";
     /* One town label. The badge already carries the SLV town, so repeating a
        matching city read as "Boulder Creek · Boulder Creek" (2026-09-13). */
     var townLabel = rental.locality || rental.postal_code || "";
@@ -2323,8 +2357,8 @@
     if (available) h += '<div class="bcl-meta">' + esc(available) + "</div>";
     if (rental.furnished) h += '<div class="bcl-meta">Furnished</div>';
     h += '<div class="bcl-verified">SOURCE: ' + esc(rental.property_manager || rental.source || "") + " · VERIFIED " + esc(rental.last_verified_at || "") + "</div>";
-    h += '<div class="bcl-actionrow"><a href="' + esc(rental.canonical_url) + '" target="_blank" rel="noopener" aria-label="View the original listing for ' + esc(rental.headline) + '">View original listing</a></div>';
-    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(rental.headline, rental.canonical_url)) + '" aria-label="Report a correction for ' + esc(rental.headline) + '">Fix this</a></div>';
+    h += '<div class="bcl-actionrow"><a href="' + esc(rental.canonical_url) + '" target="_blank" rel="noopener" aria-label="View the original listing for ' + esc((rental.headline || "").replace(/^0+\s+/, "")) + '">View original listing</a></div>';
+    h += '<div class="bcl-actionrow"><a href="' + esc(correctionHref(rental.headline, rental.canonical_url)) + '" aria-label="Report a correction for ' + esc((rental.headline || "").replace(/^0+\s+/, "")) + '">Fix this</a></div>';
     return h + "</div>";
   }
 
@@ -4072,7 +4106,7 @@ function initBclSectionJumps(doc) {
       rental.monthly_rent ? rentalMoneyText(rental.monthly_rent) : "Contact for rent",
       beds, baths
     ].filter(Boolean).join(" · ");
-    return boardRow(rental.canonical_url, true, rental.locality || rental.city || "", rental.headline || "", meta);
+    return boardRow(rental.canonical_url, true, rental.locality || rental.city || "", (rental.headline || "").replace(/^0+\s+/, ""), meta);
   }
 
   /* Shared loader for the three data-backed homepage strips. An empty feed states
@@ -4108,7 +4142,7 @@ function initBclSectionJumps(doc) {
     sec.innerHTML = '<div class="bcl-wrap">' +
       '<div class="bcl-section-head"><div><p class="bcl-kicker">Updated every morning</p>' +
       "<h2>The local board</h2></div>" +
-      '<p class="bcl-dim">Events, work, and places to live in the San Lorenzo Valley, refreshed daily with the source on every listing.</p></div>' +
+      '<p class="bcl-dim">Events, jobs and rentals in the San Lorenzo Valley and nearby communities. Check each listing with its source.</p></div>' +
       '<div class="bcl-board">' +
       boardColumnHTML("Happening next", "/events", "All events", "bcl-home-events") +
       boardColumnHTML("Recently added jobs", "/jobs", "All jobs", "bcl-home-jobs") +
@@ -4689,7 +4723,7 @@ function initBclSectionJumps(doc) {
         /* Design refresh Batch C: one filter row. When and where are chips; dates, type and sort sit behind More filters. */
         '<div class="bcl-ev-row">' +
         '<div class="bcl-range" role="group" aria-label="When"><button data-r="all" class="bcl-on">All upcoming</button><button data-r="today">Today</button>' +
-        '<button data-r="weekend">This weekend</button><button data-r="7">Next 7 days</button></div>' +
+        '<button data-r="weekend">This weekend</button><button data-r="7">Today + 7 days</button></div>' +
         '<div class="bcl-ev-chips" role="group" aria-label="Where and cost">' +
         EV_TOWNS.map(function (t) { return '<button type="button" data-town="' + esc(t) + '" aria-pressed="false">' + esc(t) + "</button>"; }).join("") +
         '<button type="button" data-free="1" aria-pressed="false">Free</button></div>' +
@@ -4985,7 +5019,7 @@ function initBclSectionJumps(doc) {
      feed reports into its own line as it lands; a feed that fails says so in
      gray, which is never an all-clear. */
   function statusRowSet(el, key, tone, text) {
-    var root = el && el.closest ? el.closest("#bcl-status, .bcl-status-root") : null;
+    var root = el && el.closest ? (el.closest("#bcl-mountain-status") || el.closest("#bcl-status, .bcl-status-root")) : null;
     var row = root && root.querySelector('.bcl-strow[data-k="' + key + '"]');
     if (!row) return;
     row.setAttribute("data-tone", tone);
@@ -5055,7 +5089,7 @@ function initBclSectionJumps(doc) {
     return [
       b.beginRoute || "",
       caltransPlaceLabel(b),
-      String(c.typeOfClosure || "closure").toLowerCase(),
+      closureDetail(l), caltransSchedule(l),
       mins > 0 ? mins : "",
       (c.closureTimestamp || {}).closureStartDate || "",
       (c.closureTimestamp || {}).closureEndDate || ""
@@ -5098,11 +5132,12 @@ function initBclSectionJumps(doc) {
     if (startText) startText += scheduledTime(t.closureStartTime);
     if (endText) endText += scheduledTime(t.closureEndTime);
     var label = c.durationOfClosure === 'Long Term' ? 'Long-term work' : 'Scheduled work';
+    if (fullRoadClosure(l)) label = c.durationOfClosure === "Long Term" ? "Long-term closure" : "Scheduled closure";
     if (startText) label += ' from ' + startText;
     if (indefinite) label += '; no scheduled end';
     else if (endText) label += ' through ' + endText;
     else if (!startText) return '';
-    if (expired) label += '. Scheduled end has passed; Caltrans still marks this closure in effect. Check QuickMap.';
+    if (expired) label += (label.endsWith('.') ? ' ' : '. ') + 'Scheduled end has passed; Caltrans still marks this closure in effect. Check QuickMap.';
     return label;
   }
 
@@ -5136,7 +5171,20 @@ function initBclSectionJumps(doc) {
     return new Date(oldest).toISOString();
   }
 
-  function fillCaltrans(el) {
+  function fullRoadClosure(l) {
+    return /^full(?: closure)?$/i.test(String((l.closure || {}).typeOfClosure || "").trim());
+  }
+
+  function closureDetail(l) {
+    var end = l.location.end || {}, c = l.closure;
+    var place = end.endLocationName || end.endNearbyPlace;
+    var work = c.typeOfWork;
+    return (place && place !== l.location.begin.beginLocationName && !/^not reported$/i.test(place) ? " to " + place : "") +
+      ": " + (fullRoadClosure(l) ? "full closure" : (c.typeOfClosure || "closure").toLowerCase()) +
+      (work && !/^not reported$/i.test(work) ? " (" + work + ")" : "");
+  }
+
+  function fillCaltrans(el, onFull) {
     var ROUTES = { "SR-9": 1, "SR-236": 1, "SR-35": 1, "SR-17": 1, "SR-1": 1 };
     return statusJSON("https://cwwp2.dot.ca.gov/data/d5/lcs/lcsStatusD05.json")
       .then(function (d) {
@@ -5153,11 +5201,18 @@ function initBclSectionJumps(doc) {
         rows = dedupeCaltrans(sortCaltrans(rows));
         var total = rows.length;
         var on9 = rows.filter(function (l) { return ((l.location || {}).begin || {}).beginRoute === "SR-9"; });
-        var full9 = on9.filter(function (l) { return /full/i.test(String((l.closure || {}).typeOfClosure || "")); }).length;
+        var full9 = on9.filter(fullRoadClosure).length;
+        var other = on9.length - full9;
+        if (onFull) onFull(full9);
+        if (full9) {
+          function urgent(l) { return l.location.begin.beginRoute === "SR-9" && fullRoadClosure(l); }
+          rows.sort(function (a,b) { return Number(urgent(b)) - Number(urgent(a)); });
+        }
         statusRowSet(el, "hwy9", full9 ? "bad" : on9.length ? "watch" : "info",
           !on9.length ? "No lane work listed. Check current restrictions." :
-          on9.length + (on9.length === 1 ? " work zone" : " work zones") +
-          (full9 ? ", " + full9 + (full9 === 1 ? " full closure" : " full closures") : " in the lane closure feed"));
+          full9 ? full9 + (full9 === 1 ? " full closure" : " full closures") +
+          (other ? ", " + other + (other === 1 ? " other lane restriction" : " other lane restrictions") : "") :
+          on9.length + (on9.length === 1 ? " work zone" : " work zones") + " in the lane closure feed");
         rows = rows.slice(0, 6);
         var h = "";
         if (total) {
@@ -5168,8 +5223,7 @@ function initBclSectionJumps(doc) {
                "Not Reported" or "0", neither of which is worth saying out loud. */
             var mins = parseInt(c.estimatedDelay, 10);
             var delay = mins > 0 ? ", est. delay " + mins + " min" : "";
-            h += '<div class="bcl-meta">' + esc(b.beginRoute) + " near " + esc(caltransPlaceLabel(b)) + ": " +
-              esc((c.typeOfClosure || "closure").toLowerCase()) + delay + "</div>";
+            h += '<div class="bcl-meta">' + esc(b.beginRoute) + " near " + esc(caltransPlaceLabel(b)) + esc(closureDetail(l)) + delay + "</div>";
             var schedule = caltransSchedule(l);
             if (schedule) h += '<div class="bcl-meta">' + esc(schedule) + '</div>';
           });
@@ -5472,26 +5526,52 @@ function initBclSectionJumps(doc) {
      conditions this page cannot see (power, county roads, what a river reading
      means). alerts: NWS event names, or null when NWS could not be checked.
      roads: count of active Caltrans closures, or null when the feed failed. */
-  function statusVerdictHTML(alerts, roads) {
+  function statusVerdictHTML(alerts, roads, full9) {
+    var warning = full9 && roads >= full9 ?
+      '<div class="bcl-verdict-title">Highway 9: ' + esc(String(full9)) + (full9 === 1 ? " full closure" : " full closures") + ' reported by Caltrans.</div>' : "";
+    var emergency = '<div class="bcl-verdict is-alert" role="alert"><div class="bcl-verdict-mark" aria-hidden="true">!</div><div>' + warning;
     var roadLine = roads === undefined ? "Checking the Caltrans lane closure feed." : roads == null ? "Caltrans closures could not be checked; see QuickMap."
       : roads === 0 ? "No matching lane work listed. Check current road restrictions."
       : roads + " Caltrans lane closure report" + (roads === 1 ? "" : "s") + " on nearby state highways. Check restrictions before driving.";
     if (alerts == null) {
-      return '<div class="bcl-verdict is-unknown" role="status"><div class="bcl-verdict-mark" aria-hidden="true">?</div><div>' +
+      return (warning ? emergency : '<div class="bcl-verdict is-unknown" role="status"><div class="bcl-verdict-mark" aria-hidden="true">?</div><div>') +
         '<div class="bcl-verdict-title">Weather alerts could not be checked.</div>' +
         '<p>That is not an all-clear. Check <a href="https://www.cruzaware.org/">CruzAware</a> and <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222">weather.gov</a>. ' + esc(roadLine) + '</p>' +
         '</div></div>';
     }
     if (alerts.length) {
-      return '<div class="bcl-verdict is-alert" role="alert"><div class="bcl-verdict-mark" aria-hidden="true">!</div><div>' +
+      return emergency +
         '<div class="bcl-verdict-title">' + (alerts.length === 1 ? "Weather alert in effect: " : alerts.length + " weather alerts in effect: ") + esc(alerts.join(", ")) + '</div>' +
         '<p>See <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222">local NWS details</a>. <a href="https://www.cruzaware.org/">Sign up for CruzAware</a>. ' + esc(roadLine) + '</p>' +
         '</div></div>';
     }
-    return '<div class="bcl-verdict is-neutral" role="status"><div class="bcl-verdict-mark" aria-hidden="true">i</div><div>' +
+    return (warning ? emergency : '<div class="bcl-verdict is-neutral" role="status"><div class="bcl-verdict-mark" aria-hidden="true">i</div><div>') +
       '<div class="bcl-verdict-title">NWS lists no active alerts for the downtown Boulder Creek point.</div>' +
       '<p>' + esc(roadLine) + ' Power and county roads are not tracked here; use the buttons below.</p>' +
       '</div></div>';
+  }
+
+  // NWS commonly starts a headline with the event. Keep the complete headline,
+  // including issue and expiry times. Never combine distinct alerts.
+  function alertHeadlineHTML(p) {
+    var event = String(p.event || "Weather alert").trim();
+    var headline = typeof p.headline === "string" ? p.headline.trim() : "";
+    var prefix = headline.slice(0, event.length);
+    if (event && prefix.toLowerCase() === event.toLowerCase() &&
+        (!headline[event.length] || /[\s:,.\u2013\u2014-]/.test(headline[event.length]))) {
+      return "<strong>" + esc(prefix) + "</strong>" + esc(headline.slice(event.length));
+    }
+    return "<strong>" + esc(event) + "</strong>" + (headline ? " " + esc(headline) : "");
+  }
+
+  function recentRainHTML() {
+    var maps = "https://www.cnrfc.noaa.gov/precipMaps.php?group=sf&amp;hour=";
+    return '<nav class="bcl-recent-rain" aria-label="Recent rain">' +
+      '<strong>Recent rain</strong>' +
+      '<a href="https://santacruz.onerain.com/rain/">Santa Cruz County gauges</a>' +
+      '<a href="' + maps + '6&amp;synoptic=0">NOAA 6-hour map</a>' +
+      '<a href="' + maps + '24&amp;synoptic=0">NOAA 24-hour map</a>' +
+      '<span>Stations and time periods vary. Check the observation time.</span></nav>';
   }
 
   function checkedAlerts(d, now) {
@@ -5518,6 +5598,7 @@ function initBclSectionJumps(doc) {
           return '<li class="bcl-strow" data-k="' + r[0] + '" data-tone="' + (r[0] === "power" ? "info" : "unknown") + '"><a href="' + r[3] + '"><span class="bcl-strow-dot" aria-hidden="true"></span>' +
             '<b>' + esc(r[1]) + '</b><span class="bcl-strow-txt">' + esc(r[2]) + "</span></a></li>";
         }).join("") + "</ul>" +
+      recentRainHTML() +
       '<h3>Right now</h3>' +
       /* Use one grid with uniform column counts and card widths. grid-auto-rows:1fr supplies equal heights. */
       '<div class="bcl-status-grid">' +
@@ -5548,7 +5629,9 @@ function initBclSectionJumps(doc) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "bcl-btn bcl-refresh";
-    root.querySelector(".bcl-strows").insertAdjacentElement("afterend", button);
+    var summary = root.querySelector(".bcl-strows");
+    verdict.insertAdjacentElement("afterend", summary);
+    summary.insertAdjacentElement("afterend", button);
 
     // Keep the previous, timestamped snapshot visible while rechecking.
     // Alert availability never depends on the forecast or highway feeds.
@@ -5557,12 +5640,12 @@ function initBclSectionJumps(doc) {
       last = Date.now();
       button.disabled = true;
       button.textContent = "Checking sources…";
-      var names, roads, checked;
+      var names, roads, checked, full9;
       function banner() {
         var el = host.querySelector(".bcl-verdict");
-        if (el && names !== undefined) el.outerHTML = statusVerdictHTML(names, roads);
+        if (el && names !== undefined) el.outerHTML = statusVerdictHTML(names, roads, full9);
       }
-      var roadCheck = fillCaltrans(root.querySelector(".bcl-roads")).then(function (n) {
+      var roadCheck = fillCaltrans(root.querySelector(".bcl-roads"), function (n) { full9 = n; }).then(function (n) {
         roads = n;
         banner();
       });
@@ -5574,7 +5657,7 @@ function initBclSectionJumps(doc) {
           (names.length ? names.join(", ") : "No NWS alerts listed for this point") + " · " + riverTimeText(checked));
         details.innerHTML = alerts.map(function (a) {
           var p = a.properties;
-          return '<div class="bcl-alert"><strong>' + esc(p.event) + '</strong> ' + esc(p.headline || "") + '</div>';
+          return '<div class="bcl-alert">' + alertHeadlineHTML(p) + '</div>';
         }).join("") + '<p>' + link + '</p>' + statusRetrievedHTML(checked);
         banner();
       }).catch(function () {
@@ -5909,7 +5992,7 @@ function initBclSectionJumps(doc) {
                 s.through ? "through " + rainLongDate(s.through) : ""]);
     /* Label statistics explicitly as median or mean: the rainfall record is right-skewed, so these summaries are not interchangeable. */
     tiles.push(["Median by this date", rainInches(s.normal),
-                "median of " + (s.years || 0) + " reportable years"]);
+                "median of " + (s.years || 0) + " years with enough data to compare"]);
     tiles.push(["Against that median",
                 s.pctOfNormal != null ? s.pctOfNormal + "%" : "not available",
                 s.floor ? "Incomplete observations; rank not available" : rainRankText(s.drier, s.years, s.floor)]);
@@ -6330,7 +6413,7 @@ function initBclSectionJumps(doc) {
       "</strong> are complete enough to report, meaning five or fewer days with no reading. " +
       "Those " + esc(record.reportable_years || 0) + " years, " + esc(record.first_reportable || "") +
       " through " + esc(record.last_reportable || "") + ", are the only ones behind the averages, the " +
-      "percentile bands and the rankings on this page. The rest are named and left out rather than patched: " +
+      "shaded ranges and the rankings on this page. The rest are named and left out rather than patched: " +
       esc(named.slice(0, 30).join(", ")) + ". Estimating a missing storm would make the chart look " +
       "complete and the numbers wrong.</p>" +
       "<p>The median water year here is <strong>" + esc(rainInches(record.median)) +
@@ -6360,7 +6443,7 @@ function initBclSectionJumps(doc) {
   }
 
   function initRain(root) {
-    root.innerHTML = '<div class="bcl-count">Loading the rainfall record…</div>';
+    root.innerHTML = '<div class="bcl-count">Loading the rainfall record…</div>' + recentRainHTML();
     loadRainRecord().then(function (payload) {
       if (!payload || !payload.current || !payload.band || !payload.totals) {
         throw new Error("unexpected shape");
@@ -6372,6 +6455,8 @@ function initBclSectionJumps(doc) {
         rainHeroHTML() +
         rainFreshnessHTML(payload, today) +
         rainStatsHTML(payload) +
+        '<p class="bcl-note">Rain since the latest daily reading may be missing from these totals.</p>' +
+        recentRainHTML() +
         '<div class="bcl-note bcl-rain-gap">' + esc(rainGapNote(payload.current)) + "</div>" +
         '<section class="bcl-rain-sec"><h2>This water year against the record</h2>' +
         '<div class="bcl-rain-chart" id="bcl-rain-season" tabindex="0" role="region" aria-label="Season rainfall chart, scroll horizontally to explore"></div>' +
@@ -6415,6 +6500,7 @@ function initBclSectionJumps(doc) {
         'That is not a statement about rain, drought, or how wet this season has been. ' +
         'For current conditions use <a href="' + RAIN.status + '">Mountain Status</a> and the ' +
         '<a href="' + RAIN.nws + '" target="_blank" rel="noopener">National Weather Service</a>.');
+      root.insertAdjacentHTML("beforeend", recentRainHTML());
     });
   }
 
@@ -6501,7 +6587,7 @@ function initBclSectionJumps(doc) {
         al.hidden = false;
         al.innerHTML = feats.slice(0, 3).map(function (a) {
           var p = a.properties || {};
-          return '<div class="bcl-alert"><strong>' + esc(p.event || "Weather alert") + "</strong> " + esc(p.headline || "") +
+          return '<div class="bcl-alert">' + alertHeadlineHTML(p) +
             ' <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222" target="_blank" rel="noopener">Details at weather.gov</a></div>';
         }).join("");
       })
@@ -7112,7 +7198,7 @@ function initBclSectionJumps(doc) {
       groupHits(list).forEach(function (g) {
         html += '<p class="bcl-search-group">' + esc(g.label) + "</p>";
         g.items.forEach(function (r) {
-          html += '<a class="bcl-search-hit" href="' + esc(toolSearchHref(r, records)) + '"><strong>' + esc(r.n) + "</strong>" +
+          html += '<a class="bcl-search-hit" href="' + esc(toolSearchHref(r, records)) + '"><strong>' + esc(r.t === "rental" ? r.n.replace(/^0+\s+/, "") : r.n) + "</strong>" +
             (r.s ? "<span>" + esc(eventSearchNotice(r, sourceEvents) || r.s) + "</span>" : "") + "</a>";
         });
       });
@@ -7243,8 +7329,9 @@ function initBclSectionJumps(doc) {
       "main .page-section:has(.bcl-hub-v2),main .page-section:has(#bcl-map){padding-top:0 !important;}",
       /* 3. one button style */
       ".hb-btn,.bcl-mapbtn{border-radius:0 !important;font-family:Inter,Arial,sans-serif !important;font-weight:700 !important;letter-spacing:.03em !important;text-transform:none !important;}",
-      ".hb-btn{background:#d56e47 !important;border:1px solid #d56e47 !important;color:#fff !important;}",
-      ".hb-btn:hover{background:#bc5937 !important;border-color:#bc5937 !important;}",
+      ".hb-btn{background:#a54024 !important;border:1px solid #a54024 !important;color:#fff !important;}",
+      ".hb-btn:hover{background:#82301d !important;border-color:#82301d !important;}.hb-btn:focus-visible{outline:3px solid #102f2b !important;outline-offset:4px;}",
+      "body .bcl-chip.bcl-sq,body .bcl-chip span,body .bcl-cat-head span,body .bcl-count,body .bcl-event-date,body .bcl-event-cat,body .bcl-ics,body .bcl-verified,body .bcl-dir-verified,body .bcl-dir-sub,body .bcl-dir-badge.bcl-sq{font-size:max(13px,.8125rem)!important;line-height:1.45!important;}",
       ".bcl-mapbtn{background:transparent !important;border:1px solid #173f36 !important;color:#173f36 !important;}",
       ".bcl-mapbtn:hover{background:#173f36 !important;color:#fff !important;}",
       ".header-menu .theme-btn--primary,.header-menu .btn,.header-actions .btn,.header-skip-link{border-radius:0 !important;font-family:Inter,Arial,sans-serif !important;}",
@@ -8010,7 +8097,7 @@ function initBclSectionJumps(doc) {
     else boot();
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { fmtPhone: fmtPhone, fmtHours: fmtHours, clockWords: clockWords, sortCaltrans: sortCaltrans, caltransSchedule: caltransSchedule, statusRetrievedHTML: statusRetrievedHTML, fillAQI: fillAQI, fillCaltrans: fillCaltrans, fillRiver: fillRiver, monthYear: monthYear, updatedSuffix: updatedSuffix, todayKey: todayKey, dayAge: dayAge, parseHours: parseHours, isOpenAt: isOpenAt, listingOpenState: listingOpenState, openNowHoliday: openNowHoliday, hoursWindow: hoursWindow, pacificClock: pacificClock, listingCard: listingCard, jobHourlyEquivalent: jobHourlyEquivalent, jobDateKey: jobDateKey, jobPostedWithin: jobPostedWithin, jobEmployers: jobEmployers, PAY_BANDS: PAY_BANDS, icsForEvent: icsForEvent, icsFileName: icsFileName, eventInRange: eventInRange, eventMatchesQuery: eventMatchesQuery, eventCard: eventCard, evIsOngoing: evIsOngoing, evThroughChip: evThroughChip, riverReading: riverReading, riverFloodCategories: riverFloodCategories, riverCardHTML: riverCardHTML, riverAge: riverAge, riverAgeHTML: riverAgeHTML, RIVER_STALE_HOURS: RIVER_STALE_HOURS, caltransCardKey: caltransCardKey, dedupeCaltrans: dedupeCaltrans, checkedRoads: checkedRoads, checkedAlerts: checkedAlerts, checkedAir: checkedAir, checkedRain: checkedRain, newerDaily: newerDaily, statusVerdictHTML: statusVerdictHTML, articleDateFromLD: articleDateFromLD, articleDateText: articleDateText, articleCheckedText: articleCheckedText, downloadNameFromHref: downloadNameFromHref, track: track, trackText: trackText, isDateLike: isDateLike, setHeaderMenuA11y: setHeaderMenuA11y, headerMenuFocusables: headerMenuFocusables, containHeaderMenuTab: containHeaderMenuTab, articleMenuJumpLabel: articleMenuJumpLabel, RIVER: RIVER, RAIN: RAIN, RAIN_WY_DAYS: RAIN_WY_DAYS, rainMonthStarts: rainMonthStarts, rainWaterYear: rainWaterYear, rainWaterYearDay: rainWaterYearDay, rainPacificDay: rainPacificDay, rainFreshness: rainFreshness, rainFreshnessHTML: rainFreshnessHTML, rainGapNote: rainGapNote, rainSeasonSummary: rainSeasonSummary, rainRankText: rainRankText, rainSkewNote: rainSkewNote, rainStatsHTML: rainStatsHTML, rainNiceMax: rainNiceMax, rainSeasonChart: rainSeasonChart, rainSeasonLegendHTML: rainSeasonLegendHTML, rainMonthTable: rainMonthTable, rainTotalsChart: rainTotalsChart, rainYearLookup: rainYearLookup, rainOrdinal: rainOrdinal, rainLookupMessage: rainLookupMessage, rainExtremesHTML: rainExtremesHTML, rainStormsHTML: rainStormsHTML, rainControlsHTML: rainControlsHTML, rainMethodHTML: rainMethodHTML, rainHeroHTML: rainHeroHTML, rentalResourcesHTML: rentalResourcesHTML, RENTAL_RESOURCES: RENTAL_RESOURCES, rainLongDate: rainLongDate, rainAgeWords: rainAgeWords, rainInches: rainInches, isLocal: isLocal, localityRank: localityRank, arrangeListings: arrangeListings, listingBadge: listingBadge, badgeIsBoulderCreek: badgeIsBoulderCreek, servesBoulderCreek: servesBoulderCreek, showsServesBoulderCreek: showsServesBoulderCreek, directionsUrl: directionsUrl, SLV_LOCALITIES: SLV_LOCALITIES, orderedCategoryNames: orderedCategoryNames, groupLabelOf: groupLabelOf, buildDirectoryHTML: buildDirectoryHTML, buildCategoryOptions: buildCategoryOptions, buildGroupChips: buildGroupChips, groupBucketOf: groupBucketOf, orderedGroupNames: orderedGroupNames, buildCategoryStrip: buildCategoryStrip, categoryDescriptionFor: categoryDescriptionFor, categoryPathOf: categoryPathOf, CAP_EXEMPT: CAP_EXEMPT, jobTab: jobTab, filterJobs: filterJobs, jobSalaryText: jobSalaryText, jobCard: jobCard, jobAreaLabel: jobAreaLabel, JOB_VALLEY_TOWNS: JOB_VALLEY_TOWNS, jobPostedLine: jobPostedLine, JOB_DATE_MAX_AGE_DAYS: JOB_DATE_MAX_AGE_DAYS, filterRentals: filterRentals, rentalCard: rentalCard, articleSlugFromPath: articleSlugFromPath, ARTICLE_META_FILE: ARTICLE_META_FILE, pageHeadingForPath: pageHeadingForPath, nextEvents: nextEvents, homeRecentArticles: homeRecentArticles, homeBoardEvents: homeBoardEvents, evHasEnded: evHasEnded, homeJobs: homeJobs, homeRentals: homeRentals, homeEventRow: homeEventRow, homeJobRow: homeJobRow, homeRentalRow: homeRentalRow, spotlightWeekStart: spotlightWeekStart, spotlightWeeksApart: spotlightWeeksApart, SPOTLIGHT_MAX_AGE_DAYS: SPOTLIGHT_MAX_AGE_DAYS, spotlightRowIsUsable: spotlightRowIsUsable, spotlightPick: spotlightPick, spotlightItemIsUsable: spotlightItemIsUsable, spotlightCardHTML: spotlightCardHTML, initHomeSpotlight: initHomeSpotlight, residentsGroupsHTML: residentsGroupsHTML, residentsHelpHTML: residentsHelpHTML, RES_GROUPS: RES_GROUPS, homeDailyOrder: homeDailyOrder, SPOTLIGHT_FILE: SPOTLIGHT_FILE, SPOTLIGHT_WEEK_DOW: SPOTLIGHT_WEEK_DOW, pickRelatedArticles: pickRelatedArticles, articleCardHTML: articleCardHTML, searchTerms: searchTerms, scoreRecord: scoreRecord, searchRecords: searchRecords, groupHits: groupHits, toolSearchHref: toolSearchHref, toolSearchState: toolSearchState, toolSearchEmptyMessage: toolSearchEmptyMessage, claimToolRoot: claimToolRoot, SEARCH_ORDER: SEARCH_ORDER, shareCleanTitle: shareCleanTitle, shareCanonicalUrl: shareCanonicalUrl, shareLinks: shareLinks, shareBarHTML: shareBarHTML, initShare: initShare };
+    module.exports = { fmtPhone: fmtPhone, fmtHours: fmtHours, clockWords: clockWords, sortCaltrans: sortCaltrans, caltransSchedule: caltransSchedule, statusRetrievedHTML: statusRetrievedHTML, fillAQI: fillAQI, fillCaltrans: fillCaltrans, fillRiver: fillRiver, monthYear: monthYear, updatedSuffix: updatedSuffix, todayKey: todayKey, dayAge: dayAge, parseHours: parseHours, isOpenAt: isOpenAt, listingOpenState: listingOpenState, openNowHoliday: openNowHoliday, hoursWindow: hoursWindow, pacificClock: pacificClock, listingCard: listingCard, jobHourlyEquivalent: jobHourlyEquivalent, jobDateKey: jobDateKey, jobPostedWithin: jobPostedWithin, jobEmployers: jobEmployers, PAY_BANDS: PAY_BANDS, icsForEvent: icsForEvent, icsFileName: icsFileName, eventInRange: eventInRange, eventMatchesQuery: eventMatchesQuery, eventCard: eventCard, evIsOngoing: evIsOngoing, evThroughChip: evThroughChip, riverReading: riverReading, riverFloodCategories: riverFloodCategories, riverCardHTML: riverCardHTML, riverAge: riverAge, riverAgeHTML: riverAgeHTML, RIVER_STALE_HOURS: RIVER_STALE_HOURS, caltransCardKey: caltransCardKey, dedupeCaltrans: dedupeCaltrans, checkedRoads: checkedRoads, checkedAlerts: checkedAlerts, alertHeadlineHTML: alertHeadlineHTML, recentRainHTML: recentRainHTML, checkedAir: checkedAir, checkedRain: checkedRain, newerDaily: newerDaily, statusVerdictHTML: statusVerdictHTML, articleDateFromLD: articleDateFromLD, articleDateText: articleDateText, articleCheckedText: articleCheckedText, downloadNameFromHref: downloadNameFromHref, track: track, trackText: trackText, isDateLike: isDateLike, setHeaderMenuA11y: setHeaderMenuA11y, headerMenuFocusables: headerMenuFocusables, containHeaderMenuTab: containHeaderMenuTab, articleMenuJumpLabel: articleMenuJumpLabel, RIVER: RIVER, RAIN: RAIN, RAIN_WY_DAYS: RAIN_WY_DAYS, rainMonthStarts: rainMonthStarts, rainWaterYear: rainWaterYear, rainWaterYearDay: rainWaterYearDay, rainPacificDay: rainPacificDay, rainFreshness: rainFreshness, rainFreshnessHTML: rainFreshnessHTML, rainGapNote: rainGapNote, rainSeasonSummary: rainSeasonSummary, rainRankText: rainRankText, rainSkewNote: rainSkewNote, rainStatsHTML: rainStatsHTML, rainNiceMax: rainNiceMax, rainSeasonChart: rainSeasonChart, rainSeasonLegendHTML: rainSeasonLegendHTML, rainMonthTable: rainMonthTable, rainTotalsChart: rainTotalsChart, rainYearLookup: rainYearLookup, rainOrdinal: rainOrdinal, rainLookupMessage: rainLookupMessage, rainExtremesHTML: rainExtremesHTML, rainStormsHTML: rainStormsHTML, rainControlsHTML: rainControlsHTML, rainMethodHTML: rainMethodHTML, rainHeroHTML: rainHeroHTML, rentalResourcesHTML: rentalResourcesHTML, RENTAL_RESOURCES: RENTAL_RESOURCES, rainLongDate: rainLongDate, rainAgeWords: rainAgeWords, rainInches: rainInches, isLocal: isLocal, localityRank: localityRank, arrangeListings: arrangeListings, listingBadge: listingBadge, badgeIsBoulderCreek: badgeIsBoulderCreek, servesBoulderCreek: servesBoulderCreek, showsServesBoulderCreek: showsServesBoulderCreek, directionsUrl: directionsUrl, SLV_LOCALITIES: SLV_LOCALITIES, orderedCategoryNames: orderedCategoryNames, groupLabelOf: groupLabelOf, buildDirectoryHTML: buildDirectoryHTML, buildCategoryOptions: buildCategoryOptions, buildGroupChips: buildGroupChips, groupBucketOf: groupBucketOf, orderedGroupNames: orderedGroupNames, buildCategoryStrip: buildCategoryStrip, categoryDescriptionFor: categoryDescriptionFor, categoryPathOf: categoryPathOf, CAP_EXEMPT: CAP_EXEMPT, jobTab: jobTab, filterJobs: filterJobs, jobSalaryText: jobSalaryText, jobCard: jobCard, jobAreaLabel: jobAreaLabel, JOB_VALLEY_TOWNS: JOB_VALLEY_TOWNS, jobPostedLine: jobPostedLine, JOB_DATE_MAX_AGE_DAYS: JOB_DATE_MAX_AGE_DAYS, filterRentals: filterRentals, rentalCard: rentalCard, articleSlugFromPath: articleSlugFromPath, ARTICLE_META_FILE: ARTICLE_META_FILE, pageHeadingForPath: pageHeadingForPath, nextEvents: nextEvents, homeRecentArticles: homeRecentArticles, homeBoardEvents: homeBoardEvents, evHasEnded: evHasEnded, homeJobs: homeJobs, homeRentals: homeRentals, homeEventRow: homeEventRow, homeJobRow: homeJobRow, homeRentalRow: homeRentalRow, spotlightWeekStart: spotlightWeekStart, spotlightWeeksApart: spotlightWeeksApart, SPOTLIGHT_MAX_AGE_DAYS: SPOTLIGHT_MAX_AGE_DAYS, spotlightRowIsUsable: spotlightRowIsUsable, spotlightPick: spotlightPick, spotlightItemIsUsable: spotlightItemIsUsable, spotlightCardHTML: spotlightCardHTML, initHomeSpotlight: initHomeSpotlight, residentsGroupsHTML: residentsGroupsHTML, residentsHelpHTML: residentsHelpHTML, RES_GROUPS: RES_GROUPS, homeDailyOrder: homeDailyOrder, SPOTLIGHT_FILE: SPOTLIGHT_FILE, SPOTLIGHT_WEEK_DOW: SPOTLIGHT_WEEK_DOW, pickRelatedArticles: pickRelatedArticles, articleCardHTML: articleCardHTML, searchTerms: searchTerms, scoreRecord: scoreRecord, searchRecords: searchRecords, groupHits: groupHits, toolSearchHref: toolSearchHref, toolSearchState: toolSearchState, toolSearchEmptyMessage: toolSearchEmptyMessage, claimToolRoot: claimToolRoot, SEARCH_ORDER: SEARCH_ORDER, shareCleanTitle: shareCleanTitle, shareCanonicalUrl: shareCanonicalUrl, shareLinks: shareLinks, shareBarHTML: shareBarHTML, initShare: initShare };
     module.exports.openResidentsTarget = openResidentsTarget;
     module.exports.fetchJSON = fetchJSON;
     module.exports.isWithdrawnHangout = isWithdrawnHangout;

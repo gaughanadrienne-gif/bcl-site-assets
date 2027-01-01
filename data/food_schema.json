@@ -34,7 +34,7 @@
    "item": {
     "@type": "BarOrPub",
     "name": "Big Basin Vineyards Estate Vineyard & Tasting Room",
-    "description": "Taste mountain-grown wines at the Boulder Creek estate on Memory Lane.",
+    "description": "Mountain-grown wines at the Boulder Creek estate on Memory Lane. The estate tasting room is closed for winter.",
     "url": "https://www.bigbasinvineyards.com/visit-2/",
     "address": {
      "@type": "PostalAddress",
@@ -161,7 +161,7 @@
    "item": {
     "@type": "GroceryStore",
     "name": "Doughlicious Farmstand",
-    "description": "Home-based farm stand known for sourdough, cookies, cakes, and sweet breads, typically on weekends by preorder or pickup. Address withheld because it operates...",
+    "description": "Home-based honor-system farm stand selling sourdough bread, baked goods and fresh eggs. Check Facebook for upcoming stand dates.",
     "address": {
      "@type": "PostalAddress",
      "addressLocality": "Boulder Creek",

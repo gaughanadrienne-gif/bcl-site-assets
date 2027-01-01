@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-31",
   "note": "Listings use organizer sources and prior verified event research; owner-verified where noted. Confirm details with hosts before attending.",
   "events": [
     {
@@ -2781,6 +2781,35 @@
       "description": "Love Creek and the Sticky Monkey Boys play at Joe's.",
       "category": "Music & Arts",
       "notice": "21 and over. Love Creek and the Sticky Monkey Boys. Call 831-338-9417 for the cover charge."
+    },
+    {
+      "title": "Olympia Watershed Volunteer Day",
+      "start": "2027-01-09T09:00",
+      "end": "2027-01-09T12:00",
+      "location": "Olympia Watershed, Felton",
+      "url": "https://www.slvwd.com/Calendar.aspx?EID=717",
+      "description": "Help the San Lorenzo Valley Water District pull invasive French broom and learn about native plants and wildlife.",
+      "category": "Community",
+      "notice": "Registration and a waiver are required. Ages 12 and up. Young volunteers must come with an adult. Confirm the January registration link and meeting point with the district before you go."
+    },
+    {
+      "title": "Lompico Pond Volunteer Workday",
+      "start": "2027-01-23T10:00",
+      "end": "2027-01-23T12:00",
+      "location": "Lompico Pond, 11603 Lakeshore Drive, Felton",
+      "url": "https://slvhabitatrestoration.org/events/2027-01-23/",
+      "description": "Join the San Lorenzo Valley Native Habitat Restoration Program for a morning of hands-on work at Lompico Pond.",
+      "category": "Community"
+    },
+    {
+      "title": "Santa Cruz Warriors Fundraiser for the Boulder Creek After-School Program",
+      "start": "2027-01-24T18:00",
+      "end": null,
+      "location": "Kaiser Permanente Arena, Santa Cruz",
+      "url": "https://www.bcrpd.org/events",
+      "description": "The Santa Cruz Warriors host the Sioux Falls Skyforce. The Boulder Creek Recreation and Park District says $5 from each fundraiser ticket supports its after-school program.",
+      "category": "Community",
+      "notice": "Use the Warriors ticket link on the recreation district’s events page for the fundraiser."
     }
   ]
 }

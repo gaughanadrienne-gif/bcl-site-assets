@@ -99,7 +99,7 @@
 },
 "01-15": {
 "y": 1917,
-"t": "The Los Angeles Herald reported that Luther McQueston, publisher of Boulder Creek's Mountain Echo, had printed an edition of his weekly on fig leaves, citing high paper costs and unpaid subscriptions.",
+"t": "The Los Angeles Herald reported that the publisher of Boulder Creek's Mountain Echo had printed his weekly on leaves because paper was costly and subscribers owed him money.",
 "s": "California Digital Newspaper Collection",
 "k": "pub"
 },
@@ -658,7 +658,7 @@
 },
 "04-14": {
 "y": 1897,
-"t": "Fire swept the village of Lorenzo beside Boulder Creek, nearly wiping it out with about $15,000 in losses; it made news across California.",
+"t": "Fire destroyed two hotels and the town hall in Lorenzo. Estimates in the next day's newspapers ranged from $12,000 to $15,000.",
 "s": "California newspapers (CDNC), 1897-04-15",
 "k": "ev"
 },
@@ -877,7 +877,7 @@
 },
 "05-17": {
 "y": 1940,
-"t": "Boulder Creek's McKinley Bell was first rung by President McKinley, electrically from Washington, to open an 1897 San Francisco fair before the hose company bought it.",
+"t": "The Santa Cruz Evening News attributed the name of Boulder Creek's McKinley Bell to a story that the president rang it remotely for San Francisco's Golden Jubilee Fair.",
 "s": "California Digital Newspaper Collection",
 "k": "pub"
 },
@@ -1818,10 +1818,10 @@
 },
 "10-10": {
 "y": 1976,
-"t": "Baseball slugger Pat Burrell, a two-time World Series champion remembered as a Boulder Creek native and one-time San Lorenzo Valley High student, was born.",
-"s": "Wikipedia: Pat Burrell",
+"t": "Pat Burrell was born in Eureka Springs, Arkansas. He grew up in Boulder Creek and went on to win two World Series.",
+"s": "Society for American Baseball Research, Pat Burrell",
 "k": "ev",
-"u": "https://en.wikipedia.org/wiki/Pat_Burrell"
+"u": "https://sabr.org/bioproj/person/pat-burrell/"
 },
 "10-11": {
 "y": 1922,
@@ -2004,7 +2004,7 @@
 },
 "11-08": {
 "y": 1921,
-"t": "The P.T.A. staged a Tom Thumb wedding at Sweeney's Hall with about 25 children ages three to ten playing the midgets, raising $73.",
+"t": "About 25 children ages three to ten took part in a Tom Thumb wedding at Sweeney's Hall. The P.T.A. raised $73.",
 "s": "Community (Boulder Creek), 1921-11-12",
 "k": "ev"
 },
@@ -2017,7 +2017,7 @@
 },
 "11-11": {
 "y": 1916,
-"t": "Citing high paper costs and unpaid subscriptions, Mountain Echo publisher Luther McQuesten printed an issue on leaves gathered in the forest, the first of three such November issues.",
+"t": "Publisher Luther McQuesten printed an issue of Boulder Creek's Mountain Echo on leaves gathered in the forest.",
 "s": "Boulder Creek Local history archive",
 "k": "ev"
 },
