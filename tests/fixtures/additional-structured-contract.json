@@ -22,7 +22,7 @@
       "name": "Integrity Automotive Service",
       "verified_at": "2026-07-17",
       "field": "hours_text",
-      "expected_value": "Monday-Saturday 8am-5pm; confirm Sunday hours with the shop"
+      "expected_value": "Monday through Friday 8 a.m. to 5 p.m. Saturday 8 a.m. to 4 p.m. Closed Sunday."
     },
     {
       "name": "Burrell School Vineyards & Winery",
@@ -198,7 +198,7 @@
     },
     {
       "name": "Integrity Automotive Service",
-      "after": "<li><strong><a href=\"https://www.smogcheckscottsvalley.com/\" rel=\"nofollow noopener\">Integrity Automotive Service</a></strong> <em>Auto repair and smog</em> Independent auto-repair shop and smog-check station in Scotts Valley handling general repair, brakes, tires, engine and transmission work, and oil changes.<br><span class=\"bcl-sr-meta\">107-A Whispering Pines Drive, Scotts Valley · <a href=\"tel:8314399631\">831-439-9631</a> · Monday-Saturday 8am-5pm; confirm Sunday hours with the shop · Verified 2026-07-17</span></li>"
+      "after": "<li><strong><a href=\"https://www.smogcheckscottsvalley.com/\" rel=\"nofollow noopener\">Integrity Automotive Service</a></strong> <em>Auto repair and smog</em> Independent auto-repair shop and smog-check station in Scotts Valley handling general repair, brakes, tires, engine and transmission work, and oil changes.<br><span class=\"bcl-sr-meta\">107-A Whispering Pines Drive, Scotts Valley · <a href=\"tel:8314399631\">831-439-9631</a> · Monday through Friday 8 a.m. to 5 p.m. Saturday 8 a.m. to 4 p.m. Closed Sunday. · Verified 2026-07-17</span></li>"
     },
     {
       "name": "Burrell School Vineyards & Winery",

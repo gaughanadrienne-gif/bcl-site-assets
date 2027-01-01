@@ -10,10 +10,22 @@ const jobs = read('data/jobs.json').jobs;
 const dir = read('data/directory.json');
 const fixture = read('tests/fixtures/additional-structured-contract.json');
 
+// The October cohort is deliberately independent of the rotating public feed.
+// Its deadline-free examples cover pay, location and review labels. The live
+// search projection below still checks every posting and its multiplicity.
+const examples = read('tests/fixtures/reviewed-job-examples.json').jobs.map(row => {
+  const {title, canonical_url, source} = specs.find(spec => spec.id === row.id);
+  return {title, canonical_url, source, ...row};
+});
+test('every reviewed posting has exactly one historical contract', () => {
+  const ids = examples.concat(fixture.non_public_job_contracts).map(row => row.id);
+  assert.deepEqual(ids.sort(), specs.map(row => row.id).sort());
+});
+
 test('newly disclosed ordinary pay participates in listed-pay and comparable bands', () => {
   const spec = specs.find(s => s.fields.salary_disclosed && ['hour','year'].includes(s.fields.salary_period));
   assert.ok(spec);
-  const job = jobs.find(j => j.id === spec.id);
+  const job = examples.find(j => j.id === spec.id);
   assert.equal(spec.accepted_presence.salary_disclosed[0].value, false);
   const expected = job.salary_min / (job.salary_period === 'hour' ? 1 : 2080);
   assert.equal(t.jobHourlyEquivalent(job), expected);
@@ -23,7 +35,7 @@ test('newly disclosed ordinary pay participates in listed-pay and comparable ban
 });
 
 test('reviewed non-annual pay stays listed, visible and outside hourly bands', () => {
-  const nonAnnual = jobs.filter(j => specs.some(s => s.id === j.id) && ['day','season','teaching_unit_semester'].includes(j.salary_period));
+  const nonAnnual = examples.filter(j => specs.some(s => s.id === j.id) && ['day','season','teaching_unit_semester'].includes(j.salary_period));
   assert.ok(nonAnnual.length > 10);
   for (const j of nonAnnual) {
     assert.equal(t.jobHourlyEquivalent(j), null, j.title);
@@ -34,7 +46,7 @@ test('reviewed non-annual pay stays listed, visible and outside hourly bands', (
   }
 });
 test('unit labels preserve conditional doctoral pay and are not duplicated', () => {
-  const detailed = jobs.find(j => /eligible annual doctoral stipend/.test(j.salary_text));
+  const detailed = examples.find(j => /eligible annual doctoral stipend/.test(j.salary_text));
   assert.ok(detailed);
   assert.equal(t.jobSalaryText(detailed), detailed.salary_text);
   assert.match(t.jobSalaryText(detailed), /\$111 per unit/);
@@ -42,11 +54,11 @@ test('unit labels preserve conditional doctoral pay and are not duplicated', () 
   assert.equal(t.jobSalaryText(comma), comma.salary_text);
   const season = {salary_disclosed:true, salary_period:'season', salary_text:'Season Stipend $4,512 Stipend'};
   assert.equal(t.jobSalaryText(season), season.salary_text);
-  const day = jobs.find(j => j.salary_period === 'day' && /8 hours Daily/.test(j.salary_text));
+  const day = examples.find(j => j.salary_period === 'day' && /8 hours Daily/.test(j.salary_text));
   assert.equal(t.jobSalaryText(day), day.salary_text);
 });
 test('hybrid mathematics stays local and is visible on cards and home', () => {
-  const job = jobs.find(j => j.id === '99e5c266f229e75feffe9aa817083c10e860e40c');
+  const job = examples.find(j => j.id === '99e5c266f229e75feffe9aa817083c10e860e40c');
   assert.equal(t.jobTab(job), 'local');
   assert.equal(job.city, 'Aptos');
   for (const html of [t.jobCard(job), t.homeJobRow(job)]) {
@@ -57,20 +69,34 @@ test('hybrid mathematics stays local and is visible on cards and home', () => {
 });
 test('a pay review does not claim a location or schedule review', () => {
   const spec = specs.find(s => 'salary_disclosed' in s.fields && !('city' in s.fields));
-  const job = jobs.find(j => j.id === spec.id);
+  const job = examples.find(j => j.id === spec.id);
   const html = t.jobCard(job);
   assert.match(html, /Job details checked 2026-10-12/);
   assert.doesNotMatch(html, /Location\/schedule checked/);
 });
-test('exact search mirrors match corrected locations/mode without dropping records', () => {
-  const search = read('data/search-index.json').records;
+function searchProjection(job) {
+  const where = [job.city, job.state].filter(Boolean).join(', ');
+  const description = [job.employer_name, where, job.description_summary].filter(Boolean).join(' ').trim();
+  const first = Array.from(description).slice(0,150).join('');
+  const snippet = first === description ? first : first.replace(/ [^ ]*$/, '') + '...';
+  return {t:'job', n:job.title, u:'/jobs', s:snippet,
+    k:[job.category, job.employment_type, job.work_mode].filter(Boolean).join(' ')};
+}
+test('reviewed search results preserve corrected cities and work modes', () => {
+  assert.equal(fixture.search.length, 15);
   for (const mirror of fixture.search) {
-    const matches = search.filter(r => r.t === 'job' && r.n === mirror.after.n && r.s === mirror.after.s && r.k === mirror.after.k);
-    assert.equal(matches.length, 1, mirror.id);
+    const row = examples.find(j => j.id === mirror.id);
+    assert.ok(row, mirror.id);
+    assert.deepEqual(searchProjection(row), mirror.after, mirror.id);
   }
 });
+test('current job results preserve location, mode, deadline and duplicate titles', () => {
+  const actual = read('data/search-index.json').records.filter(r => r.t === 'job');
+  const key = r => JSON.stringify([r.n, r.u, r.s, r.k, r.deadline || '']);
+  assert.deepEqual(actual.map(key).sort(), jobs.map(j =>
+    key({...searchProjection(j), deadline:j.application_deadline})).sort());
+});
 test('directory fallback carries exactly corrected card text and callable phone', () => {
-  assert.equal(dir.updated, '2026-09-26'); // Corrections do not renew verification.
   const source = fs.readFileSync(path.join(root,'squarespace/static_block_snippets/DIRECTORY_PASTE_ME.js'),'utf8');
   const literal = source.match(/var FRAG = ("(?:\\.|[^"\\])*");/s)[1];
   const fragment = JSON.parse(literal);
@@ -79,7 +105,15 @@ test('directory fallback carries exactly corrected card text and callable phone'
   }
   assert.match(fragment, /tel:8552845239/);
   assert.doesNotMatch(fragment, /tel:8552845233/);
-  assert.ok(fragment.includes('last updated '+dir.updated));
+  // A directory refresh does not re-verify every business.
+  assert.ok(fragment.includes(dir.listings.length + ' listings. Check each entry for its verification date.'));
+  assert.equal((fragment.match(/<li>/g) || []).length, dir.listings.length);
+  for (const expected of fixture.directory) {
+    const live = dir.listings.find(row => row.name === expected.name);
+    assert.ok(live, expected.name);
+    assert.equal(live[expected.field], expected.expected_value);
+    assert.equal(live.verified_at, expected.verified_at);
+  }
 });
 test('service qualifiers stay conservative while regular hours parse', () => {
   const find = name => dir.listings.find(d => d.name.includes(name));

@@ -15,9 +15,17 @@ FIXTURE=json.loads((ROOT/'tests/fixtures/additional-structured-contract.json').r
 JOBS=json.loads((ROOT/'data/jobs.json').read_text(encoding='utf-8'))['jobs']
 NON_PUBLIC={c['id']:c for c in FIXTURE['non_public_job_contracts']}
 
+# Historical corrections have an expiry date. Exercise the reviewed inputs
+# even after the posting leaves the current feed or returns with new terms.
+EXAMPLES = {row['id']: row for row in json.loads(
+    (ROOT/'tests/fixtures/reviewed-job-examples.json').read_text(encoding='utf-8')
+)['jobs']}
+
 def contract_job(spec):
-    live=next((j for j in JOBS if j['id']==spec['id']),None)
-    return deepcopy(live if live is not None else NON_PUBLIC[spec['id']]['after'])
+    if spec['id'] in NON_PUBLIC:
+        return deepcopy(NON_PUBLIC[spec['id']]['after'])
+    return {**{k: spec[k] for k in ('title', 'canonical_url', 'source')},
+            **deepcopy(EXAMPLES[spec['id']])}
 
 def original(spec):
     # Reconstruct a parser input from the reviewed presence/value guard, without
