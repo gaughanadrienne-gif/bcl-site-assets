@@ -1891,8 +1891,8 @@
         activeGroup = "";
         openBox.checked = false;
         bcBox.checked = false;
-        if (dining) dining.reset();
         visibleLimit = batchSize;
+        if (dining) dining.reset();
         render(true);
         input.focus();
       });
@@ -7331,7 +7331,7 @@ function initBclSectionJumps(doc) {
       ".hb-btn,.bcl-mapbtn{border-radius:0 !important;font-family:Inter,Arial,sans-serif !important;font-weight:700 !important;letter-spacing:.03em !important;text-transform:none !important;}",
       ".hb-btn{background:#a54024 !important;border:1px solid #a54024 !important;color:#fff !important;}",
       ".hb-btn:hover{background:#82301d !important;border-color:#82301d !important;}.hb-btn:focus-visible{outline:3px solid #102f2b !important;outline-offset:4px;}",
-      "body .bcl-chip.bcl-sq,body .bcl-chip span,body .bcl-cat-head span,body .bcl-count,body .bcl-event-date,body .bcl-event-cat,body .bcl-ics,body .bcl-verified,body .bcl-dir-verified,body .bcl-dir-sub,body .bcl-dir-badge.bcl-sq{font-size:max(13px,.8125rem)!important;line-height:1.45!important;}",
+      "body .bcl-tier-divider,body .bcl-load-more button,body .bcl-recent-date,body .bcl-badge,body .bcl-chip.bcl-sq,body .bcl-chip span,body .bcl-cat-head span,body .bcl-count,body .bcl-event-date,body .bcl-event-cat,body .bcl-ics,body .bcl-verified,body .bcl-dir-verified,body .bcl-dir-sub,body .bcl-dir-badge.bcl-sq{font-size:max(13px,.8125rem)!important;line-height:1.45!important;}",
       ".bcl-mapbtn{background:transparent !important;border:1px solid #173f36 !important;color:#173f36 !important;}",
       ".bcl-mapbtn:hover{background:#173f36 !important;color:#fff !important;}",
       ".header-menu .theme-btn--primary,.header-menu .btn,.header-actions .btn,.header-skip-link{border-radius:0 !important;font-family:Inter,Arial,sans-serif !important;}",
@@ -8029,7 +8029,46 @@ function initBclSectionJumps(doc) {
   }
   /* ===== end Batch C ===== */
 
+  // Retire only the dated 2026 guide and its companion promotion after Jan 1 Pacific.
+  function seasonalDining() {
+    var panel = document.querySelector("details.seasonal #holiday-dining");
+    var card = panel && panel.closest("details.seasonal");
+    var link = document.querySelector('a[href="/food#holiday-dining"]');
+    var promo = link && link.closest("li");
+    if (card && card.textContent.indexOf("Dec 24, 2026 to Jan 1, 2027") < 0) card = null;
+    if (promo && link.textContent.trim() !== "Where can we eat over Christmas and New Year’s?") promo = null;
+    if (!card && !promo) return;
+    var cutoff = Date.parse("2027-01-02T00:00:00-08:00"), timer;
+    function update() {
+      clearTimeout(timer);
+      var left = cutoff - Date.now();
+      if (left > 0) {
+        timer = setTimeout(update, Math.min(86400000, left));
+        return;
+      }
+      if (card) {
+        var note = card.nextElementSibling;
+        if (note && note.matches(".weekly-notice") && note.textContent.indexOf("Check holiday service separately") >= 0) note.remove();
+        card.remove();
+      }
+      if (promo) {
+        var group = promo.closest("details");
+        var label = group && group.querySelector("summary small");
+        if (label && label.textContent.trim() === "Food pickups, room rentals, classes, kids and holiday meals") {
+          label.textContent = "Food pickups, room rentals, classes and kids";
+        }
+        promo.remove();
+      }
+      window.removeEventListener("pageshow", update);
+      document.removeEventListener("visibilitychange", update);
+    }
+    window.addEventListener("pageshow", update);
+    document.addEventListener("visibilitychange", update);
+    update();
+  }
+
   function boot() {
+    seasonalDining();
     legacyFullWidthFallback();
     injectCSS();
     initHeaderMenuA11y();
@@ -8199,5 +8238,5 @@ function update(){
 box.addEventListener('input',update);box.addEventListener('change',update);update();
 })();
 
-if(document.querySelector("#holiday-dining"))(function(){function reveal(){if(location.hash==='#holiday-dining'){const el=document.querySelector('.seasonal');el.open=true;el.scrollIntoView()}}window.addEventListener('hashchange',reveal);reveal()})();
+if(document.querySelector("#holiday-dining"))(function(){function reveal(){if(location.hash==='#holiday-dining'){const el=document.querySelector('#holiday-dining')?.closest('details.seasonal');if(!el)return;el.open=true;el.scrollIntoView()}}window.addEventListener('hashchange',reveal);reveal()})();
 })();
