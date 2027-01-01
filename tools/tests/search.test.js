@@ -162,3 +162,19 @@ test("Ask a Local has its own section, result group and article paths", () => {
   assert.deepEqual(logic.groupHits(answers.map((rec) => ({rec}))).map((g) => g.label), ["Ask a Local"]);
   answers.forEach((r) => assert.match(logic.toolSearchHref(r), /^\/ask-a-local\/[a-z0-9-]+$/));
 });
+
+test("outage lookup works without the index and avoids duplicate destinations", () => {
+  for (const q of ["PG&E", "power outage", "PG & E", "pge outages", "no power", "outage map", "power out 95006"]) {
+    for (const records of [[], R]) {
+      const hits = logic.searchRecords(records, q, 40);
+      const results = logic.groupHits(hits).flatMap(g => g.items);
+      assert.equal(results[0].u, "https://pgealerts.alerts.pge.com/outage-tools/outage-map/");
+      assert.equal(results[1].u, "/mountain-status");
+      assert.equal(results.filter(x => x.u === "/mountain-status").length, 1);
+      if (records.length) assert.equal(results.find(x => x.t === "business").n, "Pacific Gas and Electric Company");
+    }
+  }
+  assert.equal(logic.searchRecords([], "power outage plan", 40).length, 0);
+  assert.equal(logic.searchRecords([], "map", 1)[0].rec.u, "/map");
+  assert.equal(logic.searchRecords([], "lost and found", 1)[0].rec.u, "https://reports.bouldercreeklocal.com/community-reports");
+});

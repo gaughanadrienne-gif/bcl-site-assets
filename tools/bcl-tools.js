@@ -866,7 +866,7 @@
     if (state.q) tags.push(["q", "Search: " + state.q]);
     if (state.category) tags.push(["category", state.category]);
     else if (state.group) tags.push(["group", state.group]);
-    if (state.open) tags.push(["open", "Open now"]);
+    if (state.open) tags.push(["open", state.openLabel || "Open now"]);
     if (state.local) tags.push(["local", "In Boulder Creek"]);
     if (!tags.length) return "";
     var h = tags.map(function (t) {
@@ -1557,9 +1557,16 @@
     return String(text || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").trim().replace(/\s+/g, " ");
   }
 
+  // Only route direct lookups. Preserve normal results for broader questions.
+  function powerLookup(q) {
+    var key = listingWords(q).replace(/\bpg\s*(?:&|and)?\s*e\b/g, "pge");
+    return /^(?:pge|(?:pge )?(?:power|power out|no power|blackout|psps|(?:power |electric |electricity )?outages?(?: map| status)?))(?: 95006| boulder creek)?$/.test(key);
+  }
+
   function listingMatch(l, q, directory) {
     var detail = listingWords([l.name, l.subcategory, l.description].join(" "));
     if (!directory) return detail.indexOf(q) >= 0;
+    if (powerLookup(q) && l.name === "Pacific Gas and Electric Company") return true;
     var service = listingWords(l.subcategory);
     if (q === "tow") return /\btow(?:ing|s|ed)?\b/.test(detail);
     if (/^electricians?$/.test(q)) return /\belectrical\b/.test(service);
@@ -1616,7 +1623,7 @@
         '<select aria-label="Jump to category"><option value="">All categories</option>' +
         buildCategoryOptions(cats) +
         "</select>" +
-        '<label class="bcl-checklabel"><input type="checkbox" class="bcl-open-now"> Open now</label>' +
+        '<label class="bcl-checklabel"><input type="checkbox" class="bcl-open-now"> <span class="bcl-open-label">Open now</span></label>' +
         '<label class="bcl-checklabel"><input type="checkbox" class="bcl-bc-only"> In Boulder Creek</label>' +
         '<button type="button" class="bcl-filter-reset">Reset filters</button>' +
         "</div>" +
@@ -1738,6 +1745,8 @@
         var now = new Date();
         var holiday = openNowHoliday(now);
         var hideOpen = !!(holiday && holiday.hide);
+        var openLabel = holiday ? "Within posted hours" : "Open now";
+        root.querySelector(".bcl-open-label").textContent = openLabel;
         openBox.parentNode.style.display = hideOpen ? "none" : "";
         if (hideOpen) openBox.checked = false;
         note.textContent = holiday ? holiday.note : "";
@@ -1775,7 +1784,7 @@
           rows.length + " of " + all.length + " listings" + updatedSuffix(data.updated);
         reportSearch(q, rows.length);
         var activeBox = root.querySelector(".bcl-active-filters");
-        if (activeBox) activeBox.innerHTML = activeFilterTagsHTML({ q: (input.value || "").trim(), category: cat, group: cat ? "" : activeGroup, open: openNow, local: bcOnly });
+        if (activeBox) activeBox.innerHTML = activeFilterTagsHTML({ q: (input.value || "").trim(), category: cat, group: cat ? "" : activeGroup, open: openNow, openLabel: openLabel, local: bcOnly });
         if (!rows.length) {
           var foodLink = root.id === "bcl-directory" && q.trim()
             ? ' <a class="bcl-food-fallback" href="/food">Search Food &amp; Drink</a>.'
@@ -1800,7 +1809,9 @@
           if (left > 0) moreBtn.textContent = "Load " + Math.min(batchSize, left) + " more";
         }
         if (openNow) {
-          note.textContent = (holiday ? holiday.note + " " : "") + "Open now uses posted hours in Pacific time. Only listings with readable hours showing open are included. Turn it off to see places with unknown or conditional hours, and confirm with the business before visiting.";
+          note.textContent = holiday
+            ? "This filter uses regular posted hours in Pacific time. Holiday hours may differ. Call before you go."
+            : "Open now uses posted hours in Pacific time. Only listings with readable hours showing open are included. Turn it off to see places with unknown or conditional hours, and confirm with the business before visiting.";
         }
       }
       var note = document.createElement("div");
@@ -1910,6 +1921,7 @@
         render(false);
       });
       render(false);
+      onToolReturn(root, function () { render(false); });
       /* A search hit or a shared filter link lands here with ?q= or ?category=.
          On a phone the matching card sat two screens below the page hero with
          nothing above it to show the search had worked. Bring the result count
@@ -3993,7 +4005,7 @@ function initBclSectionJumps(doc) {
     if (!c) return false;
     var endKey = end.y + "-" + pad2(end.mo) + "-" + pad2(end.d) + "T" + pad2(end.h) + ":" + pad2(end.mi || 0);
     var nowKey = c.year + "-" + pad2(c.month) + "-" + pad2(c.date) + "T" + pad2(c.hour) + ":" + pad2(c.minute);
-    return endKey < nowKey;
+    return endKey <= nowKey;
   }
 
   /* Homepage board only (2026-11-18). nextEvents puts every ongoing run first,
@@ -4615,17 +4627,41 @@ function initBclSectionJumps(doc) {
     first.insertAdjacentElement("afterend", invite);
   }
 
+  // A suspended page can cross a closing time, midnight or a holiday boundary.
+  function onToolReturn(root, update) {
+    function refresh(e) {
+      if (root.isConnected === false) {
+        document.removeEventListener("visibilitychange", refresh);
+        window.removeEventListener("pageshow", refresh);
+      } else if (!document.hidden && (e.type !== "pageshow" || e.persisted)) {
+        update();
+      }
+    }
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", refresh);
+  }
+
+  // Keep the reviewed closure notice visible alongside a result even when
+  // the short, indexed preview predates the notice.
+  function eventSearchNotice(rec, events) {
+    if (!rec || rec.t !== "event" || !Array.isArray(events)) return "";
+    var day = String(rec.s || "").slice(0, 10);
+    var event = events.find(function (e) {
+      return e.title === rec.n && String(e.start || "").slice(0, 10) === day;
+    });
+    return event && /\b(?:closed|closures?)\b/i.test(event.notice || "") ? event.notice : "";
+  }
+
   function initEvents(root) {
     root.innerHTML = '<div class="bcl-count">Loading events…</div>';
     fetchJSON(REPO + "/data/events.json").then(function (data) {
-      var now = eventTodayKey();
-      var all = (data.events || []).filter(function (e) {
-        var p = evParts(e.end || e.start);
-        return p && p.y + "-" + pad2(p.mo) + "-" + pad2(p.d) >= now;
-      });
+      var loadedAt = new Date();
+      var now = eventTodayKey(loadedAt);
+      var source = data.events || [];
+      var all = source.filter(function (e) { return eventIsCurrentForSearch(e, loadedAt, now); });
       /* Stable handle for the calendar button: the feed has no ids, and a
          position in the rendered list changes every time a filter does. */
-      all.forEach(function (e, i) { if (!e.id) e.id = "bclev" + i; });
+      source.forEach(function (e, i) { if (!e.id) e.id = "bclev" + i; });
 
       if (!all.length) {
         root.innerHTML =
@@ -4741,6 +4777,9 @@ function initBclSectionJumps(doc) {
         var q = (input.value || "").toLowerCase();
         var cat = catSel.value;
         var mode2 = activeRange();
+        var at = new Date();
+        now = eventTodayKey(at);
+        all = source.filter(function (e) { return eventIsCurrentForSearch(e, at, now); });
         chipBtns.forEach(function (b) {
           var on = b.hasAttribute("data-free") ? freeOnly : b.getAttribute("data-town") === town;
           b.className = on ? "bcl-on" : "";
@@ -4780,7 +4819,7 @@ function initBclSectionJumps(doc) {
         var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         /* Day headers: Today, Tomorrow, then the weekday and date. */
         function monthKey(e) {
-          if (evIsOngoing(e, now)) return "Running now";
+          if (evIsOngoing(e, now)) return "Ongoing events and exhibits. Check hours before visiting.";
           var p = evParts(e.start);
           return p ? eventDayHeading(p, now) : "Undated";
         }
@@ -4893,6 +4932,15 @@ function initBclSectionJumps(doc) {
         else { count.setAttribute("tabindex", "-1"); count.focus(); }
       });
       render();
+      onToolReturn(root, render);
+      // Do not rebuild the list while a reader is using it unless the day
+      // changed or a known end time has passed.
+      var clock = setInterval(function () {
+        if (!root.isConnected) { clearInterval(clock); return; }
+        if (document.hidden) return;
+        var at = new Date(), day = eventTodayKey(at);
+        if (day !== now || all.some(function (e) { return !eventIsCurrentForSearch(e, at, day); })) render();
+      }, 30000);
     }).catch(function () {
       unavailable(root, "The events calendar", "");
     });
@@ -5269,7 +5317,8 @@ function initBclSectionJumps(doc) {
   function rightNowStatic() {
     return '<div class="bcl-card" id="bcl-st-power" data-kind="Power · official links">' +
       '<div class="bcl-name">Power</div>' +
-      '<div class="bcl-actionrow"><a href="https://pgealerts.alerts.pge.com/outage-tools/outage-map/" target="_blank" rel="noopener">See the 95006 outage map</a></div>' +
+      '<div class="bcl-actionrow"><a href="https://pgealerts.alerts.pge.com/outage-tools/outage-map/" target="_blank" rel="noopener">Search PG&amp;E’s outage map by address</a></div>' +
+      '<p>BCL does not track outages. Choose Current Outages on PG&amp;E’s map. During widespread outages, updates can take up to 30 minutes. Future PSPS Outages is a separate tab.</p>' +
       '<div class="bcl-actionrow"><a href="https://www.pge.com/en/account/manage-my-account/online-account-preferences/outage-alerts.html" target="_blank" rel="noopener">Get outage alerts for your address</a></div>' +
       '<div class="bcl-actionrow">Report an outage: <a href="tel:18007435002">1-800-743-5002</a></div>' +
       '<div class="bcl-meta">Downed line? Call 911 first, then PG&amp;E at 1-800-743-5000.</div></div>' +
@@ -5390,7 +5439,8 @@ function initBclSectionJumps(doc) {
     nav.id = 'bcl-status-shortcuts';
     nav.className = 'bcl-status-shortcuts';
     nav.setAttribute('aria-label', 'Official roads, power and alerts');
-    nav.innerHTML = '<a href="https://www.cruzaware.org/">CruzAware alerts</a>' + '<a href="https://quickmap.dot.ca.gov/">State roads</a>' +
+    nav.innerHTML = '<a href="https://www.cruzaware.org/">Sign up for CruzAware</a>' + '<a href="https://quickmap.dot.ca.gov/">State roads</a>' +
+      '<a href="https://santacruzcountyca.gov/Default.aspx?TabID=7953">County emergency updates and evacuation map</a>' +
       '<a href="https://experience.arcgis.com/experience/09f637a4d84946edbb5aab283766c9de/">County roads</a>' +
       '<a href="https://pgealerts.alerts.pge.com/outage-tools/outage-map/">Power outages</a>' +
       '<a href="https://www.watchduty.org/">Watch Duty</a>' +
@@ -5424,7 +5474,7 @@ function initBclSectionJumps(doc) {
     if (alerts.length) {
       return '<div class="bcl-verdict is-alert" role="alert"><div class="bcl-verdict-mark" aria-hidden="true">!</div><div>' +
         '<div class="bcl-verdict-title">' + (alerts.length === 1 ? "Weather alert in effect: " : alerts.length + " weather alerts in effect: ") + esc(alerts.join(", ")) + '</div>' +
-        '<p>See <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222">local NWS details</a> and <a href="https://www.cruzaware.org/">CruzAware alerts</a>. ' + esc(roadLine) + '</p>' +
+        '<p>See <a href="https://forecast.weather.gov/MapClick.php?lat=37.1261&amp;lon=-122.1222">local NWS details</a>. <a href="https://www.cruzaware.org/">Sign up for CruzAware</a>. ' + esc(roadLine) + '</p>' +
         '</div></div>';
     }
     return '<div class="bcl-verdict is-neutral" role="status"><div class="bcl-verdict-mark" aria-hidden="true">i</div><div>' +
@@ -6824,11 +6874,15 @@ function initBclSectionJumps(doc) {
     });
   }
 
-  function eventIsCurrentForSearch(event, todayOpt) {
+  function eventIsCurrentForSearch(event, todayOpt, todayKeyOpt) {
     var end = evParts((event && event.end) || (event && event.start));
     if (!end) return false;
     var endKey = end.y + "-" + pad2(end.mo) + "-" + pad2(end.d);
-    return endKey >= eventTodayKey(todayOpt);
+    var day = todayKeyOpt || eventTodayKey(todayOpt);
+    // A date alone has no clock. Only compare explicit local end times when
+    // the caller supplies an instant, or requests the current time.
+    if (endKey !== day) return endKey > day;
+    return (todayOpt != null && !isDateLike(todayOpt)) || !evHasEnded(event, todayOpt);
   }
 
   /* The search index intentionally contains the full feed, including past
@@ -6844,9 +6898,10 @@ function initBclSectionJumps(doc) {
     var active = null;
     if (Array.isArray(events)) {
       active = {};
+      var day = eventTodayKey(todayOpt);
       events.forEach(function (event) {
         var start = evParts(event && event.start);
-        if (start && eventIsCurrentForSearch(event, todayOpt)) {
+        if (start && eventIsCurrentForSearch(event, todayOpt, day)) {
           var eventKey = String(event.title || "").trim().toLowerCase() + "\n" +
             start.y + "-" + pad2(start.mo) + "-" + pad2(start.d);
           active[eventKey] = true;
@@ -6897,9 +6952,25 @@ function initBclSectionJumps(doc) {
   function searchRecords(records, q, limit) {
     var terms = searchTerms(q);
     if (!terms.length) return [];
+    // Keep verified destinations available even when the index cannot load.
     var hits = [];
+    function direct(name, url, rank) {
+      hits.push({ rec: { t: "page", n: name, u: url }, score: rank, i: -rank });
+    }
+    var power = powerLookup(q);
+    if (power) {
+      direct("Search PG&E’s outage map by address", "https://pgealerts.alerts.pge.com/outage-tools/outage-map/", 2000);
+      direct("Mountain Status", "/mountain-status", 1900);
+    } else if (listingWords(q) === "map") {
+      direct("Local map", "/map", 2000);
+    } else if (/^lost (?:&|and) found$/.test(listingWords(q))) {
+      direct("Lost & Found", "https://reports.bouldercreeklocal.com/community-reports", 2000);
+    }
+    var pinned = hits.map(function (h) { return h.rec.u; });
     for (var i = 0; i < records.length; i++) {
-      var sc = scoreRecord(records[i], terms);
+      if (pinned.indexOf(records[i].u) !== -1) continue;
+      var sc = power && records[i].t === "business" && records[i].n === "Pacific Gas and Electric Company"
+        ? 1800 : scoreRecord(records[i], terms);
       if (sc > 0) hits.push({ rec: records[i], score: sc, i: i });
     }
     hits.sort(function (a, b) {
@@ -6968,6 +7039,10 @@ function initBclSectionJumps(doc) {
     var btn = triggers[0];
 
     var overlay = null, records = null, loading = false, active = -1, rows = [];
+    var sourceRecords = null, sourceEvents = null;
+    onToolReturn(document.documentElement, function () {
+      if (overlay) overlay.querySelector(".bcl-search-input").dispatchEvent(new Event("input"));
+    });
     var returnFocus = btn;
 
     function close() {
@@ -7027,7 +7102,7 @@ function initBclSectionJumps(doc) {
         html += '<p class="bcl-search-group">' + esc(g.label) + "</p>";
         g.items.forEach(function (r) {
           html += '<a class="bcl-search-hit" href="' + esc(toolSearchHref(r, records)) + '"><strong>' + esc(r.n) + "</strong>" +
-            (r.s ? "<span>" + esc(r.s) + "</span>" : "") + "</a>";
+            (r.s ? "<span>" + esc(eventSearchNotice(r, sourceEvents) || r.s) + "</span>" : "") + "</a>";
         });
       });
       out.innerHTML = html;
@@ -7061,13 +7136,20 @@ function initBclSectionJumps(doc) {
       render([], "");
 
       function run() {
+        if (!overlay || !overlay.contains(input)) return;
         var q = input.value.trim();
         if (!records) {
-          overlay.querySelector(".bcl-search-results").innerHTML =
-            '<p class="bcl-search-hint">Loading the index...</p>';
+          var directHits = searchRecords([], q, 40);
+          rows = []; active = -1;
+          if (directHits.length) render(directHits, q);
+          else overlay.querySelector(".bcl-search-results").innerHTML = loading
+            ? '<p class="bcl-search-hint">Loading the index...</p>'
+            : '<p class="bcl-search-hint">Search is unavailable right now. ' +
+              'The <a href="/directory">directory</a> and <a href="/around-town">archive</a> still work.</p>';
           return;
         }
-        render(searchRecords(filterActiveJobSearchRecords(records, new Date()), q, 40), q);
+        records = filterCurrentSearchRecords(sourceRecords, sourceEvents, new Date());
+        render(searchRecords(records, q, 40), q);
       }
       input.addEventListener("input", run);
 
@@ -7078,14 +7160,13 @@ function initBclSectionJumps(doc) {
             return { index: d, events: (eventData && eventData.events) || [] };
           }).catch(function () { return { index: d, events: null }; });
         }).then(function (bundle) {
-          records = filterCurrentSearchRecords((bundle.index && bundle.index.records) || [], bundle.events, new Date());
+          sourceRecords = records = (bundle.index && bundle.index.records) || [];
+          sourceEvents = bundle.events;
           loading = false;
-          run();
+          if (overlay) overlay.querySelector(".bcl-search-input").dispatchEvent(new Event("input"));
         }).catch(function () {
           loading = false;
-          overlay && (overlay.querySelector(".bcl-search-results").innerHTML =
-            '<p class="bcl-search-hint">Search is unavailable right now. ' +
-            'The <a href="/directory">directory</a> and <a href="/around-town">archive</a> still work.</p>');
+          if (overlay) overlay.querySelector(".bcl-search-input").dispatchEvent(new Event("input"));
         });
       }
     }
@@ -7319,7 +7400,7 @@ function initBclSectionJumps(doc) {
     ].join("\n");
   }
 
-  var A2_ACRONYMS = ["NWS", "AQI", "USGS", "USPS", "THEMAT", "CSLB", "PG&E", "SLV", "SLVWD", "SLVUSD", "CZU", "CAL FIRE", "BCVFD", "NOAA", "CHP", "RSVP", "YMCA", "LLC", "ADA", "DMV", "FAQ", "PDF", "ACIS", "UV", "EV", "ID", "US AQI", "PM2.5", "SCCO", "CA", "KSCO", "II", "III"];
+  var A2_ACRONYMS = ["PSPS", "EPSS", "NWS", "AQI", "USGS", "USPS", "THEMAT", "CSLB", "PG&E", "SLV", "SLVWD", "SLVUSD", "CZU", "CAL FIRE", "BCVFD", "NOAA", "CHP", "RSVP", "YMCA", "LLC", "ADA", "DMV", "FAQ", "PDF", "ACIS", "UV", "EV", "ID", "US AQI", "PM2.5", "SCCO", "CA", "KSCO", "II", "III"];
   var A2_PLACES = ["Boulder Creek", "Santa Cruz", "San Lorenzo", "Ben Lomond", "Felton", "Brookdale", "Big Basin", "Scotts Valley", "Bear Creek", "Zayante", "Lompico", "Los Gatos", "Highway", "California", "Park Hall", "Around Town", "Mountain Status", "On This Day", "Boulder Creek Local"];
   var A2_CAL = ["January", "February", "March", "April", "June", "July", "August", "September", "October", "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Mon", "Tue", "Tues", "Wed", "Thu", "Thur", "Thurs", "Fri", "Sat", "Sun"];
 
@@ -7942,6 +8023,7 @@ function initBclSectionJumps(doc) {
     module.exports.jobEmployerName = jobEmployerName;
     module.exports.jobDepartmentName = jobDepartmentName;
     module.exports.evEndSuffix = evEndSuffix;
+    module.exports.eventSearchNotice = eventSearchNotice;
     module.exports.eventIsCurrentForSearch = eventIsCurrentForSearch;
     module.exports.filterCurrentSearchRecords = filterCurrentSearchRecords;
     module.exports.caltransPlaceLabel = caltransPlaceLabel;
