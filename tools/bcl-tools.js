@@ -3184,6 +3184,38 @@
     return m ? m[1] : "";
   }
 
+  // Squarespace gives all ten filtered URLs the parent collection's settings,
+  // but emits an empty meta description. Respect native copy if it is added.
+  var categoryDescriptions = {
+    "Mountain Living": "Practical guides to living in the Santa Cruz Mountains, from preparing for winter storms and outages to hiring a contractor in Boulder Creek.",
+    "Business Spotlights": "Meet the people behind Boulder Creek shops, restaurants and local services. Read their stories in interviews from the San Lorenzo Valley.",
+    "Community Life": "Get to know Boulder Creek through its galleries, gathering places, volunteer groups and the people who bring neighbors together.",
+    "Local News": "Read Boulder Creek Local reporting on jobs, businesses and changes affecting the San Lorenzo Valley, with local data and context.",
+    "Events": "Explore Boulder Creek events and traditions, from First Friday to fire department fundraisers. Find stories about past celebrations and annual gatherings.",
+    "Local Guides": "Find practical Boulder Creek guides to local shops, family activities, everyday errands and services in the San Lorenzo Valley.",
+    "Outdoors": "Plan a walk or day trip near Boulder Creek with guides to local parks, redwood trails and visiting Big Basin in the Santa Cruz Mountains.",
+    "Business Overviews": "Browse the Boulder Creek Local archive for business overviews. For individual shops, restaurants and services, visit the business directory.",
+    "Town & History": "Explore Boulder Creek history through stories about the railroad, logging towns, Big Basin and the people of the San Lorenzo Valley.",
+    "Food": "Find places to eat in Boulder Creek, from pizza and bakeries to coffee shops. Explore local restaurant guides, takeout and delivery options."
+  };
+
+  function setCategoryDescription(doc, pathname) {
+    var raw = categoryPathOf(pathname);
+    if (!raw) return;
+    var category;
+    try { category = decodeURIComponent(raw.replace(/\+/g, " ")); }
+    catch (_) { return; }
+    if (!Object.prototype.hasOwnProperty.call(categoryDescriptions, category)) return;
+    var meta = doc.head.querySelector('meta[name="description" i]');
+    if (meta && (meta.content || "").trim()) return;
+    if (!meta) {
+      meta = doc.createElement("meta");
+      meta.name = "description";
+      doc.head.appendChild(meta);
+    }
+    meta.content = categoryDescriptions[category];
+  }
+
   function buildCategoryStrip(cats, activeSlug) {
     var out = '<a class="bcl-chip' + (activeSlug ? "" : " is-on") + '" href="/around-town"' +
       (activeSlug ? "" : ' aria-current="page"') + ">All stories</a>";
@@ -8068,6 +8100,7 @@ function initBclSectionJumps(doc) {
   }
 
   function boot() {
+    setCategoryDescription(document, location.pathname);
     seasonalDining();
     legacyFullWidthFallback();
     injectCSS();
@@ -8137,6 +8170,7 @@ function initBclSectionJumps(doc) {
   }
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { fmtPhone: fmtPhone, fmtHours: fmtHours, clockWords: clockWords, sortCaltrans: sortCaltrans, caltransSchedule: caltransSchedule, statusRetrievedHTML: statusRetrievedHTML, fillAQI: fillAQI, fillCaltrans: fillCaltrans, fillRiver: fillRiver, monthYear: monthYear, updatedSuffix: updatedSuffix, todayKey: todayKey, dayAge: dayAge, parseHours: parseHours, isOpenAt: isOpenAt, listingOpenState: listingOpenState, openNowHoliday: openNowHoliday, hoursWindow: hoursWindow, pacificClock: pacificClock, listingCard: listingCard, jobHourlyEquivalent: jobHourlyEquivalent, jobDateKey: jobDateKey, jobPostedWithin: jobPostedWithin, jobEmployers: jobEmployers, PAY_BANDS: PAY_BANDS, icsForEvent: icsForEvent, icsFileName: icsFileName, eventInRange: eventInRange, eventMatchesQuery: eventMatchesQuery, eventCard: eventCard, evIsOngoing: evIsOngoing, evThroughChip: evThroughChip, riverReading: riverReading, riverFloodCategories: riverFloodCategories, riverCardHTML: riverCardHTML, riverAge: riverAge, riverAgeHTML: riverAgeHTML, RIVER_STALE_HOURS: RIVER_STALE_HOURS, caltransCardKey: caltransCardKey, dedupeCaltrans: dedupeCaltrans, checkedRoads: checkedRoads, checkedAlerts: checkedAlerts, alertHeadlineHTML: alertHeadlineHTML, recentRainHTML: recentRainHTML, checkedAir: checkedAir, checkedRain: checkedRain, newerDaily: newerDaily, statusVerdictHTML: statusVerdictHTML, articleDateFromLD: articleDateFromLD, articleDateText: articleDateText, articleCheckedText: articleCheckedText, downloadNameFromHref: downloadNameFromHref, track: track, trackText: trackText, isDateLike: isDateLike, setHeaderMenuA11y: setHeaderMenuA11y, headerMenuFocusables: headerMenuFocusables, containHeaderMenuTab: containHeaderMenuTab, articleMenuJumpLabel: articleMenuJumpLabel, RIVER: RIVER, RAIN: RAIN, RAIN_WY_DAYS: RAIN_WY_DAYS, rainMonthStarts: rainMonthStarts, rainWaterYear: rainWaterYear, rainWaterYearDay: rainWaterYearDay, rainPacificDay: rainPacificDay, rainFreshness: rainFreshness, rainFreshnessHTML: rainFreshnessHTML, rainGapNote: rainGapNote, rainSeasonSummary: rainSeasonSummary, rainRankText: rainRankText, rainSkewNote: rainSkewNote, rainStatsHTML: rainStatsHTML, rainNiceMax: rainNiceMax, rainSeasonChart: rainSeasonChart, rainSeasonLegendHTML: rainSeasonLegendHTML, rainMonthTable: rainMonthTable, rainTotalsChart: rainTotalsChart, rainYearLookup: rainYearLookup, rainOrdinal: rainOrdinal, rainLookupMessage: rainLookupMessage, rainExtremesHTML: rainExtremesHTML, rainStormsHTML: rainStormsHTML, rainControlsHTML: rainControlsHTML, rainMethodHTML: rainMethodHTML, rainHeroHTML: rainHeroHTML, rentalResourcesHTML: rentalResourcesHTML, RENTAL_RESOURCES: RENTAL_RESOURCES, rainLongDate: rainLongDate, rainAgeWords: rainAgeWords, rainInches: rainInches, isLocal: isLocal, localityRank: localityRank, arrangeListings: arrangeListings, listingBadge: listingBadge, badgeIsBoulderCreek: badgeIsBoulderCreek, servesBoulderCreek: servesBoulderCreek, showsServesBoulderCreek: showsServesBoulderCreek, directionsUrl: directionsUrl, SLV_LOCALITIES: SLV_LOCALITIES, orderedCategoryNames: orderedCategoryNames, groupLabelOf: groupLabelOf, buildDirectoryHTML: buildDirectoryHTML, buildCategoryOptions: buildCategoryOptions, buildGroupChips: buildGroupChips, groupBucketOf: groupBucketOf, orderedGroupNames: orderedGroupNames, buildCategoryStrip: buildCategoryStrip, categoryDescriptionFor: categoryDescriptionFor, categoryPathOf: categoryPathOf, CAP_EXEMPT: CAP_EXEMPT, jobTab: jobTab, filterJobs: filterJobs, jobSalaryText: jobSalaryText, jobCard: jobCard, jobAreaLabel: jobAreaLabel, JOB_VALLEY_TOWNS: JOB_VALLEY_TOWNS, jobPostedLine: jobPostedLine, JOB_DATE_MAX_AGE_DAYS: JOB_DATE_MAX_AGE_DAYS, filterRentals: filterRentals, rentalCard: rentalCard, articleSlugFromPath: articleSlugFromPath, ARTICLE_META_FILE: ARTICLE_META_FILE, pageHeadingForPath: pageHeadingForPath, nextEvents: nextEvents, homeRecentArticles: homeRecentArticles, homeBoardEvents: homeBoardEvents, evHasEnded: evHasEnded, homeJobs: homeJobs, homeRentals: homeRentals, homeEventRow: homeEventRow, homeJobRow: homeJobRow, homeRentalRow: homeRentalRow, spotlightWeekStart: spotlightWeekStart, spotlightWeeksApart: spotlightWeeksApart, SPOTLIGHT_MAX_AGE_DAYS: SPOTLIGHT_MAX_AGE_DAYS, spotlightRowIsUsable: spotlightRowIsUsable, spotlightPick: spotlightPick, spotlightItemIsUsable: spotlightItemIsUsable, spotlightCardHTML: spotlightCardHTML, initHomeSpotlight: initHomeSpotlight, residentsGroupsHTML: residentsGroupsHTML, residentsHelpHTML: residentsHelpHTML, RES_GROUPS: RES_GROUPS, homeDailyOrder: homeDailyOrder, SPOTLIGHT_FILE: SPOTLIGHT_FILE, SPOTLIGHT_WEEK_DOW: SPOTLIGHT_WEEK_DOW, pickRelatedArticles: pickRelatedArticles, articleCardHTML: articleCardHTML, searchTerms: searchTerms, scoreRecord: scoreRecord, searchRecords: searchRecords, groupHits: groupHits, toolSearchHref: toolSearchHref, toolSearchState: toolSearchState, toolSearchEmptyMessage: toolSearchEmptyMessage, claimToolRoot: claimToolRoot, SEARCH_ORDER: SEARCH_ORDER, shareCleanTitle: shareCleanTitle, shareCanonicalUrl: shareCanonicalUrl, shareLinks: shareLinks, shareBarHTML: shareBarHTML, initShare: initShare };
+    module.exports.setCategoryDescription = setCategoryDescription;
     module.exports.openResidentsTarget = openResidentsTarget;
     module.exports.fetchJSON = fetchJSON;
     module.exports.isWithdrawnHangout = isWithdrawnHangout;
