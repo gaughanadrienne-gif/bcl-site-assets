@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01",
- "generated_at": "2027-01-01T05:50:15-08:00",
+ "updated": "2027-01-02",
+ "generated_at": "2027-01-02T05:50:13-08:00",
  "gauge": {
   "id": "11160500",
   "name": "San Lorenzo River at Big Trees",
@@ -34,7 +34,7 @@
   "first_water_year": 1937,
   "last_water_year": 2027,
   "excluded_years": 0,
-  "mean_daily_cfs": 129.8,
+  "mean_daily_cfs": 129.9,
   "median_daily_cfs": 32.0,
   "highest_daily_mean": {
    "date": "1955-12-23",
@@ -1999,21 +1999,21 @@
  },
  "current": {
   "wy": 2027,
-  "through": "2026-12-30",
-  "day_index": 91,
-  "latest_daily_mean_cfs": 4350.0,
+  "through": "2027-01-01",
+  "day_index": 93,
+  "latest_daily_mean_cfs": 598.0,
   "missing_days": 2,
-  "median_for_this_day": 57.6,
-  "years_lower_on_this_day": 90,
+  "median_for_this_day": 49.0,
+  "years_lower_on_this_day": 84,
   "years_compared": 90,
   "live": {
-   "discharge_cfs": 670.0,
-   "gage_height_ft": 6.86,
-   "observed": "2027-01-01T05:30:00-08:00",
-   "gage_height_ft_observed": "2027-01-01T05:30:00-08:00",
-   "gage_height_ft_status": "Provisional",
-   "discharge_cfs_observed": "2027-01-01T05:30:00-08:00",
-   "discharge_cfs_status": "Provisional"
+   "discharge_cfs": 418.0,
+   "gage_height_ft": 6.02,
+   "observed": "2027-01-02T05:30:00-08:00",
+   "discharge_cfs_observed": "2027-01-02T05:30:00-08:00",
+   "discharge_cfs_status": "Provisional",
+   "gage_height_ft_observed": "2027-01-02T05:30:00-08:00",
+   "gage_height_ft_status": "Provisional"
   }
  }
 }

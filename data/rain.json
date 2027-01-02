@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01",
- "generated_at": "2027-01-01T05:50:07-08:00",
+ "updated": "2027-01-02",
+ "generated_at": "2027-01-02T05:50:03-08:00",
  "station": {
   "id": "USC00040673",
   "name": "Ben Lomond No. 4",
@@ -376,7 +376,7 @@
   {
    "wy": 2027,
    "missing": 0,
-   "inches": 26.3,
+   "inches": 26.54,
    "accumulated": 0,
    "partial": true
   }
@@ -2220,15 +2220,15 @@
  },
  "current": {
   "wy": 2027,
-  "to_date": 26.3,
-  "through": "2026-12-31",
-  "day_index": 92,
+  "to_date": 26.54,
+  "through": "2027-01-01",
+  "day_index": 93,
   "missing_days": 0,
   "accumulated_days": 0,
   "gaps": [],
   "wet_season_gaps": 0,
-  "normal_to_date": 16.44,
-  "drier_years_to_date": 54,
+  "normal_to_date": 16.56,
+  "drier_years_to_date": 56,
   "years_compared": 68,
   "cumulative": [
    0.0,
@@ -2322,14 +2322,15 @@
    17.68,
    19.76,
    25.16,
-   26.3
+   26.3,
+   26.54
   ],
   "storms": [
    {
     "start": "2026-12-29",
-    "end": "2026-12-31",
-    "days": 3,
-    "inches": 8.62,
+    "end": "2027-01-01",
+    "days": 4,
+    "inches": 8.86,
     "wettest_day": 5.4,
     "incomplete": true
    },
