@@ -2170,7 +2170,7 @@
       if (jobIsExpired(j, opts.today)) return false;
       if (jobTab(j) !== tab) return false;
       if (tab === "local" && j.geography_tier === "extended" && !opts.includeExtended) return false;
-      if (opts.area === "slv" && ["Boulder Creek", "Brookdale", "Ben Lomond", "Felton", "Mount Hermon", "Lompico", "Zayante", "San Lorenzo Valley"].indexOf(j.city) < 0) return false;
+      if (opts.area === "slv" && ["Boulder Creek", "Brookdale", "Ben Lomond", "Felton", "Mount Hermon", "Boulder Creek and Felton", "Lompico", "Zayante", "San Lorenzo Valley"].indexOf(j.city) < 0) return false;
       var schedule = String(j.employment_type || "").toLowerCase().replace(/-/g, " ").replace(/full\s+(?:and|&)\s+part\s+time/g, "full time, part time");
       if (/\bextra[ -]help\b/i.test(j.title || "")) schedule += ", temporary";
       if (opts.employmentType && schedule.indexOf(opts.employmentType) < 0) return false;
@@ -2191,7 +2191,7 @@
     return rows2.sort(jobCompare);
   }
 
-  var JOB_VALLEY_TOWNS = ["Boulder Creek", "Brookdale", "Ben Lomond", "Felton", "Mount Hermon"];
+  var JOB_VALLEY_TOWNS = ["Boulder Creek", "Brookdale", "Ben Lomond", "Felton", "Mount Hermon", "Boulder Creek and Felton"];
 
   function jobAreaLabel(job) {
     if (job && job.work_mode === "remote") return "Remote within California";
